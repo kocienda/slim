@@ -27,24 +27,26 @@
 #
 # The shaders are compiled by Apple's Metal compiler, warnings as errors, and
 # embedded in the library. That compiler is a download of its own
-# (`xcodebuild -downloadComponent MetalToolchain`), so without it the build
-# embeds the shaders' source instead, with the shared instance header
-# prepended, and the system compiles that when a renderer is made.
+# (`xcodebuild -downloadComponent MetalToolchain`), so without it the library
+# carries the shaders' source instead, and the system compiles that when a
+# renderer is made. metal/SlimShaderCode.m embeds the one or the other.
 # SLIM_SHADERS=source asks for the source where the compiler is there too.
 # slim-tests carries the source whichever the library has, fails on any warning
 # in it, and draws with both.
 #
-# The fonts in fonts/ are embedded too, as they are, in one object that only
-# SlimRegisterFonts refers to, so an app that never calls it carries none.
+# The fonts in fonts/ are embedded too, as they are, by metal/SlimFontFaces.m,
+# an object only SlimRegisterFonts leads to, so an app that never calls it
+# carries none. scripts/check-fonts.sh says whether every font is embedded.
 #
-# MIN_MACOS is the oldest macOS slim runs on, stated here and nowhere else.
+# The oldest macOS slim runs on is stated in Package.swift and read from there.
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SLIM="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUT="${1:-$SLIM/build}"
-MIN_MACOS=15.0
+MIN_MACOS="$(sed -nE 's/^ *platforms: \[\.macOS\("([0-9.]+)"\)\],$/\1/p' "$SLIM/Package.swift")"
+[ -n "$MIN_MACOS" ] || { echo "build.sh: no oldest macOS in Package.swift" >&2 && exit 1; }
 TARGET="$(uname -m)-apple-macos$MIN_MACOS"
 
 CC=(xcrun -sdk macosx clang)
@@ -58,29 +60,8 @@ FRAMEWORKS=(-framework Foundation -framework Metal -framework QuartzCore -framew
     -framework AppKit)
 
 mkdir -p "$OUT/obj" "$OUT/gen"
-
-# embed_shaders <file> <symbol> <compiled: 0 or 1> — the file as a
-# slim_shader_code (SlimRenderer.h), in assembly.
-embed_shaders() {
-    cat <<EOF
-.section __TEXT,__const
-.p2align 4
-shaders: .incbin "$1"
-shaders_end:
-.section __DATA,__const
-.p2align 3
-.globl _$2
-_$2: .quad shaders, shaders_end - shaders, $3
-EOF
-}
-
-# The shader source as one string: the shared header, then the shaders with
-# their include of it removed.
-{
-    cat "$SLIM/metal/slim_shader_types.h"
-    grep -v '^#include "slim_shader_types.h"' "$SLIM/metal/SlimShaders.metal"
-} >"$OUT/gen/slim_shaders.msl"
-embed_shaders "$OUT/gen/slim_shaders.msl" slim_shader_source 0 >"$OUT/gen/slim_shader_source.s"
+# An #embed looks for a relative path beside the file it is in.
+OUT="$(cd "$OUT" && pwd)"
 
 METAL=(xcrun -sdk macosx metal)
 case "${SLIM_SHADERS:-}" in
@@ -92,38 +73,17 @@ if [ "$SHADERS" = compiled ]; then
     # The language is the one SlimShaderLibrary compiles the source as.
     "${METAL[@]}" -target "air64-apple-macos$MIN_MACOS" -std=metal3.1 "${WARN[@]}" \
         -I"$SLIM/metal" "$SLIM/metal/SlimShaders.metal" -o "$OUT/gen/slim_shaders.metallib"
-    embed_shaders "$OUT/gen/slim_shaders.metallib" slim_shaders 1 >"$OUT/gen/slim_shaders.s"
-else
-    embed_shaders "$OUT/gen/slim_shaders.msl" slim_shaders 0 >"$OUT/gen/slim_shaders.s"
+    OBJCFLAGS+=("-DSLIM_METALLIB=\"$OUT/gen/slim_shaders.metallib\"")
 fi
 
-# The fonts as bytes, and a table of where each one lies (SlimFontFaces.m).
-{
-    echo '.section __TEXT,__const'
-    n=0
-    for face in "$SLIM"/fonts/*.woff2; do
-        echo ".p2align 4"
-        echo "face_$n: .incbin \"$face\""
-        echo "face_${n}_end:"
-        n=$((n + 1))
-    done
-    echo '.section __DATA,__const'
-    echo '.p2align 3'
-    echo '.globl _slim_font_faces, _slim_font_face_count'
-    echo '_slim_font_faces:'
-    for ((i = 0; i < n; i++)); do
-        echo ".quad face_$i, face_${i}_end - face_$i"
-    done
-    echo "_slim_font_face_count: .quad $n"
-} >"$OUT/gen/slim_font_faces.s"
-
-# compile <source> <object>
+# compile <source> <object> [flags...]
 compile() {
-    case "$1" in
-    *.c) "${CC[@]}" "${CFLAGS[@]}" -c "$1" -o "$2" ;;
-    *.m) "${CC[@]}" "${OBJCFLAGS[@]}" -c "$1" -o "$2" ;;
-    *.s) "${CC[@]}" -target "$TARGET" -c "$1" -o "$2" ;;
-    *) echo "build.sh: no rule for $1" >&2 && return 1 ;;
+    local src="$1" obj="$2"
+    shift 2
+    case "$src" in
+    *.c) "${CC[@]}" "${CFLAGS[@]}" "$@" -c "$src" -o "$obj" ;;
+    *.m) "${CC[@]}" "${OBJCFLAGS[@]}" "$@" -c "$src" -o "$obj" ;;
+    *) echo "build.sh: no rule for $src" >&2 && return 1 ;;
     esac
 }
 
@@ -152,9 +112,6 @@ LIB_SOURCES=(
 )
 objects lib "${LIB_SOURCES[@]}"
 LIB_OBJECTS=("${BUILT[@]}")
-compile "$OUT/gen/slim_shaders.s" "$OUT/obj/lib-slim_shaders.o"
-compile "$OUT/gen/slim_font_faces.s" "$OUT/obj/lib-slim_font_faces.o"
-LIB_OBJECTS+=("$OUT/obj/lib-slim_shaders.o" "$OUT/obj/lib-slim_font_faces.o")
 
 rm -f "$OUT/libslim.a"
 xcrun libtool -static -no_warning_for_no_symbols -o "$OUT/libslim.a" "${LIB_OBJECTS[@]}"
@@ -164,7 +121,8 @@ objects gallery "$SLIM"/gallery/*.c "$SLIM"/gallery/*.m
     -o "$OUT/slim-gallery"
 
 objects tests "$SLIM"/tests/*.c "$SLIM"/tests/*.m "$SLIM"/gallery/pages.c "$SLIM"/gallery/live.m "$SLIM"/gallery/fields.m "$SLIM"/gallery/scroll.m "$SLIM"/gallery/scroll_changes.m "$SLIM"/gallery/status.m
-compile "$OUT/gen/slim_shader_source.s" "$OUT/obj/tests-slim_shader_source.o"
+compile "$SLIM/metal/SlimShaderCode.m" "$OUT/obj/tests-slim_shader_source.o" \
+    -USLIM_METALLIB -Dslim_shaders=slim_shader_source
 "${CC[@]}" -target "$TARGET" "${BUILT[@]}" "$OUT/obj/tests-slim_shader_source.o" "$OUT/libslim.a" "${FRAMEWORKS[@]}" \
     -o "$OUT/slim-tests"
 

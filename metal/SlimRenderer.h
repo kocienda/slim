@@ -18,9 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
  * space as a browser blends. */
 extern const MTLPixelFormat SlimPixelFormat;
 
-/* The shaders the build embedded in the library: `size` bytes that are a Metal
- * library when `compiled`, and otherwise the source, which is what a build
- * with no Metal toolchain carries (scripts/build.sh). */
+/* The shaders embedded in the library (SlimShaderCode.m): `size` bytes that
+ * are a Metal library when `compiled`, and otherwise the source, which is what
+ * a build with no Metal toolchain carries. */
 typedef struct {
     const void *bytes;
     uint64_t size;

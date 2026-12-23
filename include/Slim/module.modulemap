@@ -1,0 +1,18 @@
+/* What an app sees of Slim. Slak's C sources import this module too, and C
+ * cannot read an Objective-C header, so those are in a part of their own. */
+module Slim {
+    header "slim.h"
+    header "slim_tokens.h"
+    header "slim_components.h"
+    header "slim_icons.h"
+    export *
+
+    module ObjectiveC {
+        requires objc
+        header "SlimFonts.h"
+        header "SlimRenderer.h"
+        header "SlimOffscreen.h"
+        header "SlimView.h"
+        export *
+    }
+}

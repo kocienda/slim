@@ -1,0 +1,1 @@
+../../core/slim_components.h

@@ -10,12 +10,15 @@
  * blend is one / one-minus-source-alpha in sRGB space, which is how a browser
  * composites CSS colours.
  *
- * scripts/build.sh compiles this file into the library, or, with no Metal
- * toolchain, embeds its text with slim_shader_types.h in place of the include
- * below, for the system to compile when a renderer is made.
+ * SlimShaderCode.m puts this file in the library: compiled, or as its text
+ * after slim_shader_types.h's, for the system to compile when a renderer is
+ * made. Nothing can be included then, so the include below is for the compiler
+ * that can find it.
  */
 #include <metal_stdlib>
+#if __has_include("slim_shader_types.h")
 #include "slim_shader_types.h"
+#endif
 
 using namespace metal;
 

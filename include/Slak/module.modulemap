@@ -1,0 +1,18 @@
+/* What an app sees of Slak: the rules in C, and the views that follow them. */
+module Slak {
+    header "slak_input.h"
+    header "slak_menu.h"
+    header "slak_tooltip.h"
+    export *
+
+    module ObjectiveC {
+        requires objc
+        header "SlakBackend.h"
+        header "SlakView.h"
+        header "SlakMenu.h"
+        header "SlakTooltip.h"
+        header "SlakSurface.h"
+        header "SlakContainer.h"
+        export *
+    }
+}

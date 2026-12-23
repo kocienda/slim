@@ -61,6 +61,20 @@ slim-demo: slim-build
 slim-replay *SECTIONS: slim-build
     bash scripts/replay.sh {{SECTIONS}}
 
+# The scripts, the icon table, the tools' tests, the fonts, the release
+# script's tests, the build, and the package used from a small Swift app
+# (scripts/ci.sh). It opens no window, and says nothing of macOS 15 or 26.
+# Run the quick checks on this Mac, in under a minute.
+[group('test')]
+ci:
+    bash scripts/ci.sh
+
+# With the lab disk absent it is red, as `just test-slim` is.
+# Run the quick checks, then slim's tests in the lab on macOS 15, 26 and 27.
+[group('test')]
+ci-full: ci
+    scripts/lab/lab-slim-matrix --suite
+
 # The display list's unit tests, the Metal pipelines and slak, run in Tart
 # guests on macOS 15, 26 and 27 in the lab's two slots
 # (scripts/lab/lab-slim-matrix; scripts/lab/README.md says what that needs).
@@ -106,3 +120,26 @@ slim-reading *RN:
 [group('test')]
 slim-compare *RN:
     bun tools/transcript.ts lab {{RN}}
+
+# The next version after the newest tag, a patch unless the component says
+# otherwise, walked from its notes to its page on GitHub
+# (scripts/release.py --help has the steps). It asks before each command that
+# changes something, so it needs a terminal. Say no at any of them, and
+# `just release` carries on from there. `--dry-run` shows the walk and runs
+# none of it. Any other words steer the notes.
+# Release slim (`just release minor`), asking before each step.
+[group('release')]
+[no-exit-message]
+[positional-arguments]
+release *ARGS:
+    @python3 scripts/release.py "$@"
+
+# Everything in the way is listed at once: another branch, uncommitted changes,
+# main behind GitHub, notes left empty, a tool or the lab disk missing, and
+# `just ci`. It changes nothing outside build/, and does not run the lab
+# (scripts/release.py).
+# Say whether slim could be released now, and what is in the way.
+[group('release')]
+[no-exit-message]
+bless:
+    @python3 scripts/release.py bless

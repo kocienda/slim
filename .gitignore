@@ -1,4 +1,6 @@
 /build/
+/.build/
+/.swiftpm/
 node_modules/
 .tug/
 .DS_Store
