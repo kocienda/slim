@@ -66,6 +66,8 @@ At 100,000 dots the shader path took 1.6 ms to encode and 0.74 ms on the GPU. Op
 
 **[B01] The history is imported onto `main` before the arc opens.** By [F02] it cannot be done in the arc. The 23 commits are rebuilt as [F03] describes and merged with the `LICENSE` commit, so slim's files stand at the root of this repository: `core/`, `metal/`, `slak/`, `appkit/` and the rest. It is done on the user's go, since it writes to `main`.
 
+*Done on 2026-12-23: the 23 commits are on `main`, and every file matches Tug's `tugslim/`.*
+
 **[B02] The move changes no pixel and no behaviour.** The gallery's pages, drawn offscreen by the build in Tug and by the build here on the same machine, are byte-identical, and the lab is green on macOS 15, 26 and 27. A move that also changes drawing could not be told from a broken one.
 
 **[B03] Nothing in Tug's checkout is needed to build, run or check slim.** Each tie in [F04] is cut. The minimum macOS version is stated here, and stays 15.0. A clone on a machine with no Tug checkout builds.
@@ -88,7 +90,7 @@ At 100,000 dots the shader path took 1.6 ms to encode and 0.74 ms on the GPU. Op
 
 **[B12] The direction after the move, in order.** Each is a brief of its own later:
 
-1. **Wicked fast drawing.** The GPU draws every box and every moving path. Text and icons stay as cached pictures, with shaped lines kept between frames. Elements are kept by id and only changes are sent. Slak keeps bitmaps for still controls and hosts a Metal layer for a moving scene. The WebKit-matching code goes: Core Graphics boxes and dither, colour rounding, border inset, box-blur shadows, 8-bit group rounding, the line-break table and 1/64 px layout units. Core Text's glyph smoothing and placement stay, as do edges snapped to device pixels. Text may wrap or sit slightly differently. The bar is 10,000 moving shapes in under 1 ms of CPU, no allocation in a steady frame, and nothing at all for a still window. It ends at the user's eye.
+1. **Simple, wicked fast drawing.** Simplifying comes first: the code that copies WebKit's pixels goes, listed below, and what is left is slim's own way of drawing, small enough to be made fast. Then the GPU draws every box and every moving path. Text and icons stay as cached pictures, with shaped lines kept between frames. Elements are kept by id and only changes are sent. Slak keeps bitmaps for still controls and hosts a Metal layer for a moving scene. The WebKit-matching code goes: Core Graphics boxes and dither, colour rounding, border inset, box-blur shadows, 8-bit group rounding, the line-break table and 1/64 px layout units. Core Text's glyph smoothing and placement stay, as do edges snapped to device pixels. Text may wrap or sit slightly differently. The bar is 10,000 moving shapes in under 1 ms of CPU, no allocation in a steady frame, and nothing at all for a still window. It ends at the user's eye.
 2. **Build schemes and opt-in safety.** Debug, release and check builds. Unmarked code stays plain C; `slim_safe.h` offers `SLIM_FRAME`, `SLIM_COUNTED`, `SLIM_REQUIRES`, `SLIM_ENSURES`, `SLIM_OWNS`, `SLIM_BORROWS` and `SLIM_CHECKED`. Clang checks what it can and a small check of our own the rest. CBMC reads the contracts, and Lean proves the state machines. It follows the drawing work, which rewrites the code it would mark.
 3. **Packaging.** A Swift package, and a prebuilt zip with the library and headers.
 4. **Accessibility**, and **drag to reorder**, which come from Tug's list of open work.
