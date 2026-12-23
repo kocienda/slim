@@ -1,9 +1,9 @@
 /*
- * slim_canvas.c — the deck's ground: a canvas colour under a square grid.
+ * slim_canvas.c — the deck's ground: a canvas color under a square grid.
  *
  * It replaced a Core Graphics drawing in Tug's app, which
  * tests/test_fidelity.m keeps as its reference:
- * the canvas colour over the bounds, then one rectangle per grid line, a
+ * the canvas color over the bounds, then one rectangle per grid line, a
  * column every 24 layout px from the left edge and a row every 24 from the
  * top, each one layout px thick, pitch and thickness both scaled by zoom.
  * Columns are filled before rows, so where a translucent grid crosses itself

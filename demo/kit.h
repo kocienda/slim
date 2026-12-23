@@ -131,7 +131,7 @@ slim_rect demo_text(slim_display_list *list, slim_ui *ui, slim_id itemId, slim_p
               checked:(int)checked
                  pick:(DemoPick)pick;
 
-/* Places `parts` on a line from `at`, `gap` apart, centred on `height`, and
+/* Places `parts` on a line from `at`, `gap` apart, centered on `height`, and
  * gives the x past the last. */
 - (float)line:(NSArray<SlakPart *> *)parts at:(slim_point)at gap:(float)gap height:(float)height;
 @end

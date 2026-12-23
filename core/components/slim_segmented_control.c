@@ -10,13 +10,13 @@
  * selected segment paints its own pill in the selection blue (the
  * non-animated arm); an unselected segment under the pointer takes the hover
  * ink and a 7% wash of it, and one a press is over takes the pressed ink and
- * the pressed wash, the selected one its pressed pill (the `:active` rules). Between two unselected neighbours a 1px pipe in
- * the border colour stands at the later segment's left edge, inset 12.5% top
- * and bottom (the `::before` rule); a selected neighbour hides it, since the
+ * the pressed wash, the selected one its pressed pill (the `:active` rules). Between two unselected neighbors a 1px pipe in
+ * the border color stands at the later segment's left edge, inset 12.5% top
+ * and bottom (the `::before` rule); a selected neighbor hides it, since the
  * selection fill owns that seam. A disabled group fades as a whole.
  *
  * A segment's icon stands before its label, after it, or on both sides, 6px
- * from it and in its ink, the whole run centred. A segment with an icon and no
+ * from it and in its ink, the whole run centered. A segment with an icon and no
  * label is padded less at the sides, though it is still as wide as the widest.
  */
 #include "slim_icons.h"
@@ -71,14 +71,14 @@ slim_rect slim_segmented_control_draw(slim_display_list *dl, slim_ui *ui, slim_i
     const float icon_gap = 6, icon_only_side = slim_ui_number(ui, "%s", k.icon_only_padding);
     float widest = 0, line = 0;
     for (int i = 0; i < n; i++) {
-        const bool labelled = c->items[i] != NULL;
+        const bool labeled = c->items[i] != NULL;
         const bool has_icon = c->icons && slim_icon_named(c->icons[i].name) != NULL;
-        after[i] = has_icon && labelled && c->icons[i].position != SLIM_ICON_LEFT;
-        before[i] = has_icon && !(labelled && c->icons[i].position == SLIM_ICON_RIGHT);
-        m[i] = slim_ui_measure(ui, family, font_size, weight, 0, labelled ? c->items[i] : "");
-        const float beside = k.icon + (labelled ? icon_gap : 0);
+        after[i] = has_icon && labeled && c->icons[i].position != SLIM_ICON_LEFT;
+        before[i] = has_icon && !(labeled && c->icons[i].position == SLIM_ICON_RIGHT);
+        m[i] = slim_ui_measure(ui, family, font_size, weight, 0, labeled ? c->items[i] : "");
+        const float beside = k.icon + (labeled ? icon_gap : 0);
         run[i] = m[i].width + (before[i] ? beside : 0) + (after[i] ? beside : 0);
-        widest = fmaxf(widest, run[i] + 2 * (has_icon && !labelled ? icon_only_side : side));
+        widest = fmaxf(widest, run[i] + 2 * (has_icon && !labeled ? icon_only_side : side));
         line = fmaxf(line, m[i].ascent + m[i].descent + m[i].leading);
     }
     float row_h = fmaxf(k.min_height, line);
@@ -149,8 +149,8 @@ slim_rect slim_segmented_control_draw(slim_display_list *dl, slim_ui *ui, slim_i
             };
             slim_dl_quad(dl, slim_id_child(seg, "pipe"), &pipe);
         }
-        /* The label and its icons are centred in the segment as one run, on
-         * layout units, and the label's text is centred in its own box. */
+        /* The label and its icons are centered in the segment as one run, on
+         * layout units, and the label's text is centered in its own box. */
         float span_x = slim_layout_unit(cell.x + (cell.w - run[i]) / 2);
         slim_rect mark = {span_x, cell.y + (cell.h - k.icon) / 2, k.icon, k.icon};
         if (before[i]) {
@@ -164,7 +164,7 @@ slim_rect slim_segmented_control_draw(slim_display_list *dl, slim_ui *ui, slim_i
                          SLIM_ICON_STROKE, text);
         }
         if (c->items[i]) {
-            slim_point at = {slim_centred_text_x(span_x, m[i]),
+            slim_point at = {slim_centered_text_x(span_x, m[i]),
                              slim_baseline_in(cell.y, cell.h, m[i])};
             slim_dl_text(dl, slim_id_child(seg, "label"), at, family, font_size, weight, text,
                          c->items[i]);

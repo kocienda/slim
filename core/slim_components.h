@@ -4,7 +4,7 @@
  *
  * Each primitive is a port of one component of the deck, the web interface of
  * Tug, where slim began: its geometry follows the
- * component's stylesheet rule for rule, and every colour and metric it uses is
+ * component's stylesheet rule for rule, and every color and metric it uses is
  * read from the token table by the name the stylesheet names it by, so a theme
  * edit reaches slim the way it reaches the deck. A primitive takes the id it
  * is drawn under and derives its parts' ids from it, draws at `origin`, and
@@ -34,7 +34,7 @@
  *   slim_tooltip_draw            tug-tooltip.tsx, tug-tooltip.css, cards/entity-tips.css
  *
  * The canvas is the one piece that reads no token: the deck's ground wears
- * its workspace's palette, which the shell says per workspace, so its colours
+ * its workspace's palette, which the shell says per workspace, so its colors
  * are arguments (slim_canvas_draw, at the end of this header).
  */
 #ifndef SLIM_COMPONENTS_H
@@ -247,7 +247,7 @@ typedef struct {
     int hovered;  /* -1: none */
     /* The segment a press is over, -1 for none. An unselected one draws the
      * pressed ink on the pressed wash; the selected one draws its pill in the
-     * selection's pressed colour, as a native segment does under a press and
+     * selection's pressed color, as a native segment does under a press and
      * through a `performClick:`. */
     int pressed;
     slim_size size; /* 2xs..lg; the component defaults to md */
@@ -267,7 +267,7 @@ slim_rect slim_segmented_control_draw(slim_display_list *dl, slim_ui *ui, slim_i
 extern "C" {
 #endif
 
-/* What a field's owner says of its value. It colours the border alone. */
+/* What a field's owner says of its value. It colors the border alone. */
 typedef enum {
     SLIM_VALIDATION_DEFAULT,
     SLIM_VALIDATION_INVALID,

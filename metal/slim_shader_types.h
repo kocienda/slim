@@ -23,7 +23,7 @@ typedef struct {
     float pad;
 } SlimUniforms;
 
-/* A rounded rectangle. Colours are premultiplied sRGB. */
+/* A rounded rectangle. Colors are premultiplied sRGB. */
 typedef struct {
     SLIM_F4 rect;   /* x, y, w, h in points */
     SLIM_F4 radii;  /* tl, tr, br, bl */
@@ -37,7 +37,7 @@ typedef struct {
 } SlimQuadInstance;
 
 /* A box shadow: where its mask stands, a cell to the point, and the cells of
- * it that were made, in the atlas (slim_shadow.h). Colour is premultiplied
+ * it that were made, in the atlas (slim_shadow.h). Color is premultiplied
  * sRGB. */
 typedef struct {
     SLIM_F4 rect; /* x, y, w, h in points; w and h are whole */
@@ -46,7 +46,7 @@ typedef struct {
 } SlimShadowInstance;
 
 /* One glyph sprite: its rectangle in pixels and its texel rectangle in the
- * atlas. Colour is premultiplied sRGB. */
+ * atlas. Color is premultiplied sRGB. */
 typedef struct {
     SLIM_F4 rect;  /* x, y, w, h in pixels */
     SLIM_F4 uv;    /* x, y, w, h in atlas texels */

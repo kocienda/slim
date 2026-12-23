@@ -2,7 +2,7 @@
  * themes.m — a card for each of the deck's themes, drawn in it.
  *
  * A theme is a table of tokens compiled from the deck's stylesheets, and a
- * component reads its colours from whichever it is handed. So twenty of them
+ * component reads its colors from whichever it is handed. So twenty of them
  * can be drawn side by side, and pressing a card draws the whole app again in
  * its theme.
  */

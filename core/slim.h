@@ -11,8 +11,8 @@
  * same id on every frame: that is what hit-testing, animation, tests and an
  * eventual accessibility tree key on.
  *
- * Coordinates are in points, origin top-left, y down, as in CSS. Colours are
- * straight-alpha sRGB components in 0..1, as a CSS colour is written; the
+ * Coordinates are in points, origin top-left, y down, as in CSS. Colors are
+ * straight-alpha sRGB components in 0..1, as a CSS color is written; the
  * renderer premultiplies and blends in sRGB space, as a browser does.
  */
 #ifndef SLIM_H
@@ -40,7 +40,7 @@ slim_id slim_id_child(slim_id parent, const char *name);
 /* The id of the `index`th child under `parent`, for repeated children. */
 slim_id slim_id_index(slim_id parent, uint32_t index);
 
-/* ---- Geometry and colour ------------------------------------------------ */
+/* ---- Geometry and color ------------------------------------------------ */
 
 typedef struct {
     float x, y;
@@ -77,7 +77,7 @@ typedef enum {
  * the top to `fill_end` at the bottom) under an inside border, as a CSS box
  * with `background-clip: border-box` paints. `gradient` says the fill is a
  * CSS gradient (a `background-image` layer) rather than a `background-color`:
- * WebKit rounds the two blends differently, so the same colour over the same
+ * WebKit rounds the two blends differently, so the same color over the same
  * ground lands a level apart unless the renderer knows which it is. */
 typedef struct {
     slim_rect rect;
@@ -90,7 +90,7 @@ typedef struct {
     /* One background layer of a box whose border a later quad paints: the
      * border is described, so the background keeps WebKit's inset under an
      * opaque one, but no ring is drawn. CSS paints every background layer
-     * (colour, gradients) and only then the border, so a wash laid over a
+     * (color, gradients) and only then the border, so a wash laid over a
      * bordered box never tints its border. */
     bool border_later;
     /* Its edges stay where they fall and are shaded by how much of each
@@ -185,18 +185,18 @@ typedef struct {
 
 /* A shape or a system symbol drawn in one ink inside `rect`, and cut to it.
  *
- * A shape's grid is scaled evenly to fit the box and centred in it, as an
+ * A shape's grid is scaled evenly to fit the box and centered in it, as an
  * SVG's viewBox is. Its stroke widths are in grid units, so they scale with
  * it. Strokes have round caps and joins, and fills are nonzero. The parts are
  * copied into the list's own storage and read back with slim_dl_shape_part.
  *
  * It is drawn from the device pixel nearest the box's corner, where WebKit
- * starts an svg, so an icon is as sharp wherever it is centred.
+ * starts an svg, so an icon is as sharp wherever it is centered.
  *
  * A symbol is one of the system's own (an SF Symbol), by its system name,
  * read back with slim_dl_string, at a point size and a CSS font weight. The
  * backend asks the running system for it as it draws, and a name that system
- * does not know draws nothing. It is centred by its alignment rectangle, which
+ * does not know draws nothing. It is centered by its alignment rectangle, which
  * leaves out a badge's overhang, so a wide symbol wants a box with room.
  *
  * Like text, a vector never takes the pointer: the box behind it does. */
@@ -269,7 +269,7 @@ void slim_dl_free(slim_display_list *dl);
 /* Empties the list and keeps its storage, for the next frame. */
 void slim_dl_reset(slim_display_list *dl);
 
-/* Each push copies its element in, its colours clipped to the sRGB gamut,
+/* Each push copies its element in, its colors clipped to the sRGB gamut,
  * and returns false only when storage could not grow. */
 bool slim_dl_quad(slim_display_list *dl, slim_id id, const slim_quad *quad);
 bool slim_dl_shadow(slim_display_list *dl, slim_id id, const slim_shadow *shadow);

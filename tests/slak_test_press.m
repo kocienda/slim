@@ -109,7 +109,7 @@ BOOL slak_test_press(__unsafe_unretained SlakView *view, NSEvent *down, NSArray 
     method_setImplementation(method, (IMP)g_original);
     method_setImplementation(discard, g_original_discard);
     /* What is left after `mouseDown:` returned, as a press on nothing runs
-     * no loop and a cancelled one leaves its loop early, AppKit dispatches
+     * no loop and a canceled one leaves its loop early, AppKit dispatches
      * as it does any event: a drag, a release and a key to the view's
      * methods. */
     NSArray *left = g_steps;

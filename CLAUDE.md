@@ -7,9 +7,10 @@ Slim draws native macOS interfaces in C and Objective-C. Slak is its AppKit laye
 - **Warnings are errors**, in C, Objective-C and Metal. `scripts/build.sh` compiles with `-Wall -Wextra -Werror`. Fix the cause; do not silence one.
 - **Building slim needs nothing beyond Apple's tools.** The Swift package and `scripts/build.sh` both work with Xcode alone: no other package manager, no generator, no `tugtool`, and nothing from another checkout. `tools/`, `scripts/lab/`, `just ci` and `just release` may use more, since only a developer runs them.
 - **`include/` is a promise.** A header linked there is one apps call. While the major version is 0, a minor version may change it and a patch may not. A new source file under `core/`, `metal/`, `appkit/` or `slak/` is in the package as soon as it is there.
-- **AppKit is the reference for behaviour.** What slak does is what AppKit was seen to do in a reading, not what its documentation suggests. A decision that departs from AppKit says so where it is made. `READING.md`, *AppKit beside slak*, holds the readings.
-- **Slim runs on macOS 15.0 and later.** `platforms` in `Package.swift` is the one place that says so, and `scripts/build.sh` reads it from there. A look or behaviour that differs between macOS 15, 26 and 27 is checked on all three.
+- **AppKit is the reference for behavior.** What slak does is what AppKit was seen to do in a reading, not what its documentation suggests. A decision that departs from AppKit says so where it is made. `READING.md`, *AppKit beside slak*, holds the readings.
+- **Slim runs on macOS 15.0 and later.** `platforms` in `Package.swift` is the one place that says so, and `scripts/build.sh` reads it from there. A look or behavior that differs between macOS 15, 26 and 27 is checked on all three.
 - **`core/gen/icons.c` is generated.** Edit `tools/icons.ts` or `tools/own-icons.ts` and run `just slim-icons`. `core/gen/tokens.c` is source, in spite of its folder: edit it directly.
+- **Spelling is American English**, in code, comments, documents, commit messages and release notes: *behavior*, *color*, *center*, *gray*, *labeled*, never *behaviour*, *colour*, *centre*, *grey*, *labelled*.
 - **What others made is noticed.** Anything new that ships in slim goes in `THIRD_PARTY_NOTICES.md` under *Included in slim*, with its license text.
 
 ## Testing
@@ -33,7 +34,7 @@ These are safe on the host, because they open no window and post no input:
 
 `just ci-full` is `just ci` and then the lab's suite.
 
-**The lab is never the edit loop.** Work against the commands above, and run the lab once when the work is finished. After a change to a list's behaviour, replay it, then take the readings in the lab and set the two sides together with `just slim-compare <Rn>`. When a reading's own steps changed, freeze AppKit's side again with `bun tools/transcript.ts freeze <section>`.
+**The lab is never the edit loop.** Work against the commands above, and run the lab once when the work is finished. After a change to a list's behavior, replay it, then take the readings in the lab and set the two sides together with `just slim-compare <Rn>`. When a reading's own steps changed, freeze AppKit's side again with `bun tools/transcript.ts freeze <section>`.
 
 ## Releasing
 

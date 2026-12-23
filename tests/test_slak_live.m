@@ -50,7 +50,7 @@ static void press_key(SlakView *view, unichar key) {
     press_key_with(view, key, 0);
 }
 
-static NSPoint centre(CALayer *layer) {
+static NSPoint center(CALayer *layer) {
     return NSMakePoint(CGRectGetMidX(layer.frame), CGRectGetMidY(layer.frame));
 }
 
@@ -115,7 +115,7 @@ static void live_page_keys_move_the_marks(void) {
 
     /* A click on the first button presses it and leaves the keyboard on the
      * list, where the table keeps it through a click on a control (R30). */
-    NSPoint at = centre(save);
+    NSPoint at = center(save);
     NSUInteger badgeDraws = [view drawCountForItem:live_id("saved")];
     [view.input slakView:view mouse:SlakMouseDown at:at];
     [view.input slakView:view mouse:SlakMouseUp at:at];
@@ -126,7 +126,7 @@ static void live_page_keys_move_the_marks(void) {
     /* Hovering a row draws that row and no other. */
     row0Draws = [view drawCountForItem:row_id(0)];
     NSUInteger row2Draws = [view drawCountForItem:row_id(2)];
-    [view.input slakView:view mouse:SlakMouseMoved at:centre([view layerForItem:row_id(2)])];
+    [view.input slakView:view mouse:SlakMouseMoved at:center([view layerForItem:row_id(2)])];
     SLIM_CHECK_MSG([view drawCountForItem:row_id(2)] == row2Draws + 1, "the hovered row redraws");
     SLIM_CHECK([view drawCountForItem:row_id(0)] == row0Draws);
 }
@@ -224,7 +224,7 @@ static void live_page_press_dragged_off_does_nothing(void) {
     view.scale = 2;
     CALayer *save = [view layerForItem:live_id("save")];
     NSUInteger badgeDraws = [view drawCountForItem:live_id("saved")];
-    [view.input slakView:view mouse:SlakMouseDown at:centre(save)];
+    [view.input slakView:view mouse:SlakMouseDown at:center(save)];
     [view.input slakView:view mouse:SlakMouseDragged at:NSMakePoint(500, 400)];
     [view.input slakView:view mouse:SlakMouseUp at:NSMakePoint(500, 400)];
     SLIM_CHECK([view drawCountForItem:live_id("saved")] == badgeDraws);
@@ -243,19 +243,19 @@ static void live_page_chip_is_removed(void) {
     CALayer *remove = [view layerForItem:live_id("remove")];
     CALayer *badge = [view layerForItem:live_id("saved")];
     SLIM_CHECK(chip && remove && badge);
-    SLIM_CHECK_MSG(CGRectContainsPoint(chip.frame, centre(remove)), "the ✕ stands in the chip");
+    SLIM_CHECK_MSG(CGRectContainsPoint(chip.frame, center(remove)), "the ✕ stands in the chip");
     CGFloat width = chip.frame.size.width, gap = badge.frame.origin.x - CGRectGetMaxX(chip.frame);
-    CGFloat right = CGRectGetMaxX(chip.frame) - centre(remove).x;
+    CGFloat right = CGRectGetMaxX(chip.frame) - center(remove).x;
     NSUInteger chipDraws = [view drawCountForItem:live_id("chip")];
     NSUInteger removeDraws = [view drawCountForItem:live_id("remove")];
-    [view.input slakView:view mouse:SlakMouseMoved at:centre(remove)];
+    [view.input slakView:view mouse:SlakMouseMoved at:center(remove)];
     SLIM_CHECK_MSG([view drawCountForItem:live_id("remove")] == removeDraws + 1, "the ✕ hovers");
     SLIM_CHECK_MSG([view drawCountForItem:live_id("chip")] == chipDraws, "and its chip does not");
-    [view.input slakView:view mouse:SlakMouseDown at:centre(remove)];
-    [view.input slakView:view mouse:SlakMouseUp at:centre(remove)];
+    [view.input slakView:view mouse:SlakMouseDown at:center(remove)];
+    [view.input slakView:view mouse:SlakMouseUp at:center(remove)];
     /* "draft", then "notes.md". */
     SLIM_CHECK_MSG(chip.frame.size.width > width + 10, "a longer chip took its place");
-    SLIM_CHECK_MSG(fabs(CGRectGetMaxX(chip.frame) - centre(remove).x - right) < 1, "the ✕ is at its end");
+    SLIM_CHECK_MSG(fabs(CGRectGetMaxX(chip.frame) - center(remove).x - right) < 1, "the ✕ is at its end");
     SLIM_CHECK_MSG(fabs(badge.frame.origin.x - CGRectGetMaxX(chip.frame) - gap) < 1, "and the badge after it");
 
     [view becomeFirstResponder];
@@ -263,7 +263,7 @@ static void live_page_chip_is_removed(void) {
     CALayer *caret = [view layerForItem:live_id("focus-caret")];
     for (int i = 0; i < 8 && caret.hidden; i++) {
         press_key(view, '\t');
-        SLIM_CHECK_MSG(ring.hidden || !CGRectContainsPoint(ring.frame, centre(remove)), "Tab passes the ✕ by");
+        SLIM_CHECK_MSG(ring.hidden || !CGRectContainsPoint(ring.frame, center(remove)), "Tab passes the ✕ by");
     }
     SLIM_CHECK_MSG(!caret.hidden, "and reaches the list");
 }
@@ -297,7 +297,7 @@ static void live_page_keys_during_a_press_are_thrown_away(void) {
     view.fullKeyboardAccessOverride = @YES;
     [view becomeFirstResponder];
     press_key(view, '\t');
-    NSPoint at = centre([view layerForItem:live_id("pin")]);
+    NSPoint at = center([view layerForItem:live_id("pin")]);
     __block NSUInteger pinDraws = 0;
     __block BOOL pressing = NO;
     __block NSUInteger discardsDuring = NSNotFound;
@@ -327,8 +327,8 @@ static void live_page_badge_grows_with_its_count(void) {
     CALayer *badge = [view layerForItem:live_id("saved")];
     CGRect before = badge.frame;
     for (int i = 0; i < 12; i++) {
-        [view.input slakView:view mouse:SlakMouseDown at:centre(save)];
-        [view.input slakView:view mouse:SlakMouseUp at:centre(save)];
+        [view.input slakView:view mouse:SlakMouseDown at:center(save)];
+        [view.input slakView:view mouse:SlakMouseUp at:center(save)];
     }
     static char msg[160];
     snprintf(msg, sizeof msg, "the badge's layer widened from %.1f to %.1f pt",
@@ -365,7 +365,7 @@ static void live_page_ring_shows_its_control(void) {
     view.scale = 2;
     view.fullKeyboardAccessOverride = @YES;
     CALayer *save = [view layerForItem:live_id("save")];
-    NSPoint at = centre(save);
+    NSPoint at = center(save);
     size_t w, h;
     uint8_t *before = composite(view, &w, &h);
     size_t i = ((size_t)at.y * w + (size_t)at.x) * 4;

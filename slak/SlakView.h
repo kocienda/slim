@@ -90,7 +90,7 @@ extern const NSTimeInterval SlakRowSettleSeconds;
  * control: drawn on a clear bitmap, never over the view's ground, so what
  * is beneath it shows through. An item that covers its own frame leaves it
  * NO and is drawn over the ground, which smooths its text against the
- * colour it is seen on. */
+ * color it is seen on. */
 @property(nonatomic) BOOL overlay;
 @end
 
@@ -101,7 +101,7 @@ typedef NS_ENUM(NSInteger, SlakMousePhase) {
     SlakMouseDown,
     SlakMouseDragged,
     SlakMouseUp,
-    /* The press ends with no release: AppKit cancelled it
+    /* The press ends with no release: AppKit canceled it
      * (`mouseCancelled:`), or the view was hidden or taken from its window
      * while it was down. Nothing activates. */
     SlakMouseCancelled,
@@ -319,7 +319,7 @@ typedef NS_ENUM(NSInteger, SlakScrollPhase) {
 @property(nonatomic, nullable) NSValue *pointerLocationOverride;
 
 /* The view's ground, which its root layer wears. When it is opaque each
- * item is drawn over it, so its text is smoothed against the colour it is
+ * item is drawn over it, so its text is smoothed against the color it is
  * seen on and its layer is opaque to the compositor. */
 @property(nonatomic) slim_color background;
 

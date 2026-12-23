@@ -3,7 +3,7 @@
  * highlighted, what a key does, when a submenu opens and closes, where a menu
  * goes on a screen, how one too tall for it scrolls, and how a menu leaves.
  *
- * The behaviour is `NSMenu`'s, read on macOS 15, 26 and 27: R42 to R48 under
+ * The behavior is `NSMenu`'s, read on macOS 15, 26 and 27: R42 to R48 under
  * *Menus* in READING.md. The two exceptions are a popup button's
  * placement, which is the deck's, and submenus one level deep.
  *
@@ -164,7 +164,7 @@ int slak_menu_type_select(const slim_menu *menu, const char *search);
 
 /* A key pressed while a menu is open. `character` is the key's own with no
  * modifier applied (AppKit's function-key values for the arrows and their
- * neighbours), and `typed` the text it types, in UTF-8. */
+ * neighbors), and `typed` the text it types, in UTF-8. */
 typedef struct {
     unsigned int character;
     const char *typed;

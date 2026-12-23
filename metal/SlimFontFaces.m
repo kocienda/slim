@@ -119,7 +119,7 @@ static const slim_font_face slim_font_faces[] = {
 #undef FACE
 
 /* Core Text registers a font held in memory through this call alone. It is
- * deprecated in macOS 15 in favour of two that cannot do it: the descriptors
+ * deprecated in macOS 15 in favor of two that cannot do it: the descriptors
  * made from data are never found by a lookup, and registering by URL needs a
  * file, which a library does not have. */
 static bool register_font(CGFontRef font, CFErrorRef *error) {

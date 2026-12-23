@@ -125,7 +125,7 @@ enum { kWidth = 260, kHeight = 60 };
 @end
 
 /* How many pixels of `shown` differ from `want`, and by how much at most;
- * and how many of `want` are not its top left one's colour. */
+ * and how many of `want` are not its top left one's color. */
 typedef struct {
     int differ, most, ink;
 } pixel_diff;
@@ -199,7 +199,7 @@ static bool drawn_alike(const char *theme, CGFloat scale, slim_text_field look, 
 
     bool alike = true;
     /* By its layers the same. Drawn on clear and then laid on, a glyph's
-     * edge is rounded twice more, its colour and its cover, which comes to
+     * edge is rounded twice more, its color and its cover, which comes to
      * two levels of 255 at most. */
     for (int mode = 0; mode < 2 && alike; mode++) {
         pixel_diff d = compare([page shown:mode], want);
@@ -309,7 +309,7 @@ static void field_hands_its_text_over_and_back(void) {
     slim_color clear = {0, 0, 0, 0};
     SLIM_CHECK_MSG(near_color(editor.insertionPointColor,
                               slim_token_color(theme, "tug7-element-field-text-normal-plain-rest", clear)),
-                   "the caret is the text's colour");
+                   "the caret is the text's color");
     SLIM_CHECK_MSG(
         near_color(editor.selectedTextAttributes[NSBackgroundColorAttributeName],
                    slim_token_color(theme, "tug7-surface-selection-primary-normal-plain-rest", clear)) &&
@@ -395,7 +395,7 @@ static void editor_goes_with_its_field(void) {
     [page.window close];
 }
 
-/* A test's window is never key, where AppKit paints a selection its own grey:
+/* A test's window is never key, where AppKit paints a selection its own gray:
  * light under a dark ink and dark under a light one, whatever appearance the
  * system is in. */
 static void a_selection_can_be_read_in_a_window_that_is_not_key(void) {

@@ -46,7 +46,7 @@ static void slak_quad_fill_and_corners(void) {
     SLIM_CHECK(px.width == 80 && px.height == 60);
     uint8_t c[4];
     [px rgbaAtX:40 y:30 into:c];
-    SLIM_CHECK_MSG(c[0] == 255 && c[1] == 0 && c[2] == 0, "the centre is the fill");
+    SLIM_CHECK_MSG(c[0] == 255 && c[1] == 0 && c[2] == 0, "the center is the fill");
     [px rgbaAtX:10 y:10 into:c];
     SLIM_CHECK_MSG(c[0] < 8, "the rounded corner is clear");
     [px rgbaAtX:5 y:30 into:c];
@@ -74,9 +74,9 @@ static void slak_quad_border_and_gradient(void) {
     [px rgbaAtX:1 y:50 into:c];
     SLIM_CHECK_MSG(c[0] == 255 && c[1] == 255 && c[2] == 255, "the border is inside the box");
     [px rgbaAtX:20 y:6 into:c];
-    SLIM_CHECK_MSG(c[2] > 200 && c[1] < 40, "the top of the gradient is its first colour");
+    SLIM_CHECK_MSG(c[2] > 200 && c[1] < 40, "the top of the gradient is its first color");
     [px rgbaAtX:20 y:93 into:c];
-    SLIM_CHECK_MSG(c[1] > 200 && c[2] < 40, "the bottom of the gradient is its last colour");
+    SLIM_CHECK_MSG(c[1] > 200 && c[2] < 40, "the bottom of the gradient is its last color");
 }
 
 /* A box's edges land on whole device pixels at 2x as WebKit snaps them, and
@@ -179,7 +179,7 @@ static void slak_text_draws_glyphs(void) {
     }
     SLIM_CHECK_MSG(inked > 500, "the line inks a few hundred pixels");
     SLIM_CHECK_MSG(solid > 100, "stems are drawn at full coverage");
-    SLIM_CHECK_MSG(stray == 0, "text is drawn in its own colour only");
+    SLIM_CHECK_MSG(stray == 0, "text is drawn in its own color only");
     /* Upright, on the baseline at 24pt (48px): capitals reach well above it
      * and only the descender of "g" goes below. */
     SLIM_CHECK_MSG(top < 26, "the capitals stand above the baseline");
@@ -228,8 +228,8 @@ static void slak_order_is_painters(void) {
     SLIM_CHECK_MSG(c[2] == 255 && c[0] == 0 && c[1] == 0, "the last quad is drawn over both");
 }
 
-/* As the Metal test: grey 200 at 0.65 over grey 64 is 152 once faded, and
- * grey 100 over it inside the group is 87. Core Graphics' transparency
+/* As the Metal test: gray 200 at 0.65 over gray 64 is 152 once faded, and
+ * gray 100 over it inside the group is 87. Core Graphics' transparency
  * layer is the arithmetic the Metal backend reproduces. */
 static void slak_group_fades_once(void) {
     slim_display_list dl;
@@ -359,7 +359,7 @@ static void push_square(slim_display_list *dl, slim_id id, slim_rect rect, float
 }
 
 /* A shape is filled or stroked in its ink, its grid fitted to its box and
- * centred there, and nothing of it lands outside the box. */
+ * centered there, and nothing of it lands outside the box. */
 static void slak_shape_in_its_box(void) {
     slim_display_list dl;
     slim_dl_init(&dl);
@@ -460,7 +460,7 @@ static SlimPixels *draw_symbol(const char *name, slim_rect box, float size, int 
     return px;
 }
 
-/* A symbol is painted in its ink and no other colour, a sheer ink once, and
+/* A symbol is painted in its ink and no other color, a sheer ink once, and
  * what is beneath it shows wherever it has no line. */
 static void slak_symbol_takes_its_ink(void) {
     static const char *const names[] = {"eye", "xmark", "folder.badge.plus"};
@@ -522,7 +522,7 @@ static void slak_symbol_is_its_ink_at_a_cut(void) {
 
 /* The alignment rectangle's middle is the box's, whatever hangs outside it:
  * the ink stands where AppKit's own drawing of the image puts it from there. */
-static void slak_symbol_is_centred(void) {
+static void slak_symbol_is_centered(void) {
     static const char *const names[] = {"plus", "folder.badge.plus", "trash", "person.badge.plus"};
     const CGFloat scale = 2;
     for (size_t n = 0; n < 4; n++) {
@@ -661,7 +661,7 @@ const slim_test_case slak_backend_tests[] = {
     {"slak: a symbol is painted in its one ink", slak_symbol_takes_its_ink},
     {"slak: a symbol is cut to its box", slak_symbol_in_its_box},
     {"slak: a symbol cut between pixels is still all its ink", slak_symbol_is_its_ink_at_a_cut},
-    {"slak: a symbol's alignment rectangle is centred in its box", slak_symbol_is_centred},
+    {"slak: a symbol's alignment rectangle is centered in its box", slak_symbol_is_centered},
     {"slak: a symbol starts on a whole device pixel", slak_symbol_starts_on_a_pixel},
     {"a symbol this system does not have draws nothing", unknown_symbols_draw_nothing},
     {"the Metal backend shows the icons slak draws", metal_shows_the_same_icons},

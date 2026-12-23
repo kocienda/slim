@@ -1176,7 +1176,7 @@ static bool takes_editor(SlakPart *part) {
  * so its layer stands on the pixels its bitmap was drawn for: a label's box
  * or a field in a line is a fraction of a point wide or tall, and a layer of
  * that size would stretch its bitmap and blur it. A row is flush with its
- * neighbours and casts nothing, so it takes no margin and the rows tile
+ * neighbors and casts nothing, so it takes no margin and the rows tile
  * without overlapping. */
 - (CGRect)frameOf:(int)e {
     SlakElement el = [self element:e];
@@ -1773,7 +1773,7 @@ static int segment_at(SlakPart *part, NSPoint point) {
  * selected; either answer NO leaves it. `select:inList:` then moves it as
  * a key does: told it is changing, with the old row still selected; then
  * the rows are drawn; then told it did change. A press tells it otherwise
- * (`slakView:mouse:at:`). Each telling is posted on the default centre
+ * (`slakView:mouse:at:`). Each telling is posted on the default center
  * too. YES when the selection may move, or moved.
  */
 - (BOOL)ask:(int)row inList:(SlakPart *)list {
@@ -1801,7 +1801,7 @@ static int segment_at(SlakPart *part, NSPoint point) {
 }
 
 /* Selects `row`, asked already, telling the delegate and the default
- * centre: is-changing first when `changing`, as a click and an arrow tell
+ * center: is-changing first when `changing`, as a click and an arrow tell
  * it, and did-change after the rows are redrawn. Type-select tells only
  * did-change, as the table's does (R8). */
 - (void)change:(int)row inList:(SlakPart *)list changing:(BOOL)changing {
@@ -2947,7 +2947,7 @@ static bool search_takes_row(int row, void *ctx) {
         }
         if (moving) {
             [self offerHeldRowsOf:list from:first to:last into:items];
-            [self arriveFromNeighbours:list kept:kept arrived:arrived];
+            [self arriveFromNeighbors:list kept:kept arrived:arrived];
         }
     }
     return items;
@@ -2969,8 +2969,8 @@ static bool search_takes_row(int row, void *ctx) {
 
 /* A row the change brings into what is seen, and did not insert, starts
  * where it stood, which is its place less the distance the nearest row the
- * view held moved, so it comes in with its neighbours. */
-- (void)arriveFromNeighbours:(SlakPart *)list kept:(NSArray<SlakRowEntry *> *)kept arrived:(NSArray *)arrived {
+ * view held moved, so it comes in with its neighbors. */
+- (void)arriveFromNeighbors:(SlakPart *)list kept:(NSArray<SlakRowEntry *> *)kept arrived:(NSArray *)arrived {
     if (kept.count == 0 || arrived.count == 0) {
         return;
     }

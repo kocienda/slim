@@ -30,7 +30,7 @@ static const NSPoint kButton = {60, 130}, kOther = {60, 160}, kNowhere = {250, 2
 @property(nonatomic) int rows;
 /* The rows and the segments asked for, in order. */
 @property(nonatomic) NSMutableArray<NSNumber *> *asks;
-/* What a part drawn with `labelled:` says, row by row or segment by segment. */
+/* What a part drawn with `labeled:` says, row by row or segment by segment. */
 @property(nonatomic) NSArray<NSString *> *labels;
 @property(nonatomic, readonly) slim_ui *ui;
 @property(nonatomic) double clock;
@@ -104,7 +104,7 @@ static double g_clock;
 }
 
 /* Draws each row or segment's label in its share of 100 by 20, cut to it. */
-- (SlakPartDraw)labelled:(int)segments {
+- (SlakPartDraw)labeled:(int)segments {
     __weak TipOwner *weakSelf = self;
     return ^slim_rect(slim_display_list *list, slim_id itemId, slim_point origin, SlakLook look) {
       const float w = 100 / (float)segments;
@@ -264,7 +264,7 @@ static void leaving_fades_it(void) {
     finish(o);
 }
 
-static void neighbour_takes_the_window_over(void) {
+static void neighbor_takes_the_window_over(void) {
     TipOwner *o = [TipOwner new];
     [o standOnButton];
     NSWindow *w = tips().window;
@@ -468,7 +468,7 @@ static void rows_and_segments_have_their_own(void) {
     SLIM_CHECK([o.asks isEqual:(@[ @2, @3 ])] && tips().window);
     [o pass:1];
     SLIM_CHECK(idle());
-    /* A segment, and its neighbour. */
+    /* A segment, and its neighbor. */
     [o.asks removeAllObjects];
     [o pointAt:NSMakePoint(160, 130)];
     [o pass:1.6];
@@ -632,10 +632,10 @@ static NSString *const kLong = @"A label far too long for the box it is in";
 static void only_when_cut_off(void) {
     TipOwner *o = [TipOwner new];
     o.labels = @[ @"a", kLong, @"b", @"c" ];
-    SlakPart *list = [o.surface addListWithId:20 at:(slim_point){150, 10} width:100 draw:[o labelled:1]];
+    SlakPart *list = [o.surface addListWithId:20 at:(slim_point){150, 10} width:100 draw:[o labeled:1]];
     list.dataSource = o;
-    SlakPart *segments = [o.surface addSegments:3 id:21 at:(slim_point){150, 150} draw:[o labelled:3]];
-    SlakPart *note = [o.surface addPart:SlakPartShown id:22 at:(slim_point){150, 95} draw:[o labelled:1]];
+    SlakPart *segments = [o.surface addSegments:3 id:21 at:(slim_point){150, 150} draw:[o labeled:3]];
+    SlakPart *note = [o.surface addPart:SlakPartShown id:22 at:(slim_point){150, 95} draw:[o labeled:1]];
     SlakPart *field = [o.surface addFieldWithId:23
                                              at:(slim_point){10, 172}
                                           width:80
@@ -884,7 +884,7 @@ const slim_test_case slak_tooltip_open_tests[] = {
     {"slak tooltip: it opens over the surface, which stays as it was", opens_over_the_surface},
     {"slak tooltip: the run loop opens and closes it", run_loop_opens_and_closes_it},
     {"slak tooltip: the pointer leaving, it lingers and fades", leaving_fades_it},
-    {"slak tooltip: a neighbour's takes the window over, on any surface", neighbour_takes_the_window_over},
+    {"slak tooltip: a neighbor's takes the window over, on any surface", neighbor_takes_the_window_over},
     {"slak tooltip: a press, a key and another app close it", acts_close_it},
     {"slak tooltip: its window and its view take it with them", window_and_view_take_it},
     {"slak tooltip: a surface let go with one waiting or open", surface_let_go},

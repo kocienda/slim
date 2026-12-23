@@ -59,7 +59,7 @@ static void draw_shape(CGContextRef ctx, const slim_display_list *list, const sl
     if (gw <= 0 || gh <= 0) {
         return;
     }
-    /* The grid fitted to the box and centred, as `preserveAspectRatio` does. */
+    /* The grid fitted to the box and centered, as `preserveAspectRatio` does. */
     CGFloat fit = fmin(v->rect.w / gw, v->rect.h / gh);
     CGContextTranslateCTM(ctx, device_pixel(v->rect.x, scale), device_pixel(v->rect.y, scale));
     CGContextScaleCTM(ctx, scale, scale);

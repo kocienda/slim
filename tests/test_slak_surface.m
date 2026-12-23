@@ -2,7 +2,7 @@
  * test_slak_surface.m — a slak surface's parts, stops and state, driven
  * without a window.
  *
- * Each part is drawn as one quad whose colour says its look, so a change of
+ * Each part is drawn as one quad whose color says its look, so a change of
  * look changes the part's list and a redraw can be counted; what each part
  * was last drawn with is kept, so the look itself can be read.
  */
@@ -35,7 +35,7 @@ static SlakLook last_look(slim_id itemId) {
     return look;
 }
 
-/* A drawer of `w` × `h` quads whose colour carries the look. */
+/* A drawer of `w` × `h` quads whose color carries the look. */
 static SlakPartDraw quad_drawer(float w, float h) {
     return ^slim_rect(slim_display_list *list, slim_id itemId, slim_point origin, SlakLook look) {
       g_looks[@(itemId)] = [NSValue valueWithBytes:&look objCType:@encode(SlakLook)];
@@ -806,7 +806,7 @@ static void surface_sends_actions_from_its_parts(void) {
  * draws, and then sends the action with the clicked row; a second click on
  * the same row sends the action alone; a double click sends the action on
  * its first press and the double action on its second. Each telling is
- * posted on the default centre too. */
+ * posted on the default center too. */
 static void surface_tells_a_lists_owner_in_the_tables_order(void) {
     [NSApplication sharedApplication];
     fixture f = make_fixture(6);
@@ -2182,7 +2182,7 @@ static void surface_animates_rows_as_the_table(void) {
 /* A row an animated change pushes out of what is seen keeps its layer,
  * moving with the rest, and is let go as the motion ends, as the table
  * drops a row view it pushed out once its animation ends (R35); a row the
- * change brings in comes with its neighbours. The caret travels with its
+ * change brings in comes with its neighbors. The caret travels with its
  * row. */
 static void surface_holds_a_pushed_row_through_its_motion(void) {
     fixture f = make_fixture(30);
@@ -2218,7 +2218,7 @@ static void surface_holds_a_pushed_row_through_its_motion(void) {
     [list removeRowsAtIndexes:rows_at(0, 1) withAnimation:SlakRowAnimationFade];
     CALayer *brought = row_layer(f, 24);
     SLIM_CHECK_MSG(brought && brought.position.y == 580 && from_point([brought animationForKey:@"position"]).y == 600,
-                   "a row the change brings into view comes up with its neighbours");
+                   "a row the change brings into view comes up with its neighbors");
     [view finishRowMotion];
 }
 

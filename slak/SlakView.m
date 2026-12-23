@@ -697,7 +697,7 @@ static BOOL slak_effect_wipes(SlakRowAnimation effect) {
             [self arrive:state.layer motion:motion];
         } else if (!settles && motion.arriveFrom[key]) {
             /* A row the change brings into what is seen comes with its
-             * neighbours from where it stood. */
+             * neighbors from where it stood. */
             CGRect from = motion.arriveFrom[key].rectValue;
             if (!CGPointEqualToPoint(from.origin, state.layer.position)) {
                 slak_row_animate(state.layer, @"position", [NSValue valueWithPoint:NSPointFromCGPoint(from.origin)],
@@ -1048,7 +1048,7 @@ static NSEventMask press_mask(slak_tracking tracking) {
     return [self autoscroll:event];
 }
 
-/* A cancelled press: a native control's loop runs on to the release and
+/* A canceled press: a native control's loop runs on to the release and
  * sends nothing, so this one takes the press's events, from `event` on, to
  * its release and drops them. */
 - (void)runOutPress:(slak_tracking)tracking from:(nullable NSEvent *)event {
@@ -1062,7 +1062,7 @@ static NSEventMask press_mask(slak_tracking tracking) {
 /* The loop. Each event is pulled with the mask the press asks for now; an
  * event the press does not use (a flags change, a right button, a second
  * left down) is taken and dropped, as the native loop takes it. A press
- * cancelled while the loop waits, or by what one of its own events set off
+ * canceled while the loop waits, or by what one of its own events set off
  * (a drag that takes the view from its window), runs on to the release,
  * throwing nothing away and sending nothing. A drag over the part is sent
  * before the queued drags are drained, since a native control drains only a
@@ -1082,7 +1082,7 @@ static NSEventMask press_mask(slak_tracking tracking) {
     slak_tracking held = SLAK_TRACK_NONE;
     for (;;) {
         if (!_pressing) {
-            /* Cancelled by what the last event set off. */
+            /* Canceled by what the last event set off. */
             if (held != SLAK_TRACK_NONE) {
                 [self runOutPress:held from:pending];
             }
@@ -1109,7 +1109,7 @@ static NSEventMask press_mask(slak_tracking tracking) {
                                               inMode:NSEventTrackingRunLoopMode];
         }
         if (!_pressing) {
-            /* Cancelled while the loop waited, as by the view leaving its
+            /* Canceled while the loop waited, as by the view leaving its
              * window. */
             [self runOutPress:tracking from:event];
             return;
@@ -1132,7 +1132,7 @@ static NSEventMask press_mask(slak_tracking tracking) {
             }
             [self send:SlakMouseDragged event:event];
             if (!_pressing) {
-                /* The drag cancelled the press: nothing is thrown away. */
+                /* The drag canceled the press: nothing is thrown away. */
                 continue;
             }
             slak_tracking now = [self pressTracking];
@@ -1280,18 +1280,18 @@ static NSEventMask press_mask(slak_tracking tracking) {
     }
     _followsWindow = YES;
     _occlusionReported = NO;
-    NSNotificationCenter *centre = NSNotificationCenter.defaultCenter;
+    NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     for (NSNotificationName name in @[
              NSWindowDidBecomeKeyNotification, NSWindowDidResignKeyNotification,
              NSWindowDidChangeOcclusionStateNotification
          ]) {
-        [centre addObserver:self selector:@selector(litReported:) name:name object:window];
+        [center addObserver:self selector:@selector(litReported:) name:name object:window];
     }
     for (NSNotificationName name in
          @[NSApplicationDidBecomeActiveNotification, NSApplicationDidResignActiveNotification]) {
-        [centre addObserver:self selector:@selector(litReported:) name:name object:NSApp];
+        [center addObserver:self selector:@selector(litReported:) name:name object:NSApp];
     }
-    [centre addObserver:self selector:@selector(windowCloses:) name:NSWindowWillCloseNotification object:window];
+    [center addObserver:self selector:@selector(windowCloses:) name:NSWindowWillCloseNotification object:window];
     [NSWorkspace.sharedWorkspace.notificationCenter
         addObserver:self
            selector:@selector(displayOptionsChanged:)
@@ -1305,13 +1305,13 @@ static NSEventMask press_mask(slak_tracking tracking) {
     if (!_followsWindow) {
         return;
     }
-    NSNotificationCenter *centre = NSNotificationCenter.defaultCenter;
+    NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     for (NSNotificationName name in @[
              NSWindowDidBecomeKeyNotification, NSWindowDidResignKeyNotification,
              NSWindowDidChangeOcclusionStateNotification, NSApplicationDidBecomeActiveNotification,
              NSApplicationDidResignActiveNotification, NSWindowWillCloseNotification
          ]) {
-        [centre removeObserver:self name:name object:nil];
+        [center removeObserver:self name:name object:nil];
     }
     [NSWorkspace.sharedWorkspace.notificationCenter
         removeObserver:self

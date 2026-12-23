@@ -18,7 +18,7 @@
 /* Whether the editor is inside its own giving up of the keyboard, where
  * its did-end notice comes before the giving up is done. */
 @property(nonatomic) BOOL resigning;
-/* Takes the type and the colours of `line`, for the text held and the text
+/* Takes the type and the colors of `line`, for the text held and the text
  * typed next. Does nothing when it wears them already. */
 - (void)wear:(const slim_text_field_line *)line;
 /* Sets every one of the system's text features, on or off, so none is left
@@ -46,7 +46,7 @@ static bool same_color(slim_color a, slim_color b) {
     return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
 }
 
-/* Whether two lines are set in the same type and colours, wherever they
+/* Whether two lines are set in the same type and colors, wherever they
  * stand. */
 static bool same_type(const slim_text_field_line *a, const slim_text_field_line *b) {
     return a->family && b->family && strcmp(a->family, b->family) == 0 && a->size == b->size &&
@@ -156,9 +156,9 @@ static bool same_type(const slim_text_field_line *a, const slim_text_field_line 
     };
 }
 
-/* In a window that is not key AppKit paints a selection its own grey, light or
+/* In a window that is not key AppKit paints a selection its own gray, light or
  * dark by the view's appearance, and leaves the ink as it was given. The
- * theme's ink says which grey it can be read on, whatever the system's
+ * theme's ink says which gray it can be read on, whatever the system's
  * appearance is. */
 - (void)appearFor:(slim_color)ink {
     BOOL light = 0.2126f * ink.r + 0.7152f * ink.g + 0.0722f * ink.b > 0.5f;

@@ -157,7 +157,7 @@ static void view_redraws_only_what_changed(void) {
 
 /* A point hits the topmost item and the topmost quad in it, by stable id. */
 static void view_hit_tests_to_stable_ids(void) {
-    static const slim_color grey = {0.5f, 0.5f, 0.5f, 1};
+    static const slim_color gray = {0.5f, 0.5f, 0.5f, 1};
     SlakView *view = make_view();
     slim_id row = slim_id_child(slim_id_root(), "row");
     slim_id face = slim_id_child(row, "face");
@@ -166,14 +166,14 @@ static void view_hit_tests_to_stable_ids(void) {
         initWithId:row
              frame:CGRectMake(20, 20, 120, 30)
              build:^(slim_display_list *list, float w, float h) {
-               slim_quad bg = {.rect = {0, 0, w, h}, .fill = grey, .fill_end = grey};
+               slim_quad bg = {.rect = {0, 0, w, h}, .fill = gray, .fill_end = gray};
                slim_dl_quad(list, face, &bg);
                slim_quad pill = {.rect = {80, 5, 30, 20}, .radii = slim_radius(10)};
                slim_dl_quad(list, badge, &pill);
                slim_dl_text(list, slim_id_child(row, "label"), (slim_point){6, 20}, "system", 12,
-                            400, grey, "Row");
+                            400, gray, "Row");
              }];
-    SlakItem *over = box_item(9, CGRectMake(130, 20, 40, 30), 99, &grey);
+    SlakItem *over = box_item(9, CGRectMake(130, 20, 40, 30), 99, &gray);
     view.items = @[ rowItem, over ];
     SLIM_CHECK_MSG([view idAtPoint:NSMakePoint(30, 35)] == face, "the row's face under its label");
     SLIM_CHECK_MSG([view idAtPoint:NSMakePoint(115, 35)] == badge, "the badge on the face");

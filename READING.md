@@ -253,7 +253,7 @@ The control shows that a zero during a resize is a frame Core Animation threw aw
 **What changed in slim because of it.**
 
 - `SlimView` pins its layer's contents to the top-left, so a stale frame is never stretched.
-- It gives the layer the page's background colour, so the strip a stale frame leaves is the page's ground rather than white. That colour has not been looked at through a resize yet.
+- It gives the layer the page's background color, so the strip a stale frame leaves is the page's ground rather than white. That color has not been looked at through a resize yet.
 - It can draw in the size change with the transaction (`drawsInResize`), detaching and reattaching the link around it.
 
 **What this does not settle.** The resize was driven programmatically, not by a mouse. AppKit paces a real drag through live resize, which is a different path, and the canvas must be read there before it goes into the app.
@@ -341,7 +341,7 @@ Scrolling:
 | R0 | Any two-finger scroll, default mode | scroll | reference [B04] | Under responsive scrolling the monitor and the application each saw one scroll event of the gesture, the first. The default mode is read through the clip's moves and the notifications: one WillStart, 48 Did, one DidEnd |
 | R1 | Two fingers, scroll slowly, lift with no flick | scroll | [B03] | Legacy: `phase` began, 59 changed, ended, no momentum. Both modes: WillStartLiveScroll before the first clip move, one DidLiveScroll a move, DidEndLiveScroll after the last. As predicted |
 | R2 | Flick and let it stop | scroll | [B03], [B10] | The glide is the scroll view's own: after the release the clip slowed by a curve of AppKit's (+24, +22.5, +21, +19.5 a step) while the momentum events posted carried −40, −38, −36, −35, and it came to rest and posted DidEndLiveScroll about 0.8 s after the release, a second before the momentum run posted had ended. So DidEnd follows AppKit's glide, not the momentum events |
-| R3 | Flick, then rest two fingers on the trackpad without moving | scroll | [B02] | The list stopped at the touch, in both modes, where R2's ran on for another 0.25 s. Responsive: DidEndLiveScroll came only when the fingers lifted (`phase=cancelled`), 0.4 s after the list had stopped. Legacy: at the momentum run's end, before `phase=maybegin`. The touch is the driver's own (a momentum end, a may-begin, a cancelled) |
+| R3 | Flick, then rest two fingers on the trackpad without moving | scroll | [B02] | The list stopped at the touch, in both modes, where R2's ran on for another 0.25 s. Responsive: DidEndLiveScroll came only when the fingers lifted (`phase=cancelled`), 0.4 s after the list had stopped. Legacy: at the momentum run's end, before `phase=maybegin`. The touch is the driver's own (a momentum end, a may-begin, a canceled) |
 | R4 | Flick on the trackpad, then press a button of a separate mouse | scroll | [B02] | **Responsive: the press does not stop the glide.** The clip's steps ran on through the press unbroken (+8, +7, press, +6, +6, +5 … +1) to the same rest as R2's, and the table took the press meanwhile. **Legacy: the press ends it.** DidEndLiveScroll was posted before the `leftMouseDown` was dispatched and the clip never moved again, though 60 more momentum events arrived. Slak today is the legacy case |
 | R5 | Turn a mouse wheel several notches alone; then flick on the trackpad and turn it one notch | scroll | [B02], [B10] | A notch alone: `phase` and `momentumPhase` none, `precise=0`, one clip move a notch with no animation, 24 points in the table (a row) and 10 in slak. Responsive: no live-scroll notification for the wheel alone. Legacy: a WillStart and DidEnd pair round the notches. A notch during a glide stopped the list at once in both modes; in the responsive mode no DidEndLiveScroll had been posted when the window closed 0.8 s later |
 | R6 | Flick into the end of the list | scroll | [B03] | Flicked up at the top: the clip went to y=−31.5 and came back to 0 over 0.7 s, DidEndLiveScroll after the last move. Slak the same, to −29. The stretch is AppKit's from posted events too |
@@ -556,7 +556,7 @@ A press's common-mode timer reads `ran` in one taking and `stalled` in the next 
 
 ### The census of looks (2026-12-21)
 
-Which states each native control draws differently from rest, read by R32 on macOS 15, 26 and 27. The reference takes, under `--looks`, a signature of what each control draws (its bitmap from `cacheDisplayInRect:toBitmapImageRep:`) once its window is key in the active app, and writes a `look` line whenever one changes, saying whether it is that rest look again. It reads after every event dispatched, after every event a tracking loop pulls, as an action is sent, and every 20 ms in every mode, so a look held inside a control's own loop or animated into is read. Rest is taken only once the window is key in the active app: taken at launch, before the driver brings the window forward, a selected segment's accent colour read as a change on 26 and 27.
+Which states each native control draws differently from rest, read by R32 on macOS 15, 26 and 27. The reference takes, under `--looks`, a signature of what each control draws (its bitmap from `cacheDisplayInRect:toBitmapImageRep:`) once its window is key in the active app, and writes a `look` line whenever one changes, saying whether it is that rest look again. It reads after every event dispatched, after every event a tracking loop pulls, as an action is sent, and every 20 ms in every mode, so a look held inside a control's own loop or animated into is read. Rest is taken only once the window is key in the active app: taken at launch, before the driver brings the window forward, a selected segment's accent color read as a change on 26 and 27.
 
 | | Hover | Pressed | Pressed, dragged off | Pressed by key | Disabled |
 |---|---|---|---|---|---|
@@ -567,7 +567,7 @@ Which states each native control draws differently from rest, read by R32 on mac
 
 Agreed on all three systems: **no native control draws a hover look**, every enabled control but the row draws a pressed look while the press is over it, the button and the segment pressed and dragged off draw rest, and a disabled control draws rest whatever is done to it. So the button, the segment and the switch each want a pressed look of slak's own, the switch's and the segment's from tokens slim does not yet carry [F07]; slak's hover looks on the segment and the switch are its own, and native has none to match.
 
-One fact the census found that is a behaviour, not a look: **a switch pressed and dragged off to its right, and released there, turns on and sends its action** on all three systems, as its knob was dragged past its middle. Whether slak's switch does the same is a difference for the search to read and close.
+One fact the census found that is a behavior, not a look: **a switch pressed and dragged off to its right, and released there, turns on and sends its action** on all three systems, as its knob was dragged past its middle. Whether slak's switch does the same is a difference for the search to read and close.
 
 Slak now draws each: a switch under a press draws its track in the pressed tokens (`-active`, on and off), and a segment under a press draws the pressed ink on the pressed wash, following the pointer on 26 and 27 and letting go of it off its own segment on 15, as R12 reads the press; dragged off the control, it draws rest. A disabled control draws no press. The button already drew one. A segment pressed by key is left to the search: native shows a look of its own before the selection settles, and slak goes straight to the selected look.
 
@@ -641,14 +641,14 @@ The readings of `briefs/slak-parity-search-brief.md`'s arc, each new, taken in t
 - **The rows that make room or close up** move by their layer's position from where they stood to their new place, on the same 0.2 s, under every option but none.
 - **None**: nothing animates. The rows jump to their places.
 - **Fade**: an inserted row's opacity runs from 0 to 1, a removed row's from 1 to 0, in its place.
-- **Gap**: an inserted row is hidden, opacity 0, while its neighbours open the space, and shown at once when they have; a removed row disappears at once and its neighbours close the space.
+- **Gap**: an inserted row is hidden, opacity 0, while its neighbors open the space, and shown at once when they have; a removed row disappears at once and its neighbors close the space.
 - **Slide up and slide down**: the row is put in a clip view (`NSTableRowsClipView`) at its place whose bounds' height runs from 0 to the row's height on an insert and from the row's to 0 on a remove, so the row is wiped in or out within its own place. **Slide up and slide down are the same wipe**, read again as slak's slides were built, alike on 15, 26 and 27: the clip's bounds animate from (0, 0, width, 0) on an insert and from (0, 0, width, 24) on a remove, their origin never moving, and the row's seen place stays at its row throughout, so the row is pinned to the clip's top and shows, or goes, from its top edge down under either option.
 - **Slide left and slide right**: the row's layer position runs from one row's width off to the left (left) or right (right) to its place on an insert, and from its place to that width off on a remove.
 - **A removed row's view** is reported removed (`didRemoveRowView`) when its animation ends, 0.2 s after the change, and at once under none.
 
 **Highlighting through a change.** The selected row's view carries its highlight. Pushed by an insert or a remove, or moved, it moves with its view on the same animation, and draws its selection once, at its new row, as the change is made. **A selected row removed with an animation fades out still drawn selected**, its view never told it is deselected, while the selection already reads none; removed under none, its view is deselected as it is removed. The table draws no hover and no pressed look of its own (R32), so a pressed or hovered row through a change is the selection's case: the press's row is the selection, and it follows its row as above.
 
-**Slak's motion.** Slak's list takes the same options under the same values (`SlakRowAnimation`), on the same timings and curve: the rows that make room or close up move by their layers' positions from where they are shown, fade runs a row's opacity, gap holds an arriving row at opacity 0 for the motion and hides a leaving one at once, letting it go as the motion ends, slide left and right run its position one row's width off that side, and slide up and down wipe it through a mask pinned to its top whose height runs between 0 and the row's. A leaving row keeps the bitmap it was last drawn with, a selected row still selected, and is dropped and told removed (-1) as its motion ends; a row an animated change pushes out of what is seen keeps its layer through the motion and is let go as it ends; a row it brings into what is seen comes with its nearest neighbour's displacement; and the keyboard's caret moves with its row on the row's motion. A move animates always, over 0.4 s.
+**Slak's motion.** Slak's list takes the same options under the same values (`SlakRowAnimation`), on the same timings and curve: the rows that make room or close up move by their layers' positions from where they are shown, fade runs a row's opacity, gap holds an arriving row at opacity 0 for the motion and hides a leaving one at once, letting it go as the motion ends, slide left and right run its position one row's width off that side, and slide up and down wipe it through a mask pinned to its top whose height runs between 0 and the row's. A leaving row keeps the bitmap it was last drawn with, a selected row still selected, and is dropped and told removed (-1) as its motion ends; a row an animated change pushes out of what is seen keeps its layer through the motion and is let go as it ends; a row it brings into what is seen comes with its nearest neighbor's displacement; and the keyboard's caret moves with its row on the row's motion. A move animates always, over 0.4 s.
 
 `just test-slim` after the reference gained the changes: 138 of 138 passed on each of 15, 26 and 27, the reference's self-driven pass among them; with `SLIM_READING_CHANGES` unset the reference is the one every earlier reading read.
 
@@ -688,7 +688,7 @@ No difference is left standing. R35 and R37 were taken before the last of the fi
 
 ## A text field (2026-12-21)
 
-**The question.** What does a native text field do when it is clicked, tabbed into, typed in, left, disabled, removed or given more than it can show? `briefs/slak-text-field-brief.md` [B05] gives a field's behaviour to AppKit, so slak's field takes each of its answers from these readings.
+**The question.** What does a native text field do when it is clicked, tabbed into, typed in, left, disabled, removed or given more than it can show? `briefs/slak-text-field-brief.md` [B05] gives a field's behavior to AppKit, so slak's field takes each of its answers from these readings.
 
 **How it was taken.** R38 to R41, by `just slim-reading` in the lab on macOS 15, 26 and 27, first native alone, and again with slak beside it (below). Under `SLIM_READING_FIELDS` the reference's table is shorter and five fields stand above it, in the key-view loop between the table and the button (`reference/Fields.m`): `first` ("alpha beta gamma") and `second`, `long` with more text than it can show, `empty` with a placeholder, and `locked`, read-only. Each is an `NSTextField` as `+textFieldWithString:` makes it, edited by the window's own field editor, neither changed. A field logs its calls, its delegate what it is told, and a sampler the field being edited with its text, selection, marked text, scroll and undo each time one changes. A Fields menu does to `first` what an owner might. What a field draws is written when the menu's Look item asks: the columns its ink spans and a signature, set against the first look.
 
@@ -761,7 +761,7 @@ The two sides are set in different type, and the native text starts 2 points fur
 
 - **A Tab pressed went back to the first field.** Slak's own tests walked the fields with the command a Tab becomes, and passed. In a window the Tab's key-down is the current event and the window goes on saying which way the keyboard is moving while the editor lets go, so the slak view, handed the keyboard back by its own editor, took itself as tabbed into and began at its first stop, or for Shift-Tab its last. The view now takes the keyboard back from its editor as itself (`takeKeyboardBack`), and a test presses the key.
 - **A read-only field could not be selected.** What a native one does had not been read. Slak's now does what R38-locked shows.
-- **A selection could not be read in a window that is not key**, under a dark theme on a Mac in light mode. No reading showed it; the page drawn off screen did. AppKit paints its own grey there, by the view's appearance, and leaves the ink as given, so the editor now takes the appearance its theme's ink asks for.
+- **A selection could not be read in a window that is not key**, under a dark theme on a Mac in light mode. No reading showed it; the page drawn off screen did. AppKit paints its own gray there, by the view's appearance, and leaves the ink as given, so the editor now takes the appearance its theme's ink asks for.
 
 **Differences kept, each with its reason.**
 
@@ -776,7 +776,7 @@ The readings are of more than one take. R38, R40 and R41 are from the last, with
 
 ## Menus (2026-12-22)
 
-**The question.** What does a native menu do from the press that opens it to the action it sends? `briefs/slak-menus-brief.md` [B02] asks it before slak's menus are built, since their behaviour is to be AppKit's. AppKit was read first, alone, and the table below is what it did. Slak's menus were built from that table and then read beside it (*Slak beside AppKit*, at the end of this section).
+**The question.** What does a native menu do from the press that opens it to the action it sends? `briefs/slak-menus-brief.md` [B02] asks it before slak's menus are built, since their behavior is to be AppKit's. AppKit was read first, alone, and the table below is what it did. Slak's menus were built from that table and then read beside it (*Slak beside AppKit*, at the end of this section).
 
 **How they were taken.** R42 to R48, on macOS 15.7.7, 26.6.2 and 27.0 in the lab. Under `SLIM_READING_MENUS` the reference (`reference/Menus.m`) has a context menu on its table with an item of every kind, a popup button with its third item checked, a pull-down button, and two menus of 80 items, a context menu on the hover view and a popup's. While a menu is open the log takes its delegate's calls, the events its loop takes from the queue, the highlighted item, and, from a thread of its own, each menu window's frame and opacity as the window server has them. Under `SLIM_READING_MENU_LOOKS` that thread also takes a signature of what each window shows, and under `SLIM_READING_MENU_MOVES` the pointer's moves are written too.
 
@@ -798,7 +798,7 @@ The readings are of more than one take. R38, R40 and R41 are from the last, with
 
 **A menu too tall, in slak.** The arrows are lucide's chevrons in a strip 20 points tall, and the entries are cut clear of them. Its window is made as tall as the menu may grow, clear above it, so a menu growing under the pointer never resizes a window.
 
-**Differences between the systems.** Only sizes: an item is 24 points tall on 26 and 27 and 22 on 15, and a pull-down stands 3 points off its button or 1. Behaviour and timing agree throughout.
+**Differences between the systems.** Only sizes: an item is 24 points tall on 26 and 27 and 22 on 15, and a pull-down stands 3 points off its button or 1. Behavior and timing agree throughout.
 
 **One thing with no rule found.** Of 27 paths aimed at an open submenu, six closed it on their first step off the parent, at 0.2 s to 0.6 s alike, when the same path at the same speed kept it open another time. Position, direction and speed do not tell them apart, so the grace in R44 is what is read as intended.
 
@@ -866,22 +866,22 @@ A submenu's window is drawn when it is asked for, which is what slak's extra is;
 
 ## Tooltips (2026-12-22)
 
-**The question.** When does a native tooltip open, where does it stand, and what takes it away? `briefs/slak-tooltips-brief.md` [B02] asks it before slak's tooltips are built, since their default behaviour is to be AppKit's. The table is AppKit read alone; *Slak's tooltips beside AppKit's*, below, sets the two side by side.
+**The question.** When does a native tooltip open, where does it stand, and what takes it away? `briefs/slak-tooltips-brief.md` [B02] asks it before slak's tooltips are built, since their default behavior is to be AppKit's. The table is AppKit read alone; *Slak's tooltips beside AppKit's*, below, sets the two side by side.
 
 **How they were taken.** R49 to R55, on macOS 15.7.7, 26.6.2 and 27.0 in the lab. Under `SLIM_READING_TIPS` the reference (`reference/Tips.m`) has a tooltip on its button, each segment, its switch, each table row, a disabled button, a text field and a button whose text is long; the hover view has none, and is where the pointer waits between two. AppKit tells a window nothing about its tooltips, so two threads write what happens: `slak_window_watch` the tooltip's window as the window server has it (`state tipwindow`), and another each place the pointer is (`state pointer`). `just slim-reading R50-gap` takes one section of a reading alone. Times are medians, with the range of all in brackets, over the three systems. The window is seen some tens of milliseconds after it is asked for, so the round number each stands for is given beside it.
 
 | | Gesture | What it showed, on all three systems unless it says |
 |---|---|---|
 | R49 | **Arriving.** Rested on each control; nudged every 0.4 s and 0.8 s; carried along a row for 5 s and 8 s without a stop | One opens about 1,590 ms (1,540 to 1,710) after the pointer **enters** the control: 1.5 s. Moving inside does not start the wait again, so a pointer that never rests opens one at the same time. The same for a button, a segment, a switch, a row and a text field |
-| R50 | **The next one.** Straight on to a neighbour; off the control for 0.1 to 4 s; after a press and after a key | With one up, a neighbour's takes over in the same window about 330 ms (250 to 360) after the pointer enters it: 0.3 s. Rows crossed on the way show nothing. The quick wait lasts for half a second after the pointer left the last one, or a press closed it: gone 163 to 486 ms, the next came in 0.3 s; gone 530 ms and more, in the full 1.5 s, though the old one was still fading. Back on the **same** control within the half second, the tooltip stays where it stood |
+| R50 | **The next one.** Straight on to a neighbor; off the control for 0.1 to 4 s; after a press and after a key | With one up, a neighbor's takes over in the same window about 330 ms (250 to 360) after the pointer enters it: 0.3 s. Rows crossed on the way show nothing. The quick wait lasts for half a second after the pointer left the last one, or a press closed it: gone 163 to 486 ms, the next came in 0.3 s; gone 530 ms and more, in the full 1.5 s, though the old one was still fading. Back on the **same** control within the half second, the tooltip stays where it stood |
 | R51 | **Staying.** The pointer left still for 25 s; moved inside the control | It stays as long as the pointer does. It does not follow the pointer |
 | R52 | **A press or a key.** A click, a right-click, a right-click that opens a menu; Down, a letter, Escape, ⌘A | Gone at once, with no fade, at the press or the key's going down. ⌘ alone does not close it. It does not come back while the pointer stays in that control, moved or not |
 | R52 | **Scrolling.** A wheel notch and a two-finger scroll over the list, a notch over the button | A scroll of the list closes it at once. After a notch the row now under the still pointer shows its own in 0.3 s; after a longer scroll, in 1.5 s from its end. Over the button, where nothing scrolls, the wheel does nothing |
 | R52 | **Another app, the window closed** | Another app made active, or ⌘Tab, closes it at once. The window closed by its owner does **not**: the tooltip stood over nothing until the reference quit, 1.5 s later |
-| R53 | **What lets one open** | Another window of the app being key makes no difference. With another app active none opens. Made active again under a still pointer, macOS 15 opened one 1.5 s later and 26 and 27 none. The keyboard's focus opens none. **A disabled control has one**, and takes over from its neighbour like any other. A press held opens none, during it or after; a click before one is due cancels it for that stay |
+| R53 | **What lets one open** | Another window of the app being key makes no difference. With another app active none opens. Made active again under a still pointer, macOS 15 opened one 1.5 s later and 26 and 27 none. The keyboard's focus opens none. **A disabled control has one**, and takes over from its neighbor like any other. A press held opens none, during it or after; a click before one is due cancels it for that stay |
 | R54 | **Where it stands** | Its left edge at the pointer and its top 19 points below it, wherever in the control the pointer is; the control's own place counts for nothing. Without room on the right it is moved left to a point from the screen's edge. Without room below it goes above, its bottom 17 points above the pointer. The edges are the screen's and not the visible frame's: one stands over the Dock |
 | R54 | **A long text** | Wrapped to a window 250 to 260 points wide. A path of 145 characters with no space in it is wrapped at the same width |
-| R55 | **Coming and going** | It arrives in one step, at full opacity. After the pointer leaves it stands half a second, then fades evenly: the first of the fade was seen at about 600 ms and the end at about 1,250 (1,130 to 1,410), so 0.5 s and then 0.7 s. A neighbour taking over during the fade is at full opacity at once |
+| R55 | **Coming and going** | It arrives in one step, at full opacity. After the pointer leaves it stands half a second, then fades evenly: the first of the fade was seen at about 600 ms and the end at about 1,250 (1,130 to 1,410), so 0.5 s and then 0.7 s. A neighbor taking over during the fade is at full opacity at once |
 
 **The defaults they give slak**, by the brief's decisions:
 
@@ -891,7 +891,7 @@ A submenu's window is drawn when it is asked for, which is what slak's extra is;
 - **[B06] What opens and closes one:** the pointer alone opens one, in an active app, with no button down. A press, a key, a scroll of what the part is in, a menu and the app no longer active close it; time does not. After a press or a key the part shows none until the pointer has left it.
 - **[B07] A disabled part** shows one.
 
-**Differences between the systems.** A line of text makes a window 18 points tall on 15 and 26 and 20 on 27. Three things differ in behaviour, all on 15, and slak follows 26 and 27 in each: the app made active under a still pointer (R53); a push button's tooltip, which on 15 covers its bezel and not its whole frame, so that near the frame's lower edge none opens (R54); and the time one stands after the pointer leaves, which in some runs on 15 is about 0.25 s and in others the half second it always is on 26 and 27.
+**Differences between the systems.** A line of text makes a window 18 points tall on 15 and 26 and 20 on 27. Three things differ in behavior, all on 15, and slak follows 26 and 27 in each: the app made active under a still pointer (R53); a push button's tooltip, which on 15 covers its bezel and not its whole frame, so that near the frame's lower edge none opens (R54); and the time one stands after the pointer leaves, which in some runs on 15 is about 0.25 s and in others the half second it always is on 26 and 27.
 
 **Kept as slak's own.** Slak's tooltip goes with its window. A tooltip over nothing, as R52 found AppKit's, is of no use to anyone.
 
@@ -903,7 +903,7 @@ A submenu's window is drawn when it is asked for, which is what slak's extra is;
 
 **What the comparison changed in slak:**
 
-- **A takeover left an empty frame.** A neighbour's tooltip was put on the screen with no opacity and made whole a frame later, seen as 60 to 90 ms of nothing in the guests, where AppKit's is whole throughout. One that arrives in one step is now whole from its first moment.
+- **A takeover left an empty frame.** A neighbor's tooltip was put on the screen with no opacity and made whole a frame later, seen as 60 to 90 ms of nothing in the guests, where AppKit's is whole throughout. One that arrives in one step is now whole from its first moment.
 - **The bubble's left edge is never to the right of the pointer.** Between two whole points AppKit takes the one to the left, and slak took the nearest. One above the pointer is rounded away from it.
 
 **How they compare now**, step for step:
@@ -937,7 +937,7 @@ A submenu's window is drawn when it is asked for, which is what slak's extra is;
 | | AppKit | slak |
 |---|---|---|
 | The step to a tooltip, by the full wait | 1,904 (1,534 to 2,203) | 1,863 (1,555 to 2,026) |
-| The step to a neighbour's, by the short wait | 524 (392 to 745) | 594 (408 to 782) |
+| The step to a neighbor's, by the short wait | 524 (392 to 745) | 594 (408 to 782) |
 | The step that left to the first of the fade | 696 (312 to 778) | 673 (521 to 772) |
 | The fade | 664 (481 to 972) | 667 (609 to 906) |
 

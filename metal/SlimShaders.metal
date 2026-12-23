@@ -4,11 +4,11 @@
  * Quads: one signed-distance fragment shader draws rounded rectangles with
  * per-corner radii, an inside border and a vertical gradient. Shadows: the
  * mask slim_shadow.c makes as WebKit does, scaled up from a cell to the point.
- * Glyphs: premultiplied sprites from the Core Text atlas, drawn in the text's colour.
+ * Glyphs: premultiplied sprites from the Core Text atlas, drawn in the text's color.
  *
- * Every colour arrives premultiplied in sRGB and leaves premultiplied, and the
+ * Every color arrives premultiplied in sRGB and leaves premultiplied, and the
  * blend is one / one-minus-source-alpha in sRGB space, which is how a browser
- * composites CSS colours.
+ * composites CSS colors.
  *
  * SlimShaderCode.m puts this file in the library: compiled, or as its text
  * after slim_shader_types.h's, for the system to compile when a renderer is
@@ -39,7 +39,7 @@ struct QuadOut {
     uint instance [[flat]];
 };
 
-/* Signed distance to a rounded box centred at the origin, y down; radii are
+/* Signed distance to a rounded box centered at the origin, y down; radii are
  * tl, tr, br, bl. */
 static float rounded_box_sd(float2 p, float2 half_size, float4 radii) {
     float r = p.x < 0.0 ? (p.y < 0.0 ? radii.x : radii.w) : (p.y < 0.0 ? radii.y : radii.z);
@@ -127,7 +127,7 @@ fragment float4 slim_shadow_fragment(ShadowOut in [[stage_in]],
                                      texture2d<float> atlas [[texture(0)]]) {
     SlimShadowInstance s = shadows[in.instance];
     int2 whole = int2(s.rect.zw), made = int2(s.uv.zw), corner = int2(s.uv.xy);
-    /* Between the centres of the four cells around the pixel's own. */
+    /* Between the centers of the four cells around the pixel's own. */
     float2 at = in.position.xy / u.scale - s.rect.xy - 0.5;
     int2 cell = int2(floor(at));
     float2 part = at - floor(at);
@@ -163,7 +163,7 @@ vertex GlyphOut slim_glyph_vertex(uint vid [[vertex_id]], uint iid [[instance_id
 fragment float4 slim_glyph_fragment(GlyphOut in [[stage_in]],
                                     texture2d<float> atlas [[texture(0)]]) {
     constexpr sampler nearest(coord::pixel, filter::nearest, address::clamp_to_edge);
-    /* The texel is the glyph already in its colour, premultiplied; the
+    /* The texel is the glyph already in its color, premultiplied; the
      * instance's alpha fades it for translucent text. */
     return atlas.sample(nearest, in.texel) * in.color.a;
 }
@@ -189,7 +189,7 @@ fragment float4 slim_layer_fragment(LayerOut in [[stage_in]],
                                     float4 beneath [[color(0)]]) {
     /* Core Graphics ends a transparency layer in whole 8-bit steps, each
      * term rounded on its own: the layer scaled by the opacity's byte, then
-     * what is beneath scaled by what that leaves. Measured over every grey
+     * what is beneath scaled by what that leaves. Measured over every gray
      * on five grounds at two opacities, with no miss. */
     float a8 = round(opacity * 255.0);
     float4 s = round(round(layer.read(uint2(in.position.xy)) * 255.0) * a8 / 255.0);

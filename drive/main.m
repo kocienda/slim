@@ -65,7 +65,7 @@
  *                             type-select delegate on both sides
  *
  *   wait <secs>
- *   move <part> [dx dy]       the pointer to a part's centre, moved off by dx dy
+ *   move <part> [dx dy]       the pointer to a part's center, moved off by dx dy
  *   click <part> [dx dy] [xN] [right] [ctrl]
  *   down [<part>]  drag <part> [dx dy]  up
  *   down [<part>] right       the same with the right button, until `up`
@@ -78,7 +78,7 @@
  *   flick <v>                 a flick and its glide, v points a tick at release
  *   at <ms> <step>            a step taken that long into the next flick's glide,
  *                             by the clock
- *   touch                     fingers rested and lifted: may-begin, cancelled
+ *   touch                     fingers rested and lifted: may-begin, canceled
  *   wheel <notches>           a mouse wheel, one legacy event a notch
  *   other show|cover|uncover|gone   a window of another app
  *   other front               that app made the active one, with no click
@@ -330,8 +330,8 @@ static void find_ax_window(void) {
     CFRelease(app);
 }
 
-/* The centre of one of the window's title bar buttons, or NO. */
-static BOOL title_button(CFStringRef attribute, CGPoint *centre) {
+/* The center of one of the window's title bar buttons, or NO. */
+static BOOL title_button(CFStringRef attribute, CGPoint *center) {
     CFTypeRef button = NULL, position = NULL, size = NULL;
     BOOL found = NO;
     if (gAXWindow && AXUIElementCopyAttributeValue(gAXWindow, attribute, &button) == kAXErrorSuccess && button) {
@@ -341,7 +341,7 @@ static BOOL title_button(CFStringRef attribute, CGPoint *centre) {
             AXUIElementCopyAttributeValue(button, kAXSizeAttribute, &size) == kAXErrorSuccess && size) {
             AXValueGetValue(position, kAXValueTypeCGPoint, &at);
             AXValueGetValue(size, kAXValueTypeCGSize, &is);
-            *centre = CGPointMake(at.x + is.width / 2, at.y + is.height / 2);
+            *center = CGPointMake(at.x + is.width / 2, at.y + is.height / 2);
             found = YES;
         }
     }

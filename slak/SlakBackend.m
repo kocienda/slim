@@ -36,7 +36,7 @@ static slim_corners scaled(slim_corners c, float scale) {
     return (slim_corners){c.tl * scale, c.tr * scale, c.br * scale, c.bl * scale};
 }
 
-/* The background over the border box (a colour, or a gradient clipped to
+/* The background over the border box (a color, or a gradient clipped to
  * the shape), then a uniform inside border as the ring between the outer
  * edge and the inner one, filled even-odd: the order and the shapes the
  * Metal backend's Core Graphics boxes use, drawn in place. */
@@ -84,9 +84,9 @@ static void draw_quad(CGContextRef ctx, CGColorSpaceRef srgb, const slim_quad *q
     }
 }
 
-/* An outer box shadow: WebKit's mask in the shadow's colour, a picture of one
+/* An outer box shadow: WebKit's mask in the shadow's color, a picture of one
  * pixel a point that Core Graphics scales up, as it does for WebKit
- * (slim_shadow.h). With no blur it is the box itself, in the colour. */
+ * (slim_shadow.h). With no blur it is the box itself, in the color. */
 static void draw_shadow(CGContextRef ctx, CGColorSpaceRef srgb, const slim_shadow *s,
                         float scale) {
     if (s->color.a <= 0) {

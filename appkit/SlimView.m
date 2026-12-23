@@ -61,7 +61,7 @@
     return YES;
 }
 
-/* The view covers every point it owns when its clear colour does. */
+/* The view covers every point it owns when its clear color does. */
 - (BOOL)isOpaque {
     return _background.a >= 1;
 }
@@ -194,7 +194,7 @@ static const CFIndex kCoreAnimationCommitOrder = 2000000;
     [self setNeedsSlimDraw];
 }
 
-/* The layer wears the clear colour too, so the strip a frame of an older
+/* The layer wears the clear color too, so the strip a frame of an older
  * size leaves uncovered while the window grows is the page's ground rather
  * than the window's own white. */
 - (void)setBackground:(slim_color)background {
@@ -212,7 +212,7 @@ static const CFIndex kCoreAnimationCommitOrder = 2000000;
     CGFloat parts[4] = {background.r, background.g, background.b, background.a};
     CGColorRef color = CGColorCreate(srgb, parts);
     _metalLayer.backgroundColor = color;
-    /* An opaque clear colour covers every pixel before the list draws. */
+    /* An opaque clear color covers every pixel before the list draws. */
     _metalLayer.opaque = background.a >= 1;
     CGColorRelease(color);
     CGColorSpaceRelease(srgb);

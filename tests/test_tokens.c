@@ -43,7 +43,7 @@ static void misses_fall_back(void) {
     slim_color fallback = slim_rgba(0.25f, 0.5f, 0.75f, 1);
     slim_color got = slim_token_color(t, "no-such-token", fallback);
     SLIM_CHECK(got.r == fallback.r && got.b == fallback.b);
-    /* A length is not a colour. */
+    /* A length is not a color. */
     got = slim_token_color(t, "tug-radius-lg", fallback);
     SLIM_CHECK(got.g == fallback.g);
     SLIM_CHECK(slim_token_number(t, "tug-font-family-mono", -1) == -1);
@@ -67,7 +67,7 @@ static void absent_is_per_theme(void) {
 const slim_test_case slim_token_tests[] = {
     {"every theme is in the table", every_theme_is_there},
     {"token names are sorted for lookup", names_are_sorted},
-    {"lookups read colours, lengths, durations and text", lookups_read_each_kind},
+    {"lookups read colors, lengths, durations and text", lookups_read_each_kind},
     {"a missing or mistyped token falls back", misses_fall_back},
     {"a name a theme does not declare is absent there", absent_is_per_theme},
     {NULL, NULL},

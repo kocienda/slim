@@ -386,12 +386,12 @@ static const slim_id kPinned = 1;
         _pinned = [NSMutableArray array];
         /* For as long as the app runs, as this is. None stands beside an open
          * menu, the system's or slak's. */
-        NSNotificationCenter *centre = NSNotificationCenter.defaultCenter;
+        NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
         for (NSNotificationName name in @[ SlakMenuDidOpenNotification, NSMenuDidBeginTrackingNotification ]) {
-            [centre addObserver:self selector:@selector(menuOpened:) name:name object:nil];
+            [center addObserver:self selector:@selector(menuOpened:) name:name object:nil];
         }
         for (NSNotificationName name in @[ SlakMenuDidCloseNotification, NSMenuDidEndTrackingNotification ]) {
-            [centre addObserver:self selector:@selector(menuClosed:) name:name object:nil];
+            [center addObserver:self selector:@selector(menuClosed:) name:name object:nil];
         }
     }
     return self;
@@ -743,7 +743,7 @@ static const slim_id kPinned = 1;
         return;
     }
     _following = follow;
-    NSNotificationCenter *centre = NSNotificationCenter.defaultCenter;
+    NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
     for (NSNotificationName name in @[
              NSViewFrameDidChangeNotification, NSViewBoundsDidChangeNotification, NSWindowDidMoveNotification,
              NSWindowDidResizeNotification, NSWindowDidChangeOcclusionStateNotification,
@@ -751,9 +751,9 @@ static const slim_id kPinned = 1;
              NSApplicationDidChangeScreenParametersNotification
          ]) {
         if (follow) {
-            [centre addObserver:self selector:@selector(moved:) name:name object:nil];
+            [center addObserver:self selector:@selector(moved:) name:name object:nil];
         } else {
-            [centre removeObserver:self name:name object:nil];
+            [center removeObserver:self name:name object:nil];
         }
     }
 }

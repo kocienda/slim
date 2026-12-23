@@ -76,7 +76,7 @@ static void quad_fill_and_corners(void) {
     SLIM_CHECK(px != nil);
     uint8_t c[4];
     [px rgbaAtX:40 y:30 into:c];
-    SLIM_CHECK_MSG(c[0] == 255 && c[1] == 0 && c[2] == 0, "the centre is the fill");
+    SLIM_CHECK_MSG(c[0] == 255 && c[1] == 0 && c[2] == 0, "the center is the fill");
     [px rgbaAtX:10 y:10 into:c];
     SLIM_CHECK_MSG(c[0] < 8, "the rounded corner is clear");
     [px rgbaAtX:5 y:30 into:c];
@@ -107,9 +107,9 @@ static void quad_border_and_gradient(void) {
     [px rgbaAtX:1 y:50 into:c];
     SLIM_CHECK_MSG(c[0] == 255 && c[1] == 255 && c[2] == 255, "the border is inside the box");
     [px rgbaAtX:20 y:6 into:c];
-    SLIM_CHECK_MSG(c[2] > 200 && c[1] < 40, "the top of the gradient is its first colour");
+    SLIM_CHECK_MSG(c[2] > 200 && c[1] < 40, "the top of the gradient is its first color");
     [px rgbaAtX:20 y:93 into:c];
-    SLIM_CHECK_MSG(c[1] > 200 && c[2] < 40, "the bottom of the gradient is its last colour");
+    SLIM_CHECK_MSG(c[1] > 200 && c[2] < 40, "the bottom of the gradient is its last color");
 }
 
 static void shadow_falls_off(void) {
@@ -165,7 +165,7 @@ static void text_draws_glyphs(void) {
     }
     SLIM_CHECK_MSG(inked > 500, "the line inks a few hundred pixels");
     SLIM_CHECK_MSG(solid > 100, "stems are drawn at full coverage");
-    SLIM_CHECK_MSG(stray == 0, "text is drawn in its own colour only");
+    SLIM_CHECK_MSG(stray == 0, "text is drawn in its own color only");
     /* The baseline is at 24pt, 48px: nothing but descenders below 56px. */
     NSUInteger below = 0;
     for (NSUInteger y = 58; y < px.height; y++) {
@@ -295,8 +295,8 @@ static void compiled_shaders_draw_as_their_source(void) {
 }
 
 /* A group is drawn whole and then faded once, as CSS `opacity` is, and the
- * fade rounds as Core Graphics ends a transparency layer: grey 200 at 0.65
- * over grey 64 is 152, and grey 100 drawn over it inside the group is 87.
+ * fade rounds as Core Graphics ends a transparency layer: gray 200 at 0.65
+ * over gray 64 is 152, and gray 100 drawn over it inside the group is 87.
  * Faded one element at a time, the inner quad would show the outer through
  * it and read near 118. */
 static void group_fades_once(void) {
@@ -338,7 +338,7 @@ static void full_atlas_starts_over(void) {
     SLIM_CHECK(used != nil);
     slim_display_list dl;
     slim_dl_init(&dl);
-    /* Six glyphs near 100 px square, in a colour of its own each time: about
+    /* Six glyphs near 100 px square, in a color of its own each time: about
      * 45,000 texels a line of the atlas's four million, so it fills near the
      * ninetieth line. */
     for (int i = 0; i < 200; i++) {
@@ -382,7 +382,7 @@ static void canvas_makes_no_atlas(void) {
     uint8_t at[4];
     /* At 2x the column at 24 pt covers device pixels 48 and 49. */
     [px rgbaAtX:48 y:10 into:at];
-    SLIM_CHECK_MSG(near(at[0], 153, 1) && at[3] == 255, "the column is the grid colour");
+    SLIM_CHECK_MSG(near(at[0], 153, 1) && at[3] == 255, "the column is the grid color");
     [px rgbaAtX:50 y:10 into:at];
     SLIM_CHECK_MSG(near(at[0], 51, 1), "past the column is the canvas");
 

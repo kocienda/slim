@@ -116,7 +116,7 @@ describe("shapes to paths", () => {
 
   test("an arc stays on its circle and takes the side its flags name", () => {
     /* A quarter from the top to the right, and the three quarters the other
-     * way, about the same centre. The flags run into the numbers. */
+     * way, about the same center. The flags run into the numbers. */
     for (const [d, curves] of [
       ["M12 2a10 10 0 0110 10", 1],
       ["M12 2a10 10 0 1010 10", 3],

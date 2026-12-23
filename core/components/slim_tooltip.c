@@ -6,7 +6,7 @@
  * the overlay shadow, and 6px by 10px of padding around text no wider than
  * 300px or facts no wider than 27rem. It is as wide as what it holds needs.
  *
- * Text and the shortcut's badge stand side by side, 6px apart and centred on
+ * Text and the shortcut's badge stand side by side, 6px apart and centered on
  * each other. The badge keeps its width and the text wraps in what is left.
  *
  * Facts are rows down the block, 2px apart, each as wide as the block. A list

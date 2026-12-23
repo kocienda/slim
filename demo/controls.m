@@ -199,7 +199,7 @@ typedef void (^DemoSet)(slak_tooltip_choices *c, double value);
                                             [self.kit note:[NSString stringWithFormat:@"Switch %s is %s", label, part.on ? "on" : "off"]];
                                           }];
         [self tip:made
-                 text:looks[i].tone ? [NSString stringWithFormat:@"A switch in %s's colour", looks[i].tone]
+                 text:looks[i].tone ? [NSString stringWithFormat:@"A switch in %s's color", looks[i].tone]
                                     : [NSString stringWithFormat:@"A switch of size %s", label]
              shortcut:nil];
         [switches addObject:made];
@@ -358,7 +358,7 @@ typedef void (^DemoSet)(slak_tooltip_choices *c, double value);
     for (int i = 0; i < (int)badges.count; i++) {
         const BOOL role = i < DEMO_COUNT(kRoles);
         [self tip:badges[(NSUInteger)i]
-                 text:role ? [NSString stringWithFormat:@"A badge in %s's colour", kRoles[i]]
+                 text:role ? [NSString stringWithFormat:@"A badge in %s's color", kRoles[i]]
                            : [NSString stringWithFormat:@"A badge of size %s", kSizes[SLIM_SIZE_XS + i - DEMO_COUNT(kRoles)]]
              shortcut:nil];
     }

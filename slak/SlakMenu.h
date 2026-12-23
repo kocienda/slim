@@ -26,7 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 @class SlakPart;
 @class SlakView;
 
-/* Posted on the default centre as a menu opens and once it is gone, with the
+/* Posted on the default center as a menu opens and once it is gone, with the
  * menu as the object. */
 extern NSNotificationName const SlakMenuDidOpenNotification;
 extern NSNotificationName const SlakMenuDidCloseNotification;

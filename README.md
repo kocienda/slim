@@ -1,11 +1,11 @@
 # Slim
 
-Slim draws user interfaces natively on macOS, in C and Objective-C, with no web view and no dependencies beyond Apple's frameworks. It runs on macOS 15 and later.
+Slim draws user interfaces natively on macOS, in C and Objective-C, with no dependencies beyond Apple's frameworks. It runs on macOS 15 and later.
 
 It has two layers:
 
 - **Slim** is the drawing. Functions such as `slim_push_button_draw` turn a control's state into a **display list**, a flat list of boxes, shadows, text and icons. The list can be drawn on the GPU with Metal or with Core Graphics.
-- **Slak** is the behaviour. It puts slim's controls in an AppKit view and makes them act as AppKit's own do: buttons, switches, segmented controls, lists, text fields, menus and tooltips, with the pointer and the keyboard.
+- **Slak** is the behavior. It puts slim's controls in an AppKit view and makes them act as AppKit's own do: buttons, switches, segmented controls, lists, text fields, menus and tooltips, with the pointer and the keyboard.
 
 The controls are push button, popup button, switch, chip, badge, list row, segmented control, text field, menu and tooltip. There are 20 themes, all of [Lucide](https://lucide.dev)'s icons, and the system's own symbols.
 
@@ -19,7 +19,7 @@ Slim is a Swift package. In Xcode, choose *File ▸ Add Package Dependencies…*
 .package(url: "https://github.com/kocienda/slim.git", exact: "0.1.0")
 ```
 
-It has two products. Add both `Slim` and `Slak` to your target, or `Slim` alone if you want the drawing and not the behaviour.
+It has two products. Add both `Slim` and `Slak` to your target, or `Slim` alone if you want the drawing and not the behavior.
 
 **Name an exact version.** While the major version is 0, a new minor version, such as 0.2.0, may change the API. A patch, such as 0.1.1, does not. [`release-notes/`](release-notes) says what each version asks an app to change.
 
@@ -246,7 +246,7 @@ just slim-gallery --page menu --out build/menu.png   # one page drawn to a pictu
 |---|---|
 | `core/` | The display list, the controls, the themes and the icons, in plain C |
 | `metal/` | Drawing a display list on the GPU, the shaders, and fonts |
-| `slak/` | Drawing one with Core Graphics, and the behaviour: views, surfaces, lists, fields, menus, tooltips |
+| `slak/` | Drawing one with Core Graphics, and the behavior: views, surfaces, lists, fields, menus, tooltips |
 | `appkit/` | `SlimView`, a view that draws with Metal |
 | `include/`, `Package.swift` | The Swift package, and the headers an app sees |
 | `fonts/` | IBM Plex and Tug Keys, which the build embeds |

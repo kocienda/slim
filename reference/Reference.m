@@ -1029,7 +1029,7 @@ NSInteger RefRowCount(void) {
     if (_looks) {
         /* Rest is what the controls draw with the window key in the
          * active app, which comes when the driver brings it forward, not
-         * at launch: a selected segment takes the accent colour then. */
+         * at launch: a selected segment takes the accent color then. */
         [NSNotificationCenter.defaultCenter addObserver:self
                                                selector:@selector(windowBecameKey:)
                                                    name:NSWindowDidBecomeKeyNotification

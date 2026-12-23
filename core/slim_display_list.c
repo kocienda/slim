@@ -84,7 +84,7 @@ static slim_element *push(slim_display_list *dl) {
     return el;
 }
 
-/* A colour as a screen can show it. Theme colours are held in extended sRGB
+/* A color as a screen can show it. Theme colors are held in extended sRGB
  * so that a mix sees a channel out of gamut as WebKit's color-mix() does;
  * what is drawn is clipped to the gamut, as WebKit draws it. */
 static float clip01(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }

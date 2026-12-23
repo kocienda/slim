@@ -16,7 +16,7 @@
  * window that was.
  *
  * The editor draws the same glyphs on the same pixels slak does, so nothing
- * shifts as an edit begins or ends. It takes its font, spacing, colours and
+ * shifts as an edit begins or ends. It takes its font, spacing, colors and
  * baseline from the line slak would draw (`slim_text_field_line`), its clip
  * is that line's, on whole device pixels as slak cuts it, and its baseline is
  * put on the device pixel slak rounds to.

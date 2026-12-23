@@ -37,12 +37,12 @@ static bool same_color(slim_color a, slim_color b) {
     return close_to(a.r, b.r) && close_to(a.g, b.g) && close_to(a.b, b.b) && close_to(a.a, b.a);
 }
 
-/* A theme colour as the table holds it: extended sRGB, what a mix reads. */
+/* A theme color as the table holds it: extended sRGB, what a mix reads. */
 static slim_color raw_token(const slim_theme *t, const char *name) {
     return slim_token_color(t, name, slim_rgba(1, 0, 1, 1));
 }
 
-/* A theme colour as a display list holds it once drawn: clipped to sRGB. */
+/* A theme color as a display list holds it once drawn: clipped to sRGB. */
 static slim_color token(const slim_theme *t, const char *name) {
     slim_color c = raw_token(t, name);
     c.r = fminf(fmaxf(c.r, 0), 1);
@@ -84,7 +84,7 @@ static void push_button_geometry_and_paint(void) {
     SLIM_CHECK(close_to(t->text.tracking, 0.72f));
     SLIM_CHECK(t->text.weight == 600);
     SLIM_CHECK_MSG(close_to(t->text.origin.x, 10 + 1 + 20), "label starts after border and padding");
-    /* Centred: the content box is 30 tall from y=21; the line is 12 (9.6 up, 2.4 down). */
+    /* Centered: the content box is 30 tall from y=21; the line is 12 (9.6 up, 2.4 down). */
     SLIM_CHECK(close_to(t->text.origin.y, 21 + (30 - 12) / 2.0f + 9.6f));
     slim_dl_free(&dl);
 }
@@ -151,7 +151,7 @@ static void push_button_icon_alone_is_square(void) {
     SLIM_CHECK(i && i->kind == SLIM_EL_VECTOR && !slim_dl_find(&dl, slim_id_child(3, "label")));
     SLIM_CHECK_MSG(close_to(i->vector.rect.x, 17) && close_to(i->vector.rect.y, 27) &&
                        close_to(i->vector.rect.w, 14) && close_to(i->vector.rect.h, 14),
-                   "the sm icon size, centred");
+                   "the sm icon size, centered");
     SLIM_CHECK(close_to(i->vector.shape.stroke_width, 2));
     SLIM_CHECK(same_color(i->vector.ink, token(ironclad(), "tug7-element-control-icon-filled-danger-hover")));
     /* A tinted look, a lit toggle's too, gives the icon its label's ink. */
@@ -239,7 +239,7 @@ static void switch_draws_its_press(void) {
     slim_switch_draw(&dl, &ui, 9, (slim_point){0, 0}, &danger);
     SLIM_CHECK_MSG(same_color(slim_dl_find(&dl, 9)->quad.fill,
                               token(ironclad(), "tug7-surface-toggle-track-normal-danger-active")),
-                   "a role's track has its own pressed colour");
+                   "a role's track has its own pressed color");
     slim_dl_reset(&dl);
     slim_switch off = {.size = SLIM_SIZE_MD, .pointer = SLIM_POINTER_ACTIVE};
     slim_switch_draw(&dl, &ui, 9, (slim_point){0, 0}, &off);
@@ -323,7 +323,7 @@ static void chip_carries_its_remove_button(void) {
     const slim_element *x = slim_dl_find(&dl, slim_id_child(remove, "icon"));
     SLIM_CHECK(x && close_to(x->vector.rect.w, 10) &&
                same_color(x->vector.ink, token(ironclad(), "tug7-element-control-icon-ghost-action-hover")));
-    /* The label's 13 (10.4 up) is centred in the button's 20. */
+    /* The label's 13 (10.4 up) is centered in the button's 20. */
     SLIM_CHECK(close_to(slim_dl_find(&dl, slim_id_child(5, "label"))->text.origin.y, 41 + 3.5f + 10.4f));
     /* Drawn apart, the button's room is kept and nothing is in it. */
     c.remove_apart = true;
@@ -423,7 +423,7 @@ static void segmented_control_equal_columns(void) {
     SLIM_CHECK(same_color(pill->quad.fill, token(ironclad(), "tug7-surface-toggle-primary-normal-on-rest")));
     SLIM_CHECK(slim_dl_find(&dl, slim_id_child(slim_id_index(id, 0), "pill")) == NULL);
     const slim_element *a = slim_dl_find(&dl, slim_id_child(slim_id_index(id, 0), "label"));
-    SLIM_CHECK_MSG(close_to(a->text.origin.x, 3 + (col - 6.5f) / 2), "labels centre in their column");
+    SLIM_CHECK_MSG(close_to(a->text.origin.x, 3 + (col - 6.5f) / 2), "labels center in their column");
     for (int i = 0; i < 3; i++) {
         SLIM_CHECK_MSG(slim_dl_find(&dl, slim_id_child(slim_id_index(id, i), "pipe")) == NULL,
                        "a selected middle segment hides both seams");
@@ -431,13 +431,13 @@ static void segmented_control_equal_columns(void) {
 
     /* With the first selected, only the seam between the two unselected
      * segments carries the pipe: at the later one's left edge, inset an
-     * eighth of its height top and bottom, in the border colour. */
+     * eighth of its height top and bottom, in the border color. */
     slim_dl_reset(&dl);
     c.selected = 0;
     slim_segmented_control_draw(&dl, &ui, id, (slim_point){0, 0}, &c);
     SLIM_CHECK(slim_dl_find(&dl, slim_id_child(slim_id_index(id, 1), "pipe")) == NULL);
     const slim_element *pipe = slim_dl_find(&dl, slim_id_child(slim_id_index(id, 2), "pipe"));
-    SLIM_CHECK_MSG(pipe != NULL, "two unselected neighbours share a pipe");
+    SLIM_CHECK_MSG(pipe != NULL, "two unselected neighbors share a pipe");
     SLIM_CHECK(close_to(pipe->quad.rect.x, 3 + 2 * (col + 4)) && close_to(pipe->quad.rect.w, 1));
     SLIM_CHECK(close_to(pipe->quad.rect.y, 3 + 3.75f) && close_to(pipe->quad.rect.h, 30 - 7.5f));
     SLIM_CHECK(same_color(pipe->quad.fill, token(ironclad(), "tug7-element-segment-border-normal-plain-rest")));
@@ -482,7 +482,7 @@ static void segmented_control_draws_its_press(void) {
 
 /* A field's box and line at each size: the height is the size's, border
  * included, and the text sits after the border and the padding, its 1.4 em
- * line centred, cut to the content box. */
+ * line centered, cut to the content box. */
 static void text_field_box_and_line(void) {
     slim_display_list dl;
     slim_dl_init(&dl);
@@ -510,7 +510,7 @@ static void text_field_box_and_line(void) {
         SLIM_CHECK(close_to(t->text.origin.x, 10 + 1 + want[i].pad));
         /* The fixed line is one em, 0.8 of it above the baseline. */
         SLIM_CHECK_MSG(fabsf(t->text.origin.y - (20 + want[i].height / 2 + 0.3f * want[i].font)) < 0.03f,
-                       "the line is centred in the box");
+                       "the line is centered in the box");
         SLIM_CHECK(t->text.clipped && close_to(t->text.clip.x, 10 + 1 + want[i].pad) &&
                    close_to(t->text.clip.w, 200 - 2 * (1 + want[i].pad)));
     }
@@ -877,7 +877,7 @@ static void list_row_title_field(void) {
     slim_dl_free(&dl);
 }
 
-/* A row's icon and its text are each centred on the row, and an icon taller
+/* A row's icon and its text are each centered on the row, and an icon taller
  * than the text makes the row taller. */
 static void list_row_leading_icon(void) {
     slim_display_list dl;
@@ -919,8 +919,8 @@ static void list_row_leading_icon(void) {
     slim_dl_free(&dl);
 }
 
-/* An icon stands before its label, after it or on both sides, the run centred
- * in the segment; alone it is centred, and padded less. */
+/* An icon stands before its label, after it or on both sides, the run centered
+ * in the segment; alone it is centered, and padded less. */
 static void segmented_control_icons(void) {
     slim_display_list dl;
     slim_dl_init(&dl);
@@ -957,8 +957,8 @@ static void segmented_control_icons(void) {
         }
         const float left = first == label ? label->text.origin.x : first->vector.rect.x;
         const float right = last == label ? label->text.origin.x + 13 : last->vector.rect.x + 16;
-        const float centre = 3 + (float)i * (col + 4) + col / 2;
-        SLIM_CHECK_MSG(fabsf((left + right) / 2 - centre) <= 1.0f / 64, "the run is centred");
+        const float center = 3 + (float)i * (col + 4) + col / 2;
+        SLIM_CHECK_MSG(fabsf((left + right) / 2 - center) <= 1.0f / 64, "the run is centered");
         if (before && label) {
             SLIM_CHECK(close_to(label->text.origin.x - before->vector.rect.x, 22));
         }
@@ -1061,7 +1061,7 @@ static void menu_item_parts(void) {
     const slim_element *check = entry_part(&dl, 0, "check"), *icon = entry_part(&dl, 0, "icon");
     SLIM_CHECK(check && close_to(check->vector.rect.x, x) && close_to(check->vector.rect.y, box.y + 5));
     SLIM_CHECK(icon && close_to(icon->vector.rect.x, x + 20) && close_to(icon->vector.rect.w, 12));
-    SLIM_CHECK_MSG(close_to(icon->vector.rect.y, box.y + 6), "centred up and down in its box");
+    SLIM_CHECK_MSG(close_to(icon->vector.rect.y, box.y + 6), "centered up and down in its box");
     SLIM_CHECK(close_to(entry_part(&dl, 0, "label")->text.origin.x, x + 42));
     SLIM_CHECK(close_to(entry_part(&dl, 0, "reason")->text.origin.x, right - 18));
     SLIM_CHECK(close_to(entry_part(&dl, 0, "shortcut")->text.origin.x, right - 18 - 6 - 12));
@@ -1333,7 +1333,7 @@ const slim_test_case slim_component_tests[] = {
     {"push button: box from its tokens, label uppercased and tracked", push_button_geometry_and_paint},
     {"push button: disabled filled falls back to outlined, faded", push_button_disabled_filled_falls_back},
     {"push button: a lit toggle is tinted accent", push_button_toggle_on_is_tinted_accent},
-    {"push button: an icon alone is centred in a square", push_button_icon_alone_is_square},
+    {"push button: an icon alone is centered in a square", push_button_icon_alone_is_square},
     {"push button: an icon stands before its label", push_button_icon_before_its_label},
     {"popup button: its box, its label and its chevron, and a width held", popup_button_geometry_and_paint},
     {"switch: track and thumb, off and on", switch_track_and_thumb},
@@ -1347,11 +1347,11 @@ const slim_test_case slim_component_tests[] = {
     {"badge: no size cuts its descenders", badge_keeps_its_descenders},
     {"list row: its rename field stands on the title and clear of the icon", list_row_title_field},
     {"list row: flush at rest, then pill selected with ground and wash", list_row_layers},
-    {"list row: a leading icon is centred on the row", list_row_leading_icon},
+    {"list row: a leading icon is centered on the row", list_row_leading_icon},
     {"segmented control: equal columns, the selected pill, the pipes", segmented_control_equal_columns},
     {"segmented control: a press draws the pressed segment", segmented_control_draws_its_press},
     {"segmented control: icons at each position, and alone", segmented_control_icons},
-    {"text field: each size's box, its line centred and cut to the padding", text_field_box_and_line},
+    {"text field: each size's box, its line centered and cut to the padding", text_field_box_and_line},
     {"text field: edited, it draws no text and tells the editor its line", text_field_edited},
     {"text field: each state's fill, ink and border, and which wins", text_field_states},
     {"text field: the placeholder stands where the value will", text_field_placeholder},

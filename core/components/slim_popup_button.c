@@ -59,7 +59,7 @@ slim_rect slim_popup_button_draw(slim_display_list *dl, slim_ui *ui, slim_id id,
     }
     slim_dl_quad(dl, id, &q);
     const slim_point at = {
-        slim_centred_text_x(text_x, m),
+        slim_centered_text_x(text_x, m),
         slim_baseline_in(box.y + kBorder, height - 2 * kBorder, m),
     };
     slim_dl_text(dl, slim_id_child(id, "label"), at, family, font_size, weight,

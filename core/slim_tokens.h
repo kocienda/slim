@@ -53,7 +53,7 @@ const slim_theme *slim_theme_named(const char *name);
  * name is unknown or the theme does not declare it. */
 const slim_token *slim_token_get(const slim_theme *theme, const char *name);
 
-/* A colour token, or `fallback` when it is missing or not a colour. */
+/* A color token, or `fallback` when it is missing or not a color. */
 slim_color slim_token_color(const slim_theme *theme, const char *name, slim_color fallback);
 
 /* A length, duration or number token, or `fallback`. */

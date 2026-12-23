@@ -8,7 +8,7 @@
  * `mouseDown:`, and lets the loop pull them through
  * `nextEventMatchingMask:untilDate:inMode:dequeue:` and throw away what it
  * throws away through `discardEventsMatchingMask:beforeEvent:`, as it does
- * under a person's hand. What is left on the queue afterwards is read the
+ * under a person's hand. What is left on the queue afterward is read the
  * same way.
  *
  * If the queue does not serve a posted event to a test process, the loop

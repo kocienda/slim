@@ -78,7 +78,7 @@ typedef struct {
 
 /* A native tooltip's. */
 slak_tooltip_choices slak_tooltip_native(void);
-/* The deck's: centred 6 points above its part with an arrow, 200 ms after the
+/* The deck's: centered 6 points above its part with an arrow, 200 ms after the
  * pointer enters, growing in over 100 ms and out over 80, and on focus. */
 slak_tooltip_choices slak_tooltip_deck(void);
 /* The same with motion reduced: it comes and goes in one step, when it would
@@ -121,7 +121,7 @@ slak_tooltip_place slak_tooltip_put(slak_tooltip_placement placement, const slim
 
 /*
  * One surface's tooltip: at most one, standing, waiting, or both, as when a
- * neighbour is about to take over. Zeroed but for `active`, it is ready. Read
+ * neighbor is about to take over. Zeroed but for `active`, it is ready. Read
  * `part`, `choices`, `by_focus` and `wanted`; the rest is the rules' own.
  *
  * A part is any number but 0 that is its own: a row and a segment each have

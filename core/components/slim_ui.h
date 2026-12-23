@@ -1,6 +1,6 @@
 /*
  * slim_ui.h — what the primitives share: token reads by formatted name,
- * colour arithmetic as CSS does it, and text placement in a line box.
+ * color arithmetic as CSS does it, and text placement in a line box.
  * Private to core/components/.
  */
 #ifndef SLIM_UI_H
@@ -8,7 +8,7 @@
 
 #include "slim_components.h"
 
-/* The colour token `fmt` names. Absent: counted on `ui`, painted magenta. */
+/* The color token `fmt` names. Absent: counted on `ui`, painted magenta. */
 slim_color slim_ui_color(slim_ui *ui, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 
 /* A length or number token. Absent: counted, and 0. */
@@ -18,7 +18,7 @@ float slim_ui_number(slim_ui *ui, const char *fmt, ...) __attribute__((format(pr
 const char *slim_ui_string(slim_ui *ui, const char *name);
 
 /* The shadow token `name`, cast by a box of `rect` and corner `radius`.
- * Absent: counted, and a shadow with no colour. */
+ * Absent: counted, and a shadow with no color. */
 slim_shadow slim_ui_shadow(slim_ui *ui, const char *name, slim_rect rect, float radius);
 
 /* The sans stack every primitive's text inherits from the page body. */
@@ -58,13 +58,13 @@ float slim_normal_line_height(slim_text_metrics m);
  * `line_height`: the half-leading splits evenly above and below. */
 float slim_baseline_in(float top, float line_height, slim_text_metrics m);
 
-/* Where a centred label's text starts in its own box, which is `m.width`
+/* Where a centered label's text starts in its own box, which is `m.width`
  * wide at `span_x`: the box holds the advance rounded up to layout units,
  * and `text-align: center` puts half the rounding before the text, as an
  * exact float that the glyph quantization then sees. A button's or a
- * segment's label is centred; a badge's, a chip's, a switch's and a list
+ * segment's label is centered; a badge's, a chip's, a switch's and a list
  * row's start at their box. */
-float slim_centred_text_x(float span_x, slim_text_metrics m);
+float slim_centered_text_x(float span_x, slim_text_metrics m);
 
 /* `src` with ASCII letters uppercased, as `text-transform: uppercase` treats
  * the labels the primitives carry. */

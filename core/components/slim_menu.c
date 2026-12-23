@@ -6,7 +6,7 @@
  * surface inside a 1px border, the md radius, the overlay shadow, and xs of
  * padding. Its entries are blocks down its content box.
  *
- * An item is a row padded xs by sm, its parts centred on its height with sm
+ * An item is a row padded xs by sm, its parts centered on its height with sm
  * between them: a 14px check column, a 16px icon box, the label, then the
  * shortcut, the reason and the chevron. The label takes the room to spare,
  * so what follows it stands at the right. The highlight is the selection's
@@ -117,14 +117,14 @@ static menu_row row_of(slim_ui *ui, const menu_type *t, const slim_menu_item *it
     return r;
 }
 
-/* The top of something `h` tall centred on a row's `box`. */
-static float centred(slim_rect box, const menu_type *t, float h) {
+/* The top of something `h` tall centered on a row's `box`. */
+static float centered(slim_rect box, const menu_type *t, float h) {
     return box.y + t->pad_block + slim_layout_unit((box.h - 2 * t->pad_block - h) / 2);
 }
 
 static void draw_line(slim_display_list *dl, slim_id id, const menu_type *t, slim_rect box, float x,
                       const menu_line *l, slim_color ink) {
-    slim_point at = {x, slim_baseline_in(centred(box, t, l->height), l->height, l->m)};
+    slim_point at = {x, slim_baseline_in(centered(box, t, l->height), l->height, l->m)};
     slim_dl_text(dl, id, at, t->family, l->size, l->weight, ink, l->text);
 }
 
@@ -136,15 +136,15 @@ static void draw_parts(slim_display_list *dl, slim_id id, const menu_type *t, sl
     float x = box.x + t->pad_inline;
     if (r->check) {
         if (item->check == SLIM_MENU_CHECK_ON) {
-            slim_rect mark = {x, centred(box, t, kCheck), kCheck, kCheck};
+            slim_rect mark = {x, centered(box, t, kCheck), kCheck, kCheck};
             slim_dl_icon(dl, slim_id_child(id, "check"), mark, "Check", SLIM_ICON_STROKE, ink);
         }
         x += kCheck + t->gap;
     }
     if (r->icon) {
-        /* At the box's left, and centred up and down in it. */
+        /* At the box's left, and centered up and down in it. */
         const float size = item->icon_size > 0 ? item->icon_size : kIcon;
-        slim_rect mark = {x, centred(box, t, kIconBox) + slim_layout_unit((kIconBox - size) / 2), size,
+        slim_rect mark = {x, centered(box, t, kIconBox) + slim_layout_unit((kIconBox - size) / 2), size,
                           size};
         slim_dl_icon(dl, slim_id_child(id, "icon"), mark, item->icon, SLIM_ICON_STROKE, ink);
         x += kIconBox + t->gap;
@@ -154,7 +154,7 @@ static void draw_parts(slim_display_list *dl, slim_id id, const menu_type *t, sl
     x = box.x + box.w - t->pad_inline;
     if (r->chevron) {
         x -= kChevron;
-        slim_rect mark = {x, centred(box, t, kChevron), kChevron, kChevron};
+        slim_rect mark = {x, centered(box, t, kChevron), kChevron, kChevron};
         slim_dl_icon(dl, slim_id_child(id, "chevron"), mark, "ChevronRight", SLIM_ICON_STROKE, subtle);
         x -= t->gap;
     }

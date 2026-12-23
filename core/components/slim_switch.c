@@ -5,7 +5,7 @@
  * border and 2px padding, and its height is the thumb plus both. The thumb
  * sits at the padding edge and slides right by its own width when on, as the
  * stylesheet's translateX does. With a label, the wrapper is an inline-flex
- * row, centred, with an 8px gap, and the label is set at line-height 1.4.
+ * row, centered, with an 8px gap, and the label is set at line-height 1.4.
  */
 #include "slim_ui.h"
 

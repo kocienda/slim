@@ -317,10 +317,10 @@ static void teardown_view_let_go_during_a_press(void) {
     SLIM_CHECK_MSG(weak == nil, "once the press is over, the view goes");
 }
 
-/* A press cancelled by what its own drag set off, here the view taken from
+/* A press canceled by what its own drag set off, here the view taken from
  * its window, runs on to its release inside the loop, throwing nothing away
- * and sending nothing more, as one cancelled while the loop waits does. */
-static void teardown_press_cancelled_from_its_drag(void) {
+ * and sending nothing more, as one canceled while the loop waits does. */
+static void teardown_press_canceled_from_its_drag(void) {
     NSWindow *window = make_window();
     PressInput *input = [PressInput new];
     InsideView *view = [[InsideView alloc] initWithFrame:NSMakeRect(0, 0, 200, 100)];
@@ -342,8 +342,8 @@ static void teardown_press_cancelled_from_its_drag(void) {
     ]);
     SLIM_CHECK_MSG(ended, "the press ran to its release");
     SLIM_CHECK_MSG(releaseTakenByLoop, "the loop, not the view's mouseUp:, takes the events to the release");
-    NSArray *cancelled = @[ @(SlakMouseDown), @(SlakMouseDragged), @(SlakMouseCancelled) ];
-    SLIM_CHECK_MSG([input.phases isEqualToArray:cancelled], "after the cancel nothing more is sent");
+    NSArray *canceled = @[ @(SlakMouseDown), @(SlakMouseDragged), @(SlakMouseCancelled) ];
+    SLIM_CHECK_MSG([input.phases isEqualToArray:canceled], "after the cancel nothing more is sent");
     SLIM_CHECK_MSG(slak_test_press_discards().count == 0, "and nothing is thrown away");
     [window close];
 }
@@ -354,6 +354,6 @@ const slim_test_case slak_teardown_tests[] = {
     {"slak teardown: a window closed from inside a block lets its views go", teardown_inside_a_block},
     {"slak teardown: a scroll view a traced view leaves is let go while it lives", teardown_scroll_view_left_in_its_window},
     {"slak teardown: a view let go during its press lives until the press is over", teardown_view_let_go_during_a_press},
-    {"slak teardown: a press cancelled by its own drag runs on to its release", teardown_press_cancelled_from_its_drag},
+    {"slak teardown: a press canceled by its own drag runs on to its release", teardown_press_canceled_from_its_drag},
     {NULL, NULL},
 };

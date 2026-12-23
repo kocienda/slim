@@ -115,8 +115,8 @@ uint8_t *slim_shadow_mask_cells(const slim_shadow_mask *mask) {
             cells[y * w + x] = coverage(x - m, y - m, box_w, box_h, mask->radius);
         }
     }
-    /* An odd width is centred on its cell. Two even ones lean either way by
-     * half a cell, and a third a cell wider is centred. */
+    /* An odd width is centered on its cell. Two even ones lean either way by
+     * half a cell, and a third a cell wider is centered. */
     const int half = mask->diameter / 2, lean = mask->diameter % 2 ? 0 : 1;
     const int lobes[3][2] = {{half, half - lean}, {half - lean, half}, {half, half}};
     for (int pass = 0; pass < 6; pass++) {

@@ -5,10 +5,10 @@
  *
  * A `<button>`, so border-box: the size's height includes the 1px border,
  * and the width is the label plus the size's inline padding plus the border.
- * The label is set at line-height 1, centred, in the semibold sans, uppercase
+ * The label is set at line-height 1, centered, in the semibold sans, uppercase
  * with 0.06em tracking unless the case is plain.
  *
- * An icon before the label is `subtype="icon-text"`, the two centred together
+ * An icon before the label is `subtype="icon-text"`, the two centered together
  * with 0.375rem between them; an icon alone is `subtype="icon"`, a square as
  * wide as the size is tall. The icon's box is the size's icon size whatever
  * the caller's own size, and its ink is a token of its own.
@@ -101,7 +101,7 @@ slim_rect slim_push_button_draw(slim_display_list *dl, slim_ui *ui, slim_id id, 
     }
     if (!square) {
         slim_point at = {
-            slim_centred_text_x(box.x + border + padding + lead, m),
+            slim_centered_text_x(box.x + border + padding + lead, m),
             slim_baseline_in(box.y + border, height - 2 * border, m),
         };
         slim_dl_text_tracked(dl, slim_id_child(id, "label"), at, family, font_size, weight,

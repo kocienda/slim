@@ -1585,7 +1585,7 @@ key x
 # The popup button holds Alpha, Beta, Gamma (checked), a separator, Locked
 # (disabled) and Omega; the pull-down One, Two, Locked, Four and Further (a
 # submenu); the tall ones Item1 to Item80. A menu opened by a right-click at
-# a row's centre hangs down and to the right of it, so the left of a row
+# a row's center hangs down and to the right of it, so the left of a row
 # below is clear of it. Slak's list has eight rows, so its row7 stands for the
 # table's row14 and row16; and its context menu opens on the page's ground
 # too, where a press can be nearer the window's right edge than any row.
@@ -2730,7 +2730,7 @@ key tab
 wait 4
 
 [R53-disabled]
-title The disabled button, then its neighbour, then back
+title The disabled button, then its neighbor, then back
 env SLIM_READING_TIPS=1
 move hover
 wait 4

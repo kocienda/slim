@@ -266,7 +266,7 @@ static const float kTrack = 12, kThumbInset = 2, kThumbRadius = 3, kThumbMin = 2
         [_view addSubview:_container];
         _surface = [[SlakSurface alloc] initWithView:_container.slakView root:_root];
         /* No part here casts anything past its box, and room around one would
-         * paint the ground over a close neighbour. */
+         * paint the ground over a close neighbor. */
         _surface.margin = 0;
         SlakPart *head = [self text:"head" size:22 weight:600 ink:DEMO_INK value:^{ return title; }];
         SlakPart *sub = [self text:"hint" size:13 weight:400 ink:DEMO_MUTED value:^{ return hint; }];

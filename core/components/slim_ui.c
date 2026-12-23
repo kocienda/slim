@@ -146,7 +146,7 @@ float slim_baseline_in(float top, float line_height, slim_text_metrics m) {
     return top + (line_height - (m.ascent + m.descent)) / 2 + m.ascent;
 }
 
-float slim_centred_text_x(float span_x, slim_text_metrics m) {
+float slim_centered_text_x(float span_x, slim_text_metrics m) {
     return span_x + (m.width - m.advance) / 2;
 }
 

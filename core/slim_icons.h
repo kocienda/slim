@@ -29,7 +29,7 @@ extern "C" {
  *
  * A symbol is not square as an icon is. A wide one, `eye` or one with a badge,
  * is wider than the icon's box and would be cut to it, so a symbol is given a
- * box this much larger on the same centre, which none of the twenty fills. */
+ * box this much larger on the same center, which none of the twenty fills. */
 #define SLIM_SYMBOL_SIZE 0.8f
 #define SLIM_SYMBOL_WEIGHT 500
 #define SLIM_SYMBOL_BOX 1.25f

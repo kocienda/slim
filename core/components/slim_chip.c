@@ -6,7 +6,7 @@
  * wash of the filled-action surface, and a 1px inset hairline of the atom
  * border at 32%. A removable chip has its ✕ 4px after the label: a
  * TugIconButton, the 2xs ghost icon button, whose 20px make the chip taller
- * and centre the label's line. The label is never elided, as the deck elides
+ * and center the label's line. The label is never elided, as the deck elides
  * one past 20ch.
  */
 #include "slim_ui.h"

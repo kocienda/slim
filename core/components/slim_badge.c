@@ -4,7 +4,7 @@
  * A `<span>`, content-box: the size's height token is the content height, so
  * the 1px border (transparent unless the emphasis paints it) sits outside it;
  * the label is the size's text token at line-height 1 in the medium sans,
- * centred, with the size's inline padding and a 2px radius. Filled badges
+ * centered, with the size's inline padding and a 2px radius. Filled badges
  * read the control slot's tokens, the other emphases the badge slot's.
  *
  * A ghost badge paints no chrome, so `.tug-badge[data-emphasis="ghost"]`

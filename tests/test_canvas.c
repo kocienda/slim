@@ -130,7 +130,7 @@ static void ids_are_unique_and_stable(void) {
     for (size_t i = 0; i < a.count; i++) {
         SLIM_CHECK(a.elements[i].id == b.elements[i].id);
     }
-    /* The same line keeps its id when the window grows, and the colours are
+    /* The same line keeps its id when the window grows, and the colors are
      * the caller's, so a palette change moves no id either. */
     slim_dl_reset(&b);
     slim_canvas wider = canvas_of(3300, 2000, 0.5f);
@@ -178,6 +178,6 @@ const slim_test_case slim_canvas_tests[] = {
     {"canvas: a line past the edge is cut at the edge", a_line_past_the_edge_is_cut},
     {"canvas: line ids are unique and the same on every draw", ids_are_unique_and_stable},
     {"canvas: no size draws nothing; no zoom draws the fill alone", degenerate_sizes_and_zooms},
-    {"canvas: colours are the caller's, alpha and all", a_translucent_canvas_keeps_its_alpha},
+    {"canvas: colors are the caller's, alpha and all", a_translucent_canvas_keeps_its_alpha},
     {NULL, NULL},
 };

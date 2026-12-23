@@ -18,7 +18,7 @@ bool SlimSymbolKnown(const char *_Nullable name);
 
 /* Draws the symbol called `name` at `size` points and a CSS `weight`, every
  * pixel of it in `ink`. `ctx`'s user space is points with y down; the symbol's
- * alignment rectangle is centred in `box`, then moved to the nearest whole
+ * alignment rectangle is centered in `box`, then moved to the nearest whole
  * pixel at `scale`. The caller has cut the context to the box. */
 void SlimSymbolDraw(CGContextRef ctx, const char *name, float size, int weight, slim_color ink,
                     CGRect box, float scale);

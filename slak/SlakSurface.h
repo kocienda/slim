@@ -65,7 +65,7 @@ NS_ASSUME_NONNULL_BEGIN
 @class SlakPart;
 @class SlakSurface;
 
-/* Posted on the default centre as a list's selection changes, with the
+/* Posted on the default center as a list's selection changes, with the
  * surface as the object and the list under `SlakListKey`, as a table posts
  * its own: is-changing while the old row is still selected, did-change once
  * the new one is drawn. */
@@ -396,7 +396,7 @@ typedef slim_rect (^SlakPartDraw)(slim_display_list *list, slim_id itemId, slim_
 /* Room around a control's box in its item, for what it casts past it. A
  * list's rows take none, so they tile. */
 @property(nonatomic) float margin;
-/* The colour of the keyboard's marks, the ring and the caret. */
+/* The color of the keyboard's marks, the ring and the caret. */
 @property(nonatomic) slim_color markColor;
 
 /* A part of `kind` drawn at `origin`, measured by drawing it once. Not a

@@ -10,7 +10,7 @@
  *
  *   - geometry: every rectangle in slim's list is the reference's to within
  *     1/128 pt;
- *   - flat areas: where the reference's 3×3 neighbourhood spans at most 3
+ *   - flat areas: where the reference's 3×3 neighborhood spans at most 3
  *     levels in every channel, slim's pixel is within 2 levels;
  *   - edges: no 8-connected group of pixels more than 16 levels apart is
  *     larger than 12 px, and no pixel is more than 64 levels apart.
@@ -210,7 +210,7 @@ static char message[256];
 static bool canvas_matches(SlimRenderer *renderer, const char *theme, float zoom) {
     slim_color canvas, grid;
     if (!ground_of(theme, &canvas, &grid)) {
-        snprintf(message, sizeof message, "%s has no canvas or grid colour", theme);
+        snprintf(message, sizeof message, "%s has no canvas or grid color", theme);
         return false;
     }
     reference_rects rects;

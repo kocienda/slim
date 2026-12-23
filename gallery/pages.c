@@ -178,7 +178,7 @@ static const char *spec_segmented(char *out, size_t n, const slim_segmented_cont
 }
 
 /* `ink` is the token the line's ink was read from: the web side paints with
- * the token, not the colour. The line is written only for a field that reads
+ * the token, not the color. The line is written only for a field that reads
  * one. */
 static const char *spec_text_field(char *out, size_t n, const slim_text_field *f, const char *ink) {
     char value[96], placeholder[64], line[160] = "null";
@@ -348,11 +348,11 @@ static void build_push_button_icons(slim_display_list *list, slim_ui *ui, slim_p
     char state[64];
     for (int e = SLIM_EMPHASIS_FILLED; e <= SLIM_EMPHASIS_TINTED; e++) {
         float x = kMargin;
-        for (int labelled = 0; labelled < 2; labelled++) {
+        for (int labeled = 0; labeled < 2; labeled++) {
             for (int s = 0; s < 4; s++) {
                 slim_push_button b = {
-                    .label = labelled ? "Save" : NULL,
-                    .icon = labelled ? "Save" : "Settings",
+                    .label = labeled ? "Save" : NULL,
+                    .icon = labeled ? "Save" : "Settings",
                     .emphasis = (slim_emphasis)e,
                     .role = SLIM_ROLE_ACTION,
                     .size = SLIM_SIZE_MD,
@@ -361,7 +361,7 @@ static void build_push_button_icons(slim_display_list *list, slim_ui *ui, slim_p
                 };
                 snprintf(state, sizeof(state), "%s-%s", slim_emphasis_name(b.emphasis),
                          s < 3 ? pointer_name(b.pointer) : "disabled");
-                x = put_button(list, ui, states, labelled ? "icon-label" : "icon", state, x, y, &b);
+                x = put_button(list, ui, states, labeled ? "icon-label" : "icon", state, x, y, &b);
             }
         }
         y += 32 + kGap;
@@ -569,22 +569,22 @@ static void build_switch(slim_display_list *list, slim_ui *ui, float width, floa
         }
         y += h + kGap;
     }
-    /* Labelled, off and on, and a role tone. */
+    /* Labeled, off and on, and a role tone. */
     {
-        slim_id row = slim_id_child(page, "labelled");
+        slim_id row = slim_id_child(page, "labeled");
         float x = kMargin;
         slim_switch a = {.label = "Wrap long lines", .size = SLIM_SIZE_MD};
         slim_rect r = slim_switch_draw(list, ui, slim_id_child(row, "off"), (slim_point){x, y}, &a);
         char spec[320];
-        mark(states, r, spec_switch(spec, sizeof(spec), &a), "switch/labelled/off");
+        mark(states, r, spec_switch(spec, sizeof(spec), &a), "switch/labeled/off");
         x += r.w + 32;
         slim_switch b = {.label = "Show hidden files", .size = SLIM_SIZE_MD, .on = true};
         r = slim_switch_draw(list, ui, slim_id_child(row, "on"), (slim_point){x, y}, &b);
-        mark(states, r, spec_switch(spec, sizeof(spec), &b), "switch/labelled/on");
+        mark(states, r, spec_switch(spec, sizeof(spec), &b), "switch/labeled/on");
         x += r.w + 32;
         slim_switch c = {.label = "Danger", .size = SLIM_SIZE_MD, .on = true, .tone = "danger"};
         r = slim_switch_draw(list, ui, slim_id_child(row, "danger"), (slim_point){x, y}, &c);
-        mark(states, r, spec_switch(spec, sizeof(spec), &c), "switch/labelled/danger");
+        mark(states, r, spec_switch(spec, sizeof(spec), &c), "switch/labeled/danger");
     }
 }
 
@@ -861,11 +861,11 @@ static void build_segmented_control(slim_display_list *list, slim_ui *ui, float 
         mark(marks, r, spec_segmented(spec, sizeof(spec), &c), "segmented-control/sizes/%s",
              slim_size_name((slim_size)s));
         /* Beside it, the same with icons before the labels, and icons alone. */
-        static const char *const unlabelled[] = {NULL, NULL, NULL};
+        static const char *const unlabeled[] = {NULL, NULL, NULL};
         for (int bare = 0; bare < 2; bare++) {
             const char *group = bare ? "icon-only" : "icon-left";
             c.icons = left;
-            c.items = bare ? unlabelled : items;
+            c.items = bare ? unlabeled : items;
             slim_rect with = slim_segmented_control_draw(
                 list, ui, slim_id_child(slim_id_child(page, group), slim_size_name((slim_size)s)),
                 (slim_point){bare ? 700 : 320, y}, &c);
@@ -1152,7 +1152,7 @@ static void build_icon(slim_display_list *list, slim_ui *ui, float width, float 
         }
         y += 16 + kGap;
     }
-    /* Boxes off the whole point, as an icon centred in a control's is. */
+    /* Boxes off the whole point, as an icon centered in a control's is. */
     static const slim_point off[] = {{0.25f, 0}, {0.5f, 0}, {0.75f, 0}, {0, 0.25f}, {0, 0.5f}, {0.375f, 0.625f}};
     x = kMargin;
     for (size_t i = 0; i < sizeof(off) / sizeof(off[0]); i++) {

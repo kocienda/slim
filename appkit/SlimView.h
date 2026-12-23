@@ -36,7 +36,7 @@ typedef void (^SlimBuildBlock)(slim_display_list *list, float width, float heigh
 - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_UNAVAILABLE;
 
 @property(nonatomic, copy, nullable) SlimBuildBlock build;
-/* The clear colour, which the layer wears too. When it is opaque the layer
+/* The clear color, which the layer wears too. When it is opaque the layer
  * is marked opaque, so the compositor draws nothing beneath the view; a
  * builder that leaves pixels translucent wants a translucent background. */
 @property(nonatomic) slim_color background;

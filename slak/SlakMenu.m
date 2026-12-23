@@ -479,9 +479,9 @@ static double event_time(NSEvent *event) {
  * ceasing to be active, and a press in another app, which reaches an app
  * that is not active by a monitor alone. */
 - (void)watch {
-    NSNotificationCenter *centre = NSNotificationCenter.defaultCenter;
-    [centre addObserver:self selector:@selector(windowCloses:) name:NSWindowWillCloseNotification object:_view.window];
-    [centre addObserver:self
+    NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
+    [center addObserver:self selector:@selector(windowCloses:) name:NSWindowWillCloseNotification object:_view.window];
+    [center addObserver:self
                selector:@selector(appLeaves:)
                    name:NSApplicationWillResignActiveNotification
                  object:NSApp];

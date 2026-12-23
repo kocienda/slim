@@ -8,7 +8,7 @@
 
 #include <math.h>
 
-/* Two neighbours, and a third. */
+/* Two neighbors, and a third. */
 enum { SAVE = 1, OPEN = 2, PRINT = 3 };
 
 static const slim_rect kScreen = {0, 0, 1024, 768};
@@ -76,13 +76,13 @@ static void leaving_first_opens_none(void) {
     point_at(&t, SAVE, 0);
     point_at(&t, 0, 1.4);
     SLIM_CHECK(isinf(slak_tooltip_deadline(&t)));
-    /* A neighbour pays its own delay in full when none has stood. */
+    /* A neighbor pays its own delay in full when none has stood. */
     point_at(&t, SAVE, 2);
     point_at(&t, OPEN, 3);
     SLIM_CHECK(near(opens_at(&t), 4.5));
 }
 
-static void neighbour_takes_over_sooner(void) {
+static void neighbor_takes_over_sooner(void) {
     slak_tooltip_track t = standing();
     point_at(&t, OPEN, 2);
     SLIM_CHECK(near(opens_at(&t), 2.3) && t.part == SAVE);
@@ -269,7 +269,7 @@ static void comes_at_once_and_fades(void) {
     SLIM_CHECK(look.opacity == 1 && look.scale == 1 && !look.moving);
     point_at(&t, 0, 2);
     SLIM_CHECK(near(slak_tooltip_deadline(&t), 2.5));
-    /* Whole from its first moment, and asked before it, so a neighbour taking
+    /* Whole from its first moment, and asked before it, so a neighbor taking
      * over leaves no frame with nothing in it (R50-gap). */
     SLIM_CHECK(slak_tooltip_looks(&t, 1.49).opacity == 1);
     look = slak_tooltip_looks(&t, 2.49);
@@ -467,7 +467,7 @@ static void reduced_motion_cuts(void) {
 const slim_test_case slak_tooltip_tests[] = {
     {"slak tooltip: R49, one opens 1.5 s after the pointer enters", opens_after_its_delay},
     {"slak tooltip: R49, a pointer gone sooner opens none", leaving_first_opens_none},
-    {"slak tooltip: R50, a neighbour's takes over in 0.3 s", neighbour_takes_over_sooner},
+    {"slak tooltip: R50, a neighbor's takes over in 0.3 s", neighbor_takes_over_sooner},
     {"slak tooltip: R50, the quicker wait lapses in half a second", quicker_wait_lapses},
     {"slak tooltip: R50, back in time, it stays where it stood", back_in_time_it_stays},
     {"slak tooltip: R51, it stays as long as the pointer does", stays_as_long_as_the_pointer},

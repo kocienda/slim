@@ -1,7 +1,7 @@
 /*
  * slim_text_field.c — TugInput: tug-input.tsx, styled by tug-input.css.
  *
- * Border-box and full width, one line of text centred in the box's height.
+ * Border-box and full width, one line of text centered in the box's height.
  * The text is cut to the content box, between the paddings, as the browser
  * cuts an input's inner block, so a long value shows its start and stops at
  * the padding rather than at the border.
@@ -71,7 +71,7 @@ static field_paint paint_of(slim_ui *ui, const slim_text_field *f) {
 typedef struct {
     slim_rect box;
     float border;
-    slim_text_field_line line; /* without its colours */
+    slim_text_field_line line; /* without its colors */
 } field_layout;
 
 static field_layout layout_of(slim_ui *ui, slim_point origin, float width, const slim_text_field *f) {
@@ -99,7 +99,7 @@ static field_layout layout_of(slim_ui *ui, slim_point origin, float width, const
     slim_rect box = l.box =
         (slim_rect){origin.x, origin.y, width, typed_by_line ? line_box : kSizes[size].height};
 
-    /* The line, centred in the content box in layout units. In a line the
+    /* The line, centered in the content box in layout units. In a line the
      * content box is shorter than the line by the border, so the line starts
      * above it. The baseline is the font's, whatever the line says. */
     slim_text_metrics m = slim_ui_measure(ui, l.line.family, font_size, l.line.weight, l.line.tracking, "");

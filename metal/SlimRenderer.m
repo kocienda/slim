@@ -36,7 +36,7 @@ static const NSUInteger kAtlasSize = 2048;
 static const int kSubpixelSteps = 12;
 
 static simd_float4 premultiplied(slim_color c) {
-    /* The colour as WebKit hands it to the blend, measured from swatches of
+    /* The color as WebKit hands it to the blend, measured from swatches of
      * the deck's `oklch(… / a)` washes over a ground (all 21 channels of
      * seven alphas fit): each channel premultiplied by the exact alpha and
      * rounded to 8 bits, a .5 going down, and the alpha itself rounded to
@@ -74,12 +74,12 @@ static void add_rounded_rect(CGMutablePathRef path, CGRect r, simd_float4 radii)
 }
 
 /* A quad as WebKit has Core Graphics paint a box, `w` × `h` device pixels at
- * `scale`: the background over the whole border box (a colour, or a gradient
+ * `scale`: the background over the whole border box (a color, or a gradient
  * clipped to it), then a uniform border as the ring between the outer edge
  * and the inner one, filled even-odd. Core Graphics computes its own
  * coverage at a curve, which a distance field on the GPU only estimates, and
  * it dithers a gradient with a 64 × 64 pattern before rounding to 8 bits, so
- * a flat one-colour wash lands as a scatter of two neighbouring values. Drawn
+ * a flat one-color wash lands as a scatter of two neighboring values. Drawn
  * into a clear premultiplied bitmap and composited source-over, the result is
  * the one Core Graphics draws straight over the ground, channel for channel
  * (checked for a gradient at ten alphas, no channel off), and WebKit anchors
@@ -381,12 +381,12 @@ static uint8_t *draw_glyph(CTFontRef font, CGGlyph glyph, CGPoint at, size_t w, 
             return NO;
         }
 
-        /* The glyph as Core Graphics composites it in its own colour, which
-         * is not a coverage mask tinted afterwards: smoothing shapes the
-         * edge by the colour. Its blend is linear in what lies under it
+        /* The glyph as Core Graphics composites it in its own color, which
+         * is not a coverage mask tinted afterward: smoothing shapes the
+         * edge by the color. Its blend is linear in what lies under it
          * (drawn over black, over white and over a third ground, the third
          * is predicted to within one level), so one draw over black gives
-         * the premultiplied colour and one over white gives the alpha, and
+         * the premultiplied color and one over white gives the alpha, and
          * source-over on the GPU then lands what Core Graphics would have
          * drawn on any ground. */
         CGPoint at = CGPointMake(-x0 + dx, -y0);
@@ -587,7 +587,7 @@ typedef struct {
         CTRunGetGlyphs(run, CFRangeMake(0, 0), glyphs);
         CTRunGetPositions(run, CFRangeMake(0, 0), positions);
         /* The origin is taken as given: a component's box sits on layout
-         * units, but a centred label's text starts half its box's rounding
+         * units, but a centered label's text starts half its box's rounding
          * inside it, an exact float, and that is the x WebKit quantizes. */
         double origin_x = text->origin.x;
         /* How finely Core Graphics places a glyph, in user-space units:
@@ -689,7 +689,7 @@ typedef struct {
     [_draws appendBytes:&d length:sizeof(d)];
 }
 
-/* A group marker: never merged with its neighbours. */
+/* A group marker: never merged with its neighbors. */
 - (void)noteGroup:(SlimDrawKind)kind opacity:(float)opacity {
     SlimDraw d = {kind, 0, 0, opacity};
     [_draws appendBytes:&d length:sizeof(d)];
@@ -779,7 +779,7 @@ static NSUInteger align256(NSUInteger n) { return (n + 255) & ~(NSUInteger)255; 
         case SLIM_EL_SHADOW: {
             const slim_shadow *s = &el->shadow;
             if (s->blur <= 0) {
-                /* The box itself, in the shadow's colour. */
+                /* The box itself, in the shadow's color. */
                 float spread = s->spread, radius = s->radius > 0 ? fmaxf(s->radius + spread, 0) : 0;
                 float l = roundf((s->rect.x + s->offset.x - spread) * scale) / scale;
                 float t = roundf((s->rect.y + s->offset.y - spread) * scale) / scale;

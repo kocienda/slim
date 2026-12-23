@@ -282,7 +282,7 @@ cleanup() {
     echo "==> $BASE: $(cat "$OUT/verdict")"
 }
 # A signal ends the run; the EXIT trap then cleans up, once. (A trap that ran
-# cleanup on INT or TERM itself would let the script carry on afterwards and
+# cleanup on INT or TERM itself would let the script carry on afterward and
 # clean up a second time at its exit.)
 trap cleanup EXIT
 trap 'exit 130' INT

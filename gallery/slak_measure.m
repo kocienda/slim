@@ -184,7 +184,7 @@ static NSDictionary *slak_spread(NSArray<NSNumber *> *values, double unit) {
     double rate = (double)(_window.screen ?: NSScreen.mainScreen).maximumFramesPerSecond;
     _result[@"scroll"] = @{
         @"steps" : @(kScrollSteps),
-        @"pointsTravelledEachWay" : @(_bottom - _top),
+        @"pointsTraveledEachWay" : @(_bottom - _top),
         @"pointsPerStep" : @((_bottom - _top) / ((double)kScrollSteps / 2.0)),
         @"frameBudgetMs" : @(1000.0 / rate),
         @"stepMs" : slak_spread(_stepSeconds, 1000),

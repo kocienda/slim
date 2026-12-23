@@ -74,7 +74,7 @@ class Path {
   }
 }
 
-/** An SVG arc from (x1, y1) to (x2, y2), as cubics: the endpoint-to-centre
+/** An SVG arc from (x1, y1) to (x2, y2), as cubics: the endpoint-to-center
  * conversion of SVG 2's appendix B.2.4, radii scaled up when too small. */
 function arc(
   path: Path,

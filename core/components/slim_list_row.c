@@ -18,7 +18,7 @@
  * layer, the `::after` that sits above the row's fill and below its text.
  *
  * A leading icon stands before the text with the row's gap between, in the
- * title's ink. The icon and the text are each centred on the row, so an icon
+ * title's ink. The icon and the text are each centered on the row, so an icon
  * taller than the text makes the row taller.
  */
 #include "slim_icons.h"
@@ -89,7 +89,7 @@ slim_rect slim_list_row_draw(slim_display_list *dl, slim_ui *ui, slim_id id, sli
     if (row->selected) {
         slim_color wash = slim_ui_color(
             ui, hover ? "tugx-list-row-selected-hover-bg" : "tugx-list-row-selected-bg");
-        /* The deck paints the wash as a one-colour `linear-gradient` over the
+        /* The deck paints the wash as a one-color `linear-gradient` over the
          * ground's background-color: a background layer, under the border. */
         slim_quad w = {.rect = box,
                        .radii = radii,
