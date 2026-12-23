@@ -16,7 +16,7 @@ Slim is young. Its API still changes, and its controls do not support accessibil
 Slim is a Swift package. In Xcode, choose *File ▸ Add Package Dependencies…*, enter `https://github.com/kocienda/slim.git`, and set the rule to *Exact Version*. In a `Package.swift`, add it to `dependencies`:
 
 ```swift
-.package(url: "https://github.com/kocienda/slim.git", exact: "0.1.0")
+.package(url: "https://github.com/kocienda/slim.git", exact: "0.1.1")
 ```
 
 It has two products. Add both `Slim` and `Slak` to your target, or `Slim` alone if you want the drawing and not the behavior.
@@ -39,7 +39,7 @@ let package = Package(
     name: "hello",
     platforms: [.macOS(.v15)],
     dependencies: [
-        .package(url: "https://github.com/kocienda/slim.git", exact: "0.1.0"),
+        .package(url: "https://github.com/kocienda/slim.git", exact: "0.1.1"),
     ],
     targets: [
         .executableTarget(name: "hello", dependencies: [
