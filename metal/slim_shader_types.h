@@ -1,9 +1,8 @@
 /*
  * slim_shader_types.h — the instance records the renderer hands its shaders.
  *
- * One header read by both sides: the Objective-C renderer fills these, and
- * the shader source is compiled with this header prepended to it, so the two
- * layouts cannot drift.
+ * One header read by both sides: the Objective-C renderer fills these and
+ * SlimShaders.metal includes them, so the two layouts cannot drift.
  */
 #ifndef SLIM_SHADER_TYPES_H
 #define SLIM_SHADER_TYPES_H

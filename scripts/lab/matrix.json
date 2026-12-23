@@ -1,0 +1,20 @@
+[
+  {
+    "key": "sequoia",
+    "codename": "Sequoia",
+    "tart_base": "base-sequoia",
+    "macos_version": "15.7.7"
+  },
+  {
+    "key": "tahoe",
+    "codename": "Tahoe",
+    "tart_base": "base-tahoe",
+    "macos_version": "26.6.2"
+  },
+  {
+    "key": "golden-gate",
+    "codename": "Golden Gate",
+    "tart_base": "base-golden-gate",
+    "macos_version": "27.0"
+  }
+]

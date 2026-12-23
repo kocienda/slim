@@ -4,7 +4,7 @@
  * goes on a screen, how one too tall for it scrolls, and how a menu leaves.
  *
  * The behaviour is `NSMenu`'s, read on macOS 15, 26 and 27: R42 to R48 under
- * *Menus* in tugslim/READING.md. The two exceptions are a popup button's
+ * *Menus* in READING.md. The two exceptions are a popup button's
  * placement, which is the deck's, and submenus one level deep.
  *
  * The loop that tracks a menu carries each event here with its time, and

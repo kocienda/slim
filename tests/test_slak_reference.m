@@ -1,7 +1,7 @@
 /*
  * test_slak_reference.m — the reference window's own pass, checked.
  *
- * `tugslim-reference --script` drives its window with keys and presses made
+ * `slim-reference --script` drives its window with keys and presses made
  * in the process, off every screen in an app that is never active, and
  * writes what happened. These cases run it once and read the log, so the
  * instrument cannot stop writing a kind of line, or stop reading a native
@@ -38,7 +38,7 @@ static NSArray<NSString *> *script_lines(void) {
         return nil;
     }
     NSString *tool = [[[@(self) stringByResolvingSymlinksInPath] stringByDeletingLastPathComponent]
-        stringByAppendingPathComponent:@"tugslim-reference"];
+        stringByAppendingPathComponent:@"slim-reference"];
     NSString *log = [NSTemporaryDirectory()
         stringByAppendingPathComponent:[NSString stringWithFormat:@"slak-reference-test-%d.log", getpid()]];
     [NSFileManager.defaultManager removeItemAtPath:log error:NULL];
@@ -143,7 +143,7 @@ static BOOL selection_is(const key_step *step, NSString *rows) {
 
 static void script_writes_every_kind(void) {
     NSArray<NSString *> *lines = script_lines();
-    SLIM_CHECK_MSG(lines != nil, "tugslim-reference --script ran and wrote a log");
+    SLIM_CHECK_MSG(lines != nil, "slim-reference --script ran and wrote a log");
     if (!lines) {
         return;
     }
@@ -176,7 +176,7 @@ static void script_writes_every_kind(void) {
 static void script_arrows_move_the_selection(void) {
     key_step step;
     if (!script_lines()) {
-        SLIM_CHECK_MSG(NO, "tugslim-reference --script ran and wrote a log");
+        SLIM_CHECK_MSG(NO, "slim-reference --script ran and wrote a log");
         return;
     }
     SLIM_CHECK_MSG(find_key(@"Down, no selection", &step) && selection_is(&step, @"0"),
@@ -229,7 +229,7 @@ static void script_arrows_move_the_selection(void) {
 static void script_scroll_keys_leave_the_selection(void) {
     key_step step;
     if (!script_lines()) {
-        SLIM_CHECK_MSG(NO, "tugslim-reference --script ran and wrote a log");
+        SLIM_CHECK_MSG(NO, "slim-reference --script ran and wrote a log");
         return;
     }
     SLIM_CHECK_MSG(find_key(@"Page Down", &step) && selection_is(&step, @"0"), "Page Down leaves the selection");
@@ -251,7 +251,7 @@ static void script_scroll_keys_leave_the_selection(void) {
 static void script_typing_selects_by_string(void) {
     key_step step;
     if (!script_lines()) {
-        SLIM_CHECK_MSG(NO, "tugslim-reference --script ran and wrote a log");
+        SLIM_CHECK_MSG(NO, "slim-reference --script ran and wrote a log");
         return;
     }
     SLIM_CHECK_MSG(find_key(@"letter k", &step) && selection_is(&step, @"10"),

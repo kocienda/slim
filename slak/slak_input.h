@@ -509,7 +509,7 @@ double slak_row_heights_top(slak_row_heights *rh, int row);
  * `slak_list_row_at`; -1 with no rows. */
 int slak_row_heights_row_at(slak_row_heights *rh, double y);
 
-/* The deck's focus marks, from `tugdeck/styles/focus-ring.css`. */
+/* The deck's focus marks. */
 #define SLAK_FOCUS_RING_WIDTH 1.5f
 #define SLAK_FOCUS_RING_OFFSET 2.0f
 #define SLAK_FOCUS_RING_RADIUS 6.0f

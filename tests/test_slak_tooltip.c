@@ -1,7 +1,7 @@
 /*
  * test_slak_tooltip.c — the rules of a surface's tooltip, with no window. A
  * case of what happens by default names the reading it comes from, under
- * *Tooltips* in tugslim/READING.md; the others are what an owner can choose.
+ * *Tooltips* in READING.md; the others are what an owner can choose.
  */
 #include "slak_tooltip.h"
 #include "slim_test.h"

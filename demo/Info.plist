@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleExecutable</key>
-	<string>tugslim-demo</string>
+	<string>slim-demo</string>
 	<key>CFBundleIdentifier</key>
-	<string>dev.tugslim.demo</string>
+	<string>dev.slim.demo</string>
 	<key>CFBundleName</key>
 	<string>Slim Demo</string>
 	<key>CFBundlePackageType</key>

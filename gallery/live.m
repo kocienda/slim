@@ -349,7 +349,7 @@ static float after(SlakPart *part) {
 }
 
 /* Tooltips by slak's defaults, which are a native one's: on what the reference
- * window has them on, in its words (`tugslim/reference/Tips.m`), and on the
+ * window has them on, in its words (`reference/Tips.m`), and on the
  * rest. */
 - (void)buildTooltips {
     __weak SlakLivePage *weakSelf = self;
@@ -663,7 +663,7 @@ static const char *part_name(SlakLivePage *page, id sender) {
       [bar addItemWithTitle:title action:nil keyEquivalent:@""].submenu = menu;
       return menu;
     };
-    [add(@"tugslim-gallery") addItemWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"];
+    [add(@"slim-gallery") addItemWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"];
     [add(@"File") addItemWithTitle:@"Close" action:@selector(performClose:) keyEquivalent:@"w"];
     NSMenu *edit = add(@"Edit");
     [edit addItemWithTitle:@"Undo" action:NSSelectorFromString(@"undo:") keyEquivalent:@"z"];

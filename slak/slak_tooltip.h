@@ -4,7 +4,7 @@
  * and where it stands on a screen.
  *
  * What happens when an owner asks for nothing is a native tooltip's, read on
- * macOS 15, 26 and 27: R49 to R55 under *Tooltips* in tugslim/READING.md.
+ * macOS 15, 26 and 27: R49 to R55 under *Tooltips* in READING.md.
  * What an owner can ask for instead is the deck's tooltip and more.
  *
  * The surface carries each event here with its time, and shows what the state

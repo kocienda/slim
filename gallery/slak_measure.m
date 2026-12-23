@@ -211,7 +211,7 @@ static NSDictionary *slak_spread(NSArray<NSNumber *> *values, double unit) {
                                                            NSJSONWritingSortedKeys
                                                      error:&error];
     if (!json || ![json writeToFile:_path options:NSDataWritingAtomic error:&error]) {
-        fprintf(stderr, "tugslim-gallery: %s\n", error.localizedDescription.UTF8String);
+        fprintf(stderr, "slim-gallery: %s\n", error.localizedDescription.UTF8String);
     } else {
         printf("wrote %s\n", _path.UTF8String);
     }

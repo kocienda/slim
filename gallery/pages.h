@@ -9,11 +9,9 @@
 #include "slim_tokens.h"
 
 /*
- * One state a page drew, for the pixel oracle: its name, the box the
- * component's draw returned, and what it is as a JSON object of the web
- * component's props (`{"c":"push-button","emphasis":"filled",…}`), so the
- * web side renders the same state at the same place without a table of its
- * own.
+ * One state a page drew: its name, the box the component's draw returned, and
+ * what it is as a JSON object of the component and its state
+ * (`{"c":"push-button","emphasis":"filled",…}`).
  */
 typedef struct {
     char name[96];

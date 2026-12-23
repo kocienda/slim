@@ -11,7 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 /*
  * The live page as it is under SLIM_READING_TIPS, which is how the readings of
  * tooltips (R49 to R55) open it. Every part stands where the reference has its
- * own and is as large (`tugslim/reference/Tips.m`), and has the same tooltip,
+ * own and is as large (`reference/Tips.m`), and has the same tooltip,
  * word for word: the button, each segment, the switch, a disabled button
  * (`locked`), a button whose tooltip is long (`wraps`), a text field
  * (`tipfield`) and each of the list's rows. So one gesture lands alike on both

@@ -1,8 +1,8 @@
 /*
- * main.m — tugslim-demo, an app made of slim and slak and nothing else.
+ * main.m — slim-demo, an app made of slim and slak and nothing else.
  *
  *   just slim-demo                      build it and open its window
- *   tugslim-demo --shots <dir>          press every control, draw each pane to
+ *   slim-demo --shots <dir>             press every control, draw each pane to
  *                                       a PNG in <dir> with no window, show the
  *                                       window for two seconds without taking
  *                                       the focus, to draw the tooltips open in
@@ -13,7 +13,7 @@
  * to it: the window, the menu bar, scrolling, and editing text.
  *
  * It is a demo and not a test: what slak must do is read in the lab
- * (tugslim/READING.md), against the gallery's pages.
+ * (READING.md), against the gallery's pages.
  */
 #import "panes.h"
 
@@ -584,33 +584,16 @@ static void light(NSView *view) {
 
 @end
 
-/* The deck's fonts, from the checkout the app was built in: the first folder
- * above it that has them. */
-static NSURL *_Nullable font_directory(void) {
-    NSURL *at = NSBundle.mainBundle.executableURL.URLByResolvingSymlinksInPath;
-    while (at.pathComponents.count > 1) {
-        at = at.URLByDeletingLastPathComponent;
-        NSURL *fonts = [at URLByAppendingPathComponent:@"tugdeck/public/fonts" isDirectory:YES];
-        if ([fonts checkResourceIsReachableAndReturnError:nil]) {
-            return fonts;
-        }
-    }
-    return nil;
-}
-
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         DemoApp *delegate = [DemoApp new];
         if (argc == 3 && strcmp(argv[1], "--shots") == 0) {
             delegate.shots = @(argv[2]);
         } else if (argc > 1) {
-            fprintf(stderr, "usage: tugslim-demo [--shots <dir>]\n");
+            fprintf(stderr, "usage: slim-demo [--shots <dir>]\n");
             return 2;
         }
-        NSURL *fonts = font_directory();
-        if (fonts) {
-            SlimRegisterFontsInDirectory(fonts);
-        }
+        SlimRegisterFonts();
         NSApplication *app = NSApplication.sharedApplication;
         app.activationPolicy = delegate.shots ? NSApplicationActivationPolicyAccessory : NSApplicationActivationPolicyRegular;
         app.delegate = delegate;

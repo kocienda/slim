@@ -1,13 +1,13 @@
 /**
- * icons.test — slim's icon table holds what lucide-react and Tug draw.
+ * icons.test — slim's icon table holds what lucide-react and own-icons draw.
  */
-import { describe, expect, test } from "bun:test";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { afterAll, describe, expect, test } from "bun:test";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 /* The ES build, whose components are the icon modules' own. */
-import { icons as deckIcons } from "../../../tugdeck/node_modules/lucide-react/dist/esm/lucide-react.mjs";
+import { icons as lucideIcons } from "../node_modules/lucide-react/dist/esm/lucide-react.mjs";
 import {
   LUCIDE_ICONS,
   OUT,
@@ -25,9 +25,13 @@ import {
 const lucide = await readLucide();
 const all = await readAll();
 
+const made: string[] = [];
+afterAll(() => made.forEach((dir) => rmSync(dir, { recursive: true })));
+
 /** A folder of one module, for what the reader does with it. */
 function moduleDir(source: string): string {
   const dir = mkdtempSync(join(tmpdir(), "slim-icons-"));
+  made.push(dir);
   writeFileSync(join(dir, "odd.mjs"), source);
   return dir;
 }
@@ -55,7 +59,7 @@ function sample(ops: string[], coords: number[]): [number, number][] {
 }
 
 describe("what is read", () => {
-  test("every lucide icon and old name, and Tug's operator", () => {
+  test("every lucide icon and old name, and slim's own operator", () => {
     expect(lucideVersion()).toBe("1.21.0");
     expect(lucide.icons.size).toBe(1737);
     expect(lucide.aliases.size).toBe(248);
@@ -64,10 +68,10 @@ describe("what is read", () => {
     expect(all.icons.get("operator")).toHaveLength(7);
   });
 
-  test("every name in the deck's own table finds the deck's icon", async () => {
+  test("every name lucide-react exports finds that icon", async () => {
     const rows = new Map(nameTable(all).map((r) => [foldName(r.name), r.icon]));
     const wrong: string[] = [];
-    for (const [name, component] of Object.entries(deckIcons)) {
+    for (const [name, component] of Object.entries(lucideIcons)) {
       const icon = rows.get(foldName(name));
       const own = icon && (await import(join(LUCIDE_ICONS, `${icon}.mjs`))).default;
       if (own !== component) wrong.push(name);

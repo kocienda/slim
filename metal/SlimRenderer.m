@@ -15,14 +15,17 @@
 
 const MTLPixelFormat SlimPixelFormat = MTLPixelFormatBGRA8Unorm;
 
-/* The shader source, embedded by the build (tugslim/scripts/build.sh). */
-extern unsigned char slim_shader_source[];
-extern unsigned int slim_shader_source_len;
-
-NSString *SlimShaderSource(void) {
-    return [[NSString alloc] initWithBytes:slim_shader_source
-                                    length:slim_shader_source_len
-                                  encoding:NSUTF8StringEncoding];
+id<MTLLibrary> SlimShaderLibrary(id<MTLDevice> device, slim_shader_code code, NSError **error) {
+    if (code.compiled) {
+        dispatch_data_t data = dispatch_data_create(code.bytes, code.size, NULL, ^{
+                                                    });
+        return [device newLibraryWithData:data error:error];
+    }
+    NSString *source = [[NSString alloc] initWithBytes:code.bytes length:code.size encoding:NSUTF8StringEncoding];
+    /* The language build.sh compiles for. */
+    MTLCompileOptions *options = [MTLCompileOptions new];
+    options.languageVersion = MTLLanguageVersion3_1;
+    return [device newLibraryWithSource:source options:options error:error];
 }
 
 enum { kFramesInFlight = 3 };
@@ -460,20 +463,18 @@ typedef struct {
 }
 
 - (nullable instancetype)initWithDevice:(id<MTLDevice>)device error:(NSError **)error {
+    id<MTLLibrary> library = SlimShaderLibrary(device, slim_shaders, error);
+    return library ? [self initWithDevice:device library:library error:error] : nil;
+}
+
+- (nullable instancetype)initWithDevice:(id<MTLDevice>)device
+                                library:(id<MTLLibrary>)library
+                                  error:(NSError **)error {
     if (!(self = [super init])) {
         return nil;
     }
     _device = device;
     _queue = [device newCommandQueue];
-
-    MTLCompileOptions *options = [MTLCompileOptions new];
-    options.languageVersion = MTLLanguageVersion3_1;
-    id<MTLLibrary> library = [device newLibraryWithSource:SlimShaderSource()
-                                                  options:options
-                                                    error:error];
-    if (!library) {
-        return nil;
-    }
     _quadPipeline = [self pipeline:library vertex:@"slim_quad_vertex"
                           fragment:@"slim_quad_fragment" error:error];
     _shadowPipeline = [self pipeline:library vertex:@"slim_shadow_vertex"

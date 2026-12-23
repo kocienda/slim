@@ -359,7 +359,7 @@ static const short kWake = 0x5AC;
 #pragma mark What a trace is told
 
 /* The lines the native reference writes of its own menus
- * (`tugslim/reference/Menus.m`): what opened, where each entry stands, the
+ * (`reference/Menus.m`): what opened, where each entry stands, the
  * highlight, and what closed. A menu's panel is written too, since its window
  * is larger by the shadow's margin and by what it may grow into. */
 

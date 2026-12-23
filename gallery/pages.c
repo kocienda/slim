@@ -5,12 +5,11 @@
  * with a gradient and a border, a card casting a shadow, and a line of text.
  * Every other page is one primitive across its states, a row per axis, each
  * state drawn under an id named for it (`push-button/outlined/hover`), so the
- * oracle and the tests find a state by name rather than by position.
+ * tests find a state by name rather than by position.
  *
  * Each state is also recorded, when the caller asks, under the same name with
- * the box its draw returned and a JSON spec of the web component's props:
- * the pixel oracle renders the web side from that record, so the two sides
- * cannot disagree about which states exist or where they stand.
+ * the box its draw returned and a JSON object of the component and its state,
+ * so whatever reads a page's picture knows what stands where.
  */
 #include "pages.h"
 
@@ -920,8 +919,7 @@ static void build_segmented_control(slim_display_list *list, slim_ui *ui, float 
 /* ---- text-field ----------------------------------------------------------- */
 
 /* A focused field is drawn empty: what the editor puts in the box, its text,
- * selection and caret, is not the look's, and the pixel oracle judges the box
- * without them. */
+ * selection and caret, is not the look's. */
 static void build_text_field(slim_display_list *list, slim_ui *ui, float width, float height,
                              slim_page_states *marks) {
     (void)width;
@@ -1223,8 +1221,8 @@ static void build_wrapped_text(slim_display_list *list, slim_ui *ui, float width
     static const float widths[] = {278, 120, 47.3f};
     static const wrap_style body = {"body", "tug-font-family-sans", 12, 400, 0, 16.8f};
     /* The deck draws Japanese in IBM Plex Sans JP, from web fonts cut into
-     * pieces slim does not load. This one is the system's, so both sides have
-     * it and what is judged is where the lines break. It is not Hiragino,
+     * pieces slim does not load. This one is the system's, which WebKit has
+     * too, so the lines could be compared with its own. It is not Hiragino,
      * whose descent WebKit replaces with one of its own. */
     static const wrap_style japanese = {"japanese", "Arial Unicode MS", 12, 400, 0, 16.8f};
     float y = kMargin;
@@ -1354,8 +1352,8 @@ static slim_rect symbol_box(slim_rect icon) {
 }
 
 /* The system's symbols, each beneath the lucide icon that says the same, at
- * every size, then in every weight. The deck draws no symbols, so this page is
- * for looking at and the pixel oracle leaves it out. */
+ * every size, then in every weight. Apple redraws symbols from one system to
+ * the next, so this page is for looking at. */
 static void build_symbols(slim_display_list *list, slim_ui *ui, float width, float height,
                           slim_page_states *marks) {
     (void)width;

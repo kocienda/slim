@@ -4,7 +4,7 @@
  * Most cases use a measurer with every byte ten points wide, so a width of 100
  * holds ten letters and a case can say its lines outright. It knows nothing of
  * Unicode's breaks; the cases beyond ASCII use the real fonts and the system's
- * rules. What WebKit does with the same text is the oracle's to judge.
+ * rules.
  */
 #import <Foundation/Foundation.h>
 

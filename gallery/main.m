@@ -1,9 +1,9 @@
 /*
- * main.m — tugslim-gallery.
+ * main.m — slim-gallery.
  *
- *   tugslim-gallery                           open the window on the first page
- *   tugslim-gallery --page <name>             open the window on that page
- *   tugslim-gallery --backend slak [--theme <name>]
+ *   slim-gallery                              open the window on the first page
+ *   slim-gallery --page <name>                open the window on that page
+ *   slim-gallery --backend slak [--theme <name>]
  *                                             open the live page: the primitives
  *                                             in slak views, answering the
  *                                             pointer and the keys, with a
@@ -17,53 +17,53 @@
  *                                             content and side on `--page
  *                                             tooltip`, and wrapped text on
  *                                             `--page wrapped-text`
- *   tugslim-gallery --backend slak --page <name>
+ *   slim-gallery --backend slak --page <name>
  *                                             open the window on that page,
  *                                             drawn by slak in one layer
- *   tugslim-gallery --backend slak --page scroll
+ *   slim-gallery --backend slak --page scroll
  *                                             open a list of 600 rows scrolled
  *                                             by AppKit with its scrollers
  *                                             hidden, beside slak's scroller
- *   tugslim-gallery --backend slak --page fields
+ *   slim-gallery --backend slak --page fields
  *                                             open live text fields: a form, a
  *                                             list renamed by a double click,
  *                                             and a field with each of the
  *                                             system's text features on a
  *                                             switch
- *   tugslim-gallery --page <name> --out <png> [--theme <name>] [--scale <n>]
+ *   slim-gallery --page <name> --out <png> [--theme <name>] [--scale <n>]
  *                   [--states <json>] [--backend metal|slak]
  *                                             draw the page offscreen to a PNG
  *                                             with the Metal backend (the
  *                                             default) or with slak, Core
  *                                             Graphics with no GPU
- *   tugslim-gallery --page <name> --measure <json>
+ *   slim-gallery --page <name> --measure <json>
  *                                             read the window's frame time,
  *                                             memory and resize, then quit
- *   tugslim-gallery --backend slak --page scroll|<name> --measure <json>
+ *   slim-gallery --backend slak --page scroll|<name> --measure <json>
  *                                             read a slak window's memory and
  *                                             drawing, and the scroll page's
  *                                             scroll, then quit
- *   tugslim-gallery --backend slak ... --title <text>
+ *   slim-gallery --backend slak ... --title <text>
  *       the same window with <text> after its title, which is how a reading
  *       shows the gesture it asks for (`just slim-reading`)
- *   tugslim-gallery --backend slak ... --parts <path> [--other-window]
+ *   slim-gallery --backend slak ... --parts <path> [--other-window]
  *       write where the page's parts are once the window is shown, for
- *       tugslim-drive to aim at; and open a second, empty window beside the
+ *       slim-drive to aim at; and open a second, empty window beside the
  *       first, for a reading that makes another window of the app key
- *   tugslim-gallery --backend slak ... --segments-none
+ *   slim-gallery --backend slak ... --segments-none
  *       the live page's segmented control starts with nothing selected
- *   tugslim-gallery --list                    print the pages
- *   tugslim-gallery --canvas slim|cg --memory <json>
+ *   slim-gallery --list                       print the pages
+ *   slim-gallery --canvas slim|cg --memory <json>
  *                                             read the memory of a window
  *                                             holding only the deck's ground,
  *                                             drawn by slim or by Core
  *                                             Graphics, then quit
  *
  * An offscreen draw opens no window and takes nothing over on screen, which
- * is what lets the pixel oracle run beside the user's work.
+ * is what lets the pages be compared beside the user's work
+ * (scripts/pages.sh).
  * `--states` writes, beside the picture, every state the page drew: its
- * name, its box in points and the web component's props, which is what the
- * oracle renders the web side from.
+ * name, its box in points and what it is, as a JSON object.
  */
 #import <AppKit/AppKit.h>
 #import <Metal/Metal.h>
@@ -86,7 +86,7 @@
 #include "pages.h"
 
 static int usage(void) {
-    fprintf(stderr, "usage: tugslim-gallery [--list] [--canvas slim|cg --memory <json>] "
+    fprintf(stderr, "usage: slim-gallery [--list] [--canvas slim|cg --memory <json>] "
                     "[--page <name>] [--theme <name>] "
                     "[--scale <n>] [--backend metal|slak] [--out <png> [--states <json>]] "
                     "[--measure <json>] [--title <text>] [--parts <path>] [--other-window] "
@@ -97,13 +97,13 @@ static int usage(void) {
 static SlimRenderer *make_renderer(void) {
     id<MTLDevice> device = MTLCreateSystemDefaultDevice();
     if (!device) {
-        fprintf(stderr, "tugslim-gallery: no Metal device\n");
+        fprintf(stderr, "slim-gallery: no Metal device\n");
         return nil;
     }
     NSError *error = nil;
     SlimRenderer *renderer = [[SlimRenderer alloc] initWithDevice:device error:&error];
     if (!renderer) {
-        fprintf(stderr, "tugslim-gallery: %s\n", error.localizedDescription.UTF8String);
+        fprintf(stderr, "slim-gallery: %s\n", error.localizedDescription.UTF8String);
     }
     return renderer;
 }
@@ -117,7 +117,7 @@ static BOOL write_states(const slim_page *page, const slim_theme *theme, float s
                          const slim_page_states *states, const char *path) {
     FILE *f = fopen(path, "w");
     if (!f) {
-        fprintf(stderr, "tugslim-gallery: cannot write %s\n", path);
+        fprintf(stderr, "slim-gallery: cannot write %s\n", path);
         return NO;
     }
     fprintf(f,
@@ -148,7 +148,7 @@ static int draw_offscreen(const slim_page *page, const slim_theme *theme, float 
     slim_page_states states = {0};
     page->build(&list, &ui, page->width, page->height, statesPath ? &states : NULL);
     if (ui.missing) {
-        fprintf(stderr, "tugslim-gallery: %d tokens missing in %s, first %s\n", ui.missing,
+        fprintf(stderr, "slim-gallery: %d tokens missing in %s, first %s\n", ui.missing,
                 theme->name, ui.first_missing);
     }
     if (statesPath) {
@@ -168,7 +168,7 @@ static int draw_offscreen(const slim_page *page, const slim_theme *theme, float 
                                  &error);
     slim_dl_free(&list);
     if (!pixels || ![pixels writePNG:out error:&error]) {
-        fprintf(stderr, "tugslim-gallery: %s\n", error.localizedDescription.UTF8String);
+        fprintf(stderr, "slim-gallery: %s\n", error.localizedDescription.UTF8String);
         return 1;
     }
     printf("wrote %s (%lux%lu px, page %s, theme %s, %s)\n", out.UTF8String,
@@ -485,14 +485,10 @@ int main(int argc, const char *argv[]) {
             [app run];
             return 0;
         }
-        /* The deck's faces, so a label is set in the face the deck sets it in. */
-        NSURL *fonts = SlimDeckFontDirectory();
-        if (fonts) {
-            SlimRegisterFontsInDirectory(fonts);
-        }
+        SlimRegisterFonts();
         const slim_theme *resolved = slim_theme_named(theme);
         if (!resolved) {
-            fprintf(stderr, "tugslim-gallery: no theme called %s; the themes are:", theme);
+            fprintf(stderr, "slim-gallery: no theme called %s; the themes are:", theme);
             for (size_t i = 0; i < slim_theme_count; i++) {
                 fprintf(stderr, " %s", slim_themes[i].name);
             }
@@ -508,7 +504,7 @@ int main(int argc, const char *argv[]) {
         const slim_page *page =
             slakOwn ? NULL : pageName ? slim_page_named(pageName) : &slim_pages[0];
         if (!page && !slakOwn) {
-            fprintf(stderr, "tugslim-gallery: no page called %s (try --list)\n", pageName);
+            fprintf(stderr, "slim-gallery: no page called %s (try --list)\n", pageName);
             return 2;
         }
         if (out) {

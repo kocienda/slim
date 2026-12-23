@@ -1,7 +1,7 @@
 /*
  * slak_measure.h — the gallery's reading of a slak window.
  *
- * `tugslim-gallery --backend slak --page <name> --measure <json>` opens a
+ * `slim-gallery --backend slak --page <name> --measure <json>` opens a
  * slak window, reads it and quits, in about ten seconds. It reads the
  * process's physical footprint before the window, just after the first
  * frame is committed and settled three seconds later, with `footprint`'s

@@ -18,14 +18,13 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-/* Registers, for this process, every .woff2/.ttf/.otf directly inside `dir`:
- * the deck ships its faces (IBM Plex) in tugdeck/public/fonts, and slim draws
- * with the same files. Returns how many files registered. */
-NSUInteger SlimRegisterFontsInDirectory(NSURL *dir);
-
-/* The deck's font directory found from the running executable, which lives
- * under tugslim/build/ in a checkout; nil when it is not there. */
-NSURL *_Nullable SlimDeckFontDirectory(void);
+/* Registers, for this process, the faces slim ships: IBM Plex Sans and Mono,
+ * and the key symbols of Tug Keys, which the tokens' font stacks name. Call it
+ * once before anything is measured or drawn, since a stack resolved without
+ * them is remembered; a second call does nothing. An app that never calls it
+ * carries none of the fonts, and its text falls to the system's unless the
+ * families are installed. Returns whether every face is there to draw with. */
+BOOL SlimRegisterFonts(void);
 
 /* A CSS font weight as the trait Core Text and AppKit take, -1 to 1. */
 CGFloat SlimFontWeightTrait(int css);

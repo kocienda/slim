@@ -3,7 +3,7 @@
  * made of it, in windows off screen.
  *
  * The first cases read the order of the editing moments against the native
- * field's (`tugslim/READING.md`, "A text field"), and each message names the
+ * field's (`READING.md`, "A text field"), and each message names the
  * reading. The rest are a list whose rows are renamed in place, where the
  * policy is the owner's: Return and a click away keep the new name, and
  * Escape goes back to the old one.
@@ -53,13 +53,7 @@ static const float kRow = 30;
 - (instancetype)init {
     if ((self = [super init])) {
         [NSApplication sharedApplication];
-        static dispatch_once_t once;
-        dispatch_once(&once, ^{
-          NSURL *fonts = SlimDeckFontDirectory();
-          if (fonts) {
-              SlimRegisterFontsInDirectory(fonts);
-          }
-        });
+        SlimRegisterFonts();
         measurer = SlimCoreTextMeasurer();
         slim_ui_init(&ui, slim_theme_named("ironclad"), &measurer);
         _log = [NSMutableArray array];

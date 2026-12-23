@@ -1,5 +1,5 @@
 /*
- * main.m — tugslim-reference: a native AppKit window that writes down
+ * main.m — slim-reference: a native AppKit window that writes down
  * everything it does, to read slak against.
  */
 #import "Reference.h"
@@ -8,7 +8,7 @@
 #include <string.h>
 
 static void usage(FILE *out) {
-    fputs("usage: tugslim-reference [--log <path>] [--title <text>] [--multi] [--legacy-scroll]\n"
+    fputs("usage: slim-reference [--log <path>] [--title <text>] [--multi] [--legacy-scroll]\n"
           "                         [--script] [--parts <path>] [--segments-none]\n"
           "                         [--looks] [--disabled]\n"
           "\n"
@@ -29,7 +29,7 @@ static void usage(FILE *out) {
           "  --script         send the window a fixed run of keys and presses made in the\n"
           "                   process, off screen and with the app not active, and quit\n"
           "  --parts <path>   write where the window's parts are, once it is shown, for\n"
-          "                   tugslim-drive to aim at\n"
+          "                   slim-drive to aim at\n"
           "  --segments-none  start the segmented control with no segment selected\n"
           "  --looks          write a look line each time a control's rendered bitmap\n"
           "                   changes: whether it is the one it drew at rest, and a\n"
@@ -67,13 +67,13 @@ int main(int argc, const char **argv) {
             } else if (strcmp(argument, "--parts") == 0 && i + 1 < argc) {
                 owner.partsPath = @(argv[++i]);
             } else {
-                fprintf(stderr, "tugslim-reference: unknown or incomplete argument '%s'\n\n", argument);
+                fprintf(stderr, "slim-reference: unknown or incomplete argument '%s'\n\n", argument);
                 usage(stderr);
                 return 2;
             }
         }
         if (!slak_trace_open(log)) {
-            fprintf(stderr, "tugslim-reference: cannot write the log at '%s'\n", log);
+            fprintf(stderr, "slim-reference: cannot write the log at '%s'\n", log);
             return 1;
         }
 

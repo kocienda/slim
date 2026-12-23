@@ -1,4 +1,4 @@
-# R37-effects: AppKit's side, frozen from a lab take (tugslim/tools/transcript.ts freeze).
+# R37-effects: AppKit's side, frozen from a lab take (tools/transcript.ts freeze).
 # systems: sequoia tahoe golden-gate
 should-change -> YES
 should-select row=3 -> YES

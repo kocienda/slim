@@ -117,7 +117,7 @@ void slak_pointer_watch_begin(void) {
     if (g_pointer) {
         return;
     }
-    dispatch_queue_t queue = dispatch_queue_create("tugslim.pointer", DISPATCH_QUEUE_SERIAL);
+    dispatch_queue_t queue = dispatch_queue_create("slim.pointer", DISPATCH_QUEUE_SERIAL);
     g_pointer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, queue);
     dispatch_source_set_timer(g_pointer, DISPATCH_TIME_NOW, 4 * NSEC_PER_MSEC, NSEC_PER_MSEC);
     __block CGPoint last = CGPointMake(-1, -1);

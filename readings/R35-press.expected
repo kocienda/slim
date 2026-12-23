@@ -1,4 +1,4 @@
-# R35-press: AppKit's side, frozen from a lab take (tugslim/tools/transcript.ts freeze).
+# R35-press: AppKit's side, frozen from a lab take (tools/transcript.ts freeze).
 # systems: sequoia tahoe golden-gate
 change remove 2 later
 should-change -> YES

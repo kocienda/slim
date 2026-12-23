@@ -39,18 +39,18 @@ static SlimPixels *draw(slim_display_list *list, NSUInteger w, NSUInteger h) {
 
 static bool near(uint8_t got, int want, int tolerance) { return abs((int)got - want) <= tolerance; }
 
+/* The shaders' source, which the build gives the tests even when it compiled
+ * the library's (scripts/build.sh). */
+extern const slim_shader_code slim_shader_source;
+
 static void shaders_compile_clean(void) {
     id<MTLDevice> device = MTLCreateSystemDefaultDevice();
     if (!device) {
         slim_test_skip("no Metal device");
         return;
     }
-    MTLCompileOptions *options = [MTLCompileOptions new];
-    options.languageVersion = MTLLanguageVersion3_1;
     NSError *error = nil;
-    id<MTLLibrary> library = [device newLibraryWithSource:SlimShaderSource()
-                                                  options:options
-                                                    error:&error];
+    id<MTLLibrary> library = SlimShaderLibrary(device, slim_shader_source, &error);
     SLIM_CHECK_MSG(library != nil, error.localizedDescription.UTF8String);
     /* A library that compiles with warnings still reports them here; slim's
      * shaders are held to the same rule as its C. */
@@ -201,7 +201,7 @@ static void order_is_painters(void) {
     SLIM_CHECK_MSG(c[2] == 255 && c[0] == 0 && c[1] == 0, "the last quad is drawn over both");
 }
 
-/* Every gallery page, drawn offscreen through Core Text with the deck's own
+/* Every gallery page, drawn offscreen through Core Text with slim's own
  * faces, in a dark and a light theme: each draws, measures nothing missing,
  * and a filled button's face reads back as the token it was painted with. */
 static void every_page_renders_offscreen(void) {
@@ -209,9 +209,7 @@ static void every_page_renders_offscreen(void) {
         slim_test_skip("no Metal device");
         return;
     }
-    NSURL *fonts = SlimDeckFontDirectory();
-    SLIM_CHECK_MSG(fonts != nil, "the deck's fonts are beside the build");
-    SlimRegisterFontsInDirectory(fonts);
+    SLIM_CHECK_MSG(SlimRegisterFonts(), "slim's fonts register");
     slim_measurer measurer = SlimCoreTextMeasurer();
     const char *themes[] = {"ironclad", "sloop"};
     for (size_t t = 0; t < 2; t++) {
@@ -249,6 +247,50 @@ static void every_page_renders_offscreen(void) {
             }
             slim_dl_free(&dl);
         }
+    }
+}
+
+/* A library built with the Metal toolchain and one built without draw alike:
+ * every gallery page through the embedded shaders and through the source the
+ * system compiles here. Two compilers may round a channel apart, by one. */
+static void compiled_shaders_draw_as_their_source(void) {
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    if (!device) {
+        slim_test_skip("no Metal device");
+        return;
+    }
+    if (!slim_shaders.compiled) {
+        slim_test_skip("built without the Metal toolchain, so the library's shaders are the source");
+        return;
+    }
+    id<MTLLibrary> library = SlimShaderLibrary(device, slim_shader_source, NULL);
+    SLIM_CHECK(library != nil);
+    SlimRenderer *source = [[SlimRenderer alloc] initWithDevice:device library:library error:NULL];
+    SLIM_CHECK(source != nil && shared_renderer() != nil);
+    SlimRegisterFonts();
+    slim_measurer measurer = SlimCoreTextMeasurer();
+    const slim_theme *theme = slim_theme_named("ironclad");
+    for (const slim_page *p = slim_pages; p->name; p++) {
+        slim_display_list dl;
+        slim_dl_init(&dl);
+        slim_ui ui;
+        slim_ui_init(&ui, theme, &measurer);
+        p->build(&dl, &ui, p->width, p->height, NULL);
+        slim_color ground = slim_token_color(theme, p->background, slim_rgba(0, 0, 0, 1));
+        const NSUInteger w = (NSUInteger)p->width, h = (NSUInteger)p->height;
+        SlimPixels *a = SlimDrawOffscreen(shared_renderer(), &dl, w, h, 1.0f, ground, NULL);
+        SlimPixels *b = SlimDrawOffscreen(source, &dl, w, h, 1.0f, ground, NULL);
+        slim_dl_free(&dl);
+        SLIM_CHECK(a != nil && b != nil && a.data.length == b.data.length);
+        const uint8_t *pa = a.data.bytes, *pb = b.data.bytes;
+        int most = 0;
+        for (NSUInteger i = 0; i < a.data.length; i++) {
+            const int off = abs((int)pa[i] - (int)pb[i]);
+            most = off > most ? off : most;
+        }
+        char msg[160];
+        snprintf(msg, sizeof(msg), "%s draws alike from both: a channel is %d off", p->name, most);
+        SLIM_CHECK_MSG(most <= 1, msg);
     }
 }
 
@@ -382,6 +424,7 @@ static void text_steps_with_core_graphics(void) {
 
 const slim_test_case slim_pipeline_tests[] = {
     {"the shaders compile with no warnings", shaders_compile_clean},
+    {"the compiled shaders draw as their source does", compiled_shaders_draw_as_their_source},
     {"a quad fills and rounds its corners", quad_fill_and_corners},
     {"a quad draws an inside border over a gradient", quad_border_and_gradient},
     {"a shadow is half at its edge and falls off", shadow_falls_off},

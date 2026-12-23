@@ -1,7 +1,7 @@
 /*
  * canvas.h — the gallery's reading of the deck's ground, slim's and today's.
  *
- * `tugslim-gallery --canvas slim|cg --memory <json>` opens one window the
+ * `slim-gallery --canvas slim|cg --memory <json>` opens one window the
  * size of the spike's reading (1600×1000 points, at most the screen) holding
  * only the deck's ground, and reads the process's memory at each stage that
  * could add to it, then quits:

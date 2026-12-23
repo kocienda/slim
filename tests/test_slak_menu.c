@@ -1,6 +1,6 @@
 /*
  * test_slak_menu.c — the rules of an open menu, with no window. Each case
- * names the reading it comes from, under *Menus* in tugslim/READING.md.
+ * names the reading it comes from, under *Menus* in READING.md.
  *
  * The menu is the reference window's: an item of every kind, two submenus,
  * and a second menu of 80 items, on a screen the size of the lab's.

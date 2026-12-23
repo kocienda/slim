@@ -1,0 +1,53 @@
+# Slim's settings for tugtool. Building slim reads none of this.
+
+[tugtool.arc]
+# Run in a new worktree: the icon table's check reads the pinned lucide-react.
+post_create = ["bun install --cwd tools --frozen-lockfile"]
+
+# The commands that report their own progress, a row for each macOS system.
+# All three run the lab, and a take is about ten minutes.
+
+[[tugtool.report.runner]]
+match = "scripts/lab/lab-slim-matrix"
+unit  = "system"
+
+[[tugtool.report.runner]]
+match = "just test-slim"
+unit  = "system"
+
+[[tugtool.report.runner]]
+match = "just slim-reading"
+unit  = "system"
+
+# What this repository is made of, and what checks each part. `tugtool arc
+# verify` refuses a path no surface claims, so a new folder gets a line here.
+# The checks of a verify start together, so only one of them may build: `just
+# test-slim` does, into build/.
+
+[[tugtool.arc.surface]]
+name  = "slim"
+paths = [
+  "appkit/", "core/", "demo/", "drive/", "fonts/", "gallery/", "metal/",
+  "readings/", "reference/", "slak/", "tests/", "scripts/", "Justfile",
+]
+check = [
+  "bun tools/icons.ts --check",
+  "shellcheck -x scripts/*.sh scripts/lab/lab-* scripts/lab/guest-slim",
+  "just test-slim",
+]
+
+# The icon generator and the reading comparer. Neither is in the library.
+[[tugtool.arc.surface]]
+name  = "tools"
+paths = ["tools/"]
+check = ["bun tools/icons.ts --check", "bun test tools"]
+
+[[tugtool.arc.surface]]
+name  = "prose"
+paths = ["briefs/", "README.md", "READING.md", "CLAUDE.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]
+check = []
+
+[[tugtool.arc.surface]]
+name  = "project"
+paths = [".gitignore", ".tugtool/"]
+check = []

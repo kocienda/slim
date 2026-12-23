@@ -1,7 +1,7 @@
 /*
  * measure.h — the gallery's reading of its own window.
  *
- * `tugslim-gallery --page <name> --measure <json>` opens the spike's window
+ * `slim-gallery --page <name> --measure <json>` opens the spike's window
  * on a page, reads it and quits: the frame time of a page drawn every frame,
  * the process's memory before the window, at its first frame and after the
  * layer's drawables are all made, and a resize stepped through AppKit, with

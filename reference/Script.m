@@ -1,7 +1,7 @@
 /*
  * Script.m — the reference window driving itself.
  *
- * `tugslim-reference --script` sends its own window a fixed run of keys and
+ * `slim-reference --script` sends its own window a fixed run of keys and
  * presses, made in the process, and quits. The window is off every screen
  * and the app is never active, so the run takes nothing from the person at
  * the machine, and for the same reason it shows only part of the truth: a

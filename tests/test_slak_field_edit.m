@@ -3,7 +3,7 @@
  * window off screen.
  *
  * What each case expects is what an `NSTextField` was read to do on macOS 15,
- * 26 and 27 (`tugslim/READING.md`, "A text field"), and each message names
+ * 26 and 27 (`READING.md`, "A text field"), and each message names
  * the reading. Clicks are real events: posted to the application's queue,
  * taken off it and sent by the window, so the window's own offer of the
  * keyboard and the editor's own press loop are both in them. A window that is
@@ -56,13 +56,7 @@
 - (instancetype)init {
     if ((self = [super init])) {
         [NSApplication sharedApplication];
-        static dispatch_once_t once;
-        dispatch_once(&once, ^{
-          NSURL *fonts = SlimDeckFontDirectory();
-          if (fonts) {
-              SlimRegisterFontsInDirectory(fonts);
-          }
-        });
+        SlimRegisterFonts();
         measurer = SlimCoreTextMeasurer();
         slim_ui_init(&ui, slim_theme_named("ironclad"), &measurer);
         _view = [[TestCursorView alloc] initWithFrame:NSMakeRect(0, 0, 300, 300)];

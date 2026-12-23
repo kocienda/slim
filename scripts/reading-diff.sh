@@ -6,7 +6,7 @@
 #   reading-diff.sh [--core] --side <system> [Rn…]         native beside slak, on one system
 #
 # Reads the logs `just slim-reading` brought back under
-# tugslim/build/lab/<system>/readings/ (or under $READING_LAB/<system>/readings/)
+# build/lab/<system>/readings/ (or under $READING_LAB/<system>/readings/)
 # and reads nothing else, so it runs on the host. Each log is normalized before
 # it is compared: the time column goes, as do positions (`at=`, `size=`,
 # `rect=` and the like), the stable ids of slak's parts, every draw, drop,

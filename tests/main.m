@@ -1,5 +1,5 @@
 /*
- * main.m — tugslim-tests: every case, as one TAP stream.
+ * main.m — slim-tests: every case, as one TAP stream.
  */
 #import <AppKit/AppKit.h>
 
@@ -93,7 +93,7 @@ void slim_test_press_key(NSWindow *window, NSString *characters, unsigned short 
     slim_test_clear_event();
 }
 
-/* `tugslim-tests --replay <section> <readings.drive> <log>`: one section of
+/* `slim-tests --replay <section> <readings.drive> <log>`: one section of
  * a reading made against slak in this process (`slak_replay.m`). */
 int slak_replay_run(const char *section, const char *drivePath, const char *logPath);
 
@@ -102,7 +102,7 @@ int main(int argc, char **argv) {
         return slak_replay_run(argv[2], argv[3], argv[4]);
     }
     @autoreleasepool {
-        const slim_test_case *tables[] = {slim_display_list_tests, slim_token_tests, slim_icon_tests,
+        const slim_test_case *tables[] = {slim_display_list_tests, slim_token_tests, slim_icon_tests, slim_font_tests,
                                            slim_shadow_tests, slim_component_tests, slim_wrap_tests, slim_canvas_tests, slim_pipeline_tests,
                                            slim_fidelity_tests, slak_backend_tests, slak_input_tests, slak_menu_tests, slak_menu_open_tests,
                                            slak_tooltip_tests, slak_tooltip_open_tests, slak_view_tests, slak_surface_tests, slak_live_tests, slak_scroll_tests,

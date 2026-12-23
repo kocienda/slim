@@ -105,7 +105,7 @@ static const slim_color kGrid = {0x1f / 255.0f, 0x22 / 255.0f, 0x29 / 255.0f, 1}
     if (_slim) {
         _device = MTLCreateSystemDefaultDevice();
         if (!_device) {
-            fprintf(stderr, "tugslim-gallery: no Metal device\n");
+            fprintf(stderr, "slim-gallery: no Metal device\n");
             [NSApp terminate:nil];
             return;
         }
@@ -113,7 +113,7 @@ static const slim_color kGrid = {0x1f / 255.0f, 0x22 / 255.0f, 0x29 / 255.0f, 1}
         NSError *error = nil;
         _renderer = [[SlimRenderer alloc] initWithDevice:_device error:&error];
         if (!_renderer) {
-            fprintf(stderr, "tugslim-gallery: %s\n", error.localizedDescription.UTF8String);
+            fprintf(stderr, "slim-gallery: %s\n", error.localizedDescription.UTF8String);
             [NSApp terminate:nil];
             return;
         }
@@ -225,7 +225,7 @@ static const slim_color kGrid = {0x1f / 255.0f, 0x22 / 255.0f, 0x29 / 255.0f, 1}
                    options:NSJSONWritingPrettyPrinted | NSJSONWritingSortedKeys
                      error:&error];
     if (!json || ![json writeToFile:_path options:NSDataWritingAtomic error:&error]) {
-        fprintf(stderr, "tugslim-gallery: %s\n", error.localizedDescription.UTF8String);
+        fprintf(stderr, "slim-gallery: %s\n", error.localizedDescription.UTF8String);
     } else {
         printf("wrote %s\n", _path.UTF8String);
     }

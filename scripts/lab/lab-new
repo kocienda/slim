@@ -1,0 +1,39 @@
+#!/bin/bash
+# lab-new — make a throwaway, factory-fresh clone of a golden base VM (Tart).
+#
+#   lab-new <base-name> [run-name]
+#
+# `tart clone` uses an APFS clonefile: instant, ~0 bytes until the clone
+# diverges. Convention: golden bases are named base-<name>, throwaway runs
+# run-<name>. Boot the result with `tart run run-<name> --no-clipboard`.
+#
+# LAB_ROOT (default /Volumes/Lab-A) is the lab disk; TART_HOME defaults to
+# $LAB_ROOT/tart.
+
+set -euo pipefail
+LAB_ROOT="${LAB_ROOT:-/Volumes/Lab-A}"
+export TART_HOME="${TART_HOME:-$LAB_ROOT/tart}"
+
+base="${1:?usage: lab-new <base-name> [run-name]}"
+run="${2:-$base}"
+
+src="base-${base}"
+dst="run-${run}"
+
+# shellcheck source=scripts/lab/lab-lib.sh
+. "$(dirname "${BASH_SOURCE[0]}")/lab-lib.sh"
+vm_exists() { lab_vm_exists "$1"; }
+
+if ! vm_exists "$src"; then
+  echo "no such base VM: $src" >&2
+  echo "available:" >&2; lab_vm_names >&2
+  exit 1
+fi
+if vm_exists "$dst"; then
+  echo "run already exists: $dst (wipe it first: lab-wipe $run)" >&2
+  exit 1
+fi
+
+echo "cloning $src -> $dst (APFS clonefile)"
+tart clone "$src" "$dst"
+echo "done. boot it with: TART_HOME=$TART_HOME tart run $dst --no-clipboard"

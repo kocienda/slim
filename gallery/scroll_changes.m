@@ -1,7 +1,7 @@
 /*
  * scroll_changes.m — the scrolling page's list changed as a host changes one.
  *
- * The reference's change steps over slak's list (`tugslim/reference/
+ * The reference's change steps over slak's list (`reference/
  * Changes.m` is the other side): the model is changed first, as a host's
  * would be, and the list is then told of it with its own verbs. A change
  * named "in 1.5 s" is made by a timer in the common modes 1.5 s after it is

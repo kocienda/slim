@@ -256,21 +256,10 @@ static void slak_group_fades_once(void) {
     SLIM_CHECK_MSG(near(c[0], 87, 1) && c[0] == c[1] && c[1] == c[2], msg);
 }
 
-static void register_deck_fonts(void) {
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-      NSURL *fonts = SlimDeckFontDirectory();
-      if (fonts) {
-          SlimRegisterFontsInDirectory(fonts);
-      }
-    });
-}
-
 /* Every gallery page through slak, in a dark and a light theme: each draws,
  * and a filled button's face reads back as the token it was painted with. */
 static void slak_every_page_renders(void) {
-    SLIM_CHECK_MSG(SlimDeckFontDirectory() != nil, "the deck's fonts are beside the build");
-    register_deck_fonts();
+    SLIM_CHECK_MSG(SlimRegisterFonts(), "slim's fonts register");
     slim_measurer measurer = SlimCoreTextMeasurer();
     const char *themes[] = {"ironclad", "sloop"};
     for (size_t t = 0; t < 2; t++) {
@@ -313,8 +302,7 @@ static void slak_every_page_renders(void) {
 /* The two backends over every page in both themes: the same picture, with
  * differences confined to edges and glyph rims. A pixel more than 48 levels
  * apart in any channel is a different picture there; fewer than one pixel in
- * a hundred may be. The oracle, not this, is what judges either against
- * WebKit. */
+ * a hundred may be. */
 static void slak_agrees_with_metal(void) {
     id<MTLDevice> device = MTLCreateSystemDefaultDevice();
     if (!device) {
@@ -323,7 +311,7 @@ static void slak_agrees_with_metal(void) {
     }
     SlimRenderer *renderer = [[SlimRenderer alloc] initWithDevice:device error:NULL];
     SLIM_CHECK(renderer != nil);
-    register_deck_fonts();
+    SlimRegisterFonts();
     slim_measurer measurer = SlimCoreTextMeasurer();
     const char *themes[] = {"ironclad", "sloop"};
     for (size_t t = 0; t < 2; t++) {

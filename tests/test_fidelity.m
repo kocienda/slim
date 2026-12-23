@@ -1,8 +1,8 @@
 /*
  * test_fidelity.m — the canvas against Core Graphics, by the fidelity rules.
  *
- * The reference is drawn here, not by the app: the same rectangles the
- * host's ground fills (the canvas over the whole, then a column every
+ * The reference is drawn here as Tug's app, the host below, once drew it: the
+ * rectangles its ground fills (the canvas over the whole, then a column every
  * 24 × zoom points from the left and a row every 24 × zoom from the top,
  * each zoom points thick), filled by Core Graphics into an sRGB bitmap at
  * the device scale. Slim's picture is its offscreen render of the canvas

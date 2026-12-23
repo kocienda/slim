@@ -3,7 +3,7 @@
  * the order the facts happened.
  *
  * Two programs write these lines: the native reference window
- * (`tugslim/reference/`), about AppKit's own controls, and a slak surface
+ * (`reference/`), about AppKit's own controls, and a slak surface
  * about itself. They share this writer so the two logs are in one form and
  * can be read side by side or compared with `diff` once the time column is
  * cut away.

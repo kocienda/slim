@@ -3,9 +3,9 @@
  * transcript.ts — a reading's log as the facts both sides share, and the two
  * compared.
  *
- * A reading leaves a log a side (`tugslim/READING.md`, *AppKit beside slak*):
- * AppKit's from `tugslim-reference`, slak's from the gallery or from the
- * replay (`tugslim-tests --replay`). Each writes the same facts in its own
+ * A reading leaves a log a side (`READING.md`, *AppKit beside slak*):
+ * AppKit's from `slim-reference`, slak's from the gallery or from the
+ * replay (`slim-tests --replay`). Each writes the same facts in its own
  * words. This reads either log into one vocabulary, a line a fact, so the
  * two are compared line for line by a machine:
  *
@@ -20,7 +20,7 @@
  *   model=<titles>
  *   animation row=<r> <what> duration=<d> curve=<c>
  *
- * AppKit's side of a section is frozen as `tugslim/readings/<section>.expected`
+ * AppKit's side of a section is frozen as `readings/<section>.expected`
  * from a lab take, and is taken again only when the reference or the drive
  * script changes. The replay's log is compared with it in seconds on the
  * host; a lab take's two logs are compared with each other, system by
@@ -720,7 +720,7 @@ function freeze(sections: string[]): number {
         }
         const systems = taken.map((t) => t.system).join(" ");
         const head = [
-            `# ${section}: AppKit's side, frozen from a lab take (tugslim/tools/transcript.ts freeze).`,
+            `# ${section}: AppKit's side, frozen from a lab take (tools/transcript.ts freeze).`,
             `# systems: ${systems}`,
         ];
         writeFileSync(expectedPath(section), head.concat(first.facts).join("\n") + "\n");

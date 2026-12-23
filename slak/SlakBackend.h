@@ -5,7 +5,7 @@
  * the same ones the Metal renderer draws; this one plays the list straight
  * into a Core Graphics context, so it needs no GPU device, no atlas and no
  * display link, and what it draws can be the contents of a Core Animation
- * layer as readily as a bitmap read back for the pixel oracle.
+ * layer as readily as a bitmap to be read back.
  *
  * Each element kind is drawn as WebKit has Core Graphics paint the CSS it
  * stands for: a quad as a box's background under its inside border, a

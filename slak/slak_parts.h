@@ -3,7 +3,7 @@
  * aims a pointer at them.
  *
  * The native reference window and the gallery's slak pages each write one
- * of these when asked (`--parts <path>`), and `tugslim-drive` reads it to
+ * of these when asked (`--parts <path>`), and `slim-drive` reads it to
  * find the button, a segment or a row by name. A line is
  *
  *     <name> <x> <y> <width> <height>

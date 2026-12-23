@@ -1,11 +1,9 @@
 /*
- * slim_tokens.h — the theme tokens, compiled from the deck's theme files.
+ * slim_tokens.h — the theme tokens.
  *
- * tugslim/core/gen/tokens.c is generated from the theme files in tugdeck/styles/themes/ by
- * tugslim/tools/tokens.ts, through the deck's own colour expander, and
- * checked in; `just lint` fails when it is stale. Every theme holds one entry
- * per name in slim_token_names, in the same order, so a name is looked up
- * once and indexes every theme. A name the theme does not declare is
+ * They are written in core/gen/tokens.c. Every theme holds one entry per name
+ * in slim_token_names, in the same order, so a name is looked up once and
+ * indexes every theme. A name the theme does not declare is
  * SLIM_TOKEN_ABSENT.
  */
 #ifndef SLIM_TOKENS_H

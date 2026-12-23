@@ -3,7 +3,7 @@
  * subclassed only to write down what it is asked and what it does.
  *
  * This is a study tool. It is what slak is read against, never part of slak:
- * it is built into `tugslim-reference`, never into `libtugslim.a` and never
+ * it is built into `slim-reference`, never into `libslim.a` and never
  * into the app. It holds one native control for each slim primitive that
  * takes input (a table of rows, a push button, a segmented control and a
  * switch) and one plain view that reports hover, in a key-view loop under a
@@ -64,7 +64,7 @@ NSString *RefSelection(NSTableView *table);
 @property(nonatomic) BOOL looks;
 /* The controls and the table start disabled. */
 @property(nonatomic) BOOL disabled;
-/* Where to write the window's parts once it is shown, for `tugslim-drive`
+/* Where to write the window's parts once it is shown, for `slim-drive`
  * to aim at (`slak_parts.h`); nil writes nothing. */
 @property(nonatomic, copy, nullable) NSString *partsPath;
 /* Writes where the segmented control's keyboard mark stands when it has

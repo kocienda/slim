@@ -23,7 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
  * drops one too tall for the screen; and the text field has the menu every
  * slak field has. Every control has a tooltip, by slak's defaults. Under
  * SLIM_READING_MENUS there are none, and the menus hold what the native
- * reference window's do (`tugslim/reference/Menus.m`). A click
+ * reference window's do (`reference/Menus.m`). A click
  * moves the keyboard to what it lands on and leaves no mark; Tab, Shift-Tab
  * and the arrows leave the deck's marks, drawn as slak items: a ring around
  * a control and a caret on the list's cursor row.

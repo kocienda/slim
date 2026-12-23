@@ -50,13 +50,7 @@ enum { kWidth = 260, kHeight = 60 };
 - (instancetype)initWithTheme:(const char *)theme scale:(CGFloat)scale {
     if ((self = [super init])) {
         [NSApplication sharedApplication];
-        static dispatch_once_t once;
-        dispatch_once(&once, ^{
-          NSURL *fonts = SlimDeckFontDirectory();
-          if (fonts) {
-              SlimRegisterFontsInDirectory(fonts);
-          }
-        });
+        SlimRegisterFonts();
         measurer = SlimCoreTextMeasurer();
         slim_ui_init(&ui, slim_theme_named(theme), &measurer);
         _scale = scale;

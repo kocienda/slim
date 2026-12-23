@@ -1,9 +1,7 @@
 /*
- * SlimFonts.m — font registration, family-stack resolution and measurement.
+ * SlimFonts.m — family-stack resolution and measurement.
  */
 #import "SlimFonts.h"
-
-#include <mach-o/dyld.h>
 
 /* CSS font-weight to Core Text's weight trait. Core Text picks the face
  * nearest the trait, and IBM Plex's faces sit at 0 (regular), 0.2 (medium),
@@ -18,46 +16,6 @@ CGFloat SlimFontWeightTrait(int css) {
     if (css <= 700) return 0.4;
     if (css <= 800) return 0.56;
     return 0.62;
-}
-
-NSUInteger SlimRegisterFontsInDirectory(NSURL *dir) {
-    NSArray<NSURL *> *files =
-        [NSFileManager.defaultManager contentsOfDirectoryAtURL:dir
-                                    includingPropertiesForKeys:nil
-                                                       options:0
-                                                         error:NULL];
-    NSUInteger registered = 0;
-    for (NSURL *url in files) {
-        NSString *ext = url.pathExtension.lowercaseString;
-        if (![@[ @"woff2", @"ttf", @"otf" ] containsObject:ext]) {
-            continue;
-        }
-        CFErrorRef error = NULL;
-        if (CTFontManagerRegisterFontsForURL((__bridge CFURLRef)url, kCTFontManagerScopeProcess,
-                                             &error)) {
-            registered++;
-        } else if (error) {
-            CFRelease(error); /* already registered, most often */
-        }
-    }
-    return registered;
-}
-
-NSURL *SlimDeckFontDirectory(void) {
-    char path[4096];
-    uint32_t size = sizeof(path);
-    if (_NSGetExecutablePath(path, &size) != 0) {
-        return nil;
-    }
-    NSURL *exe = [NSURL fileURLWithPath:@(path)].URLByResolvingSymlinksInPath;
-    /* <checkout>/tugslim/build/<exe> → <checkout>/tugdeck/public/fonts */
-    NSURL *checkout = exe.URLByDeletingLastPathComponent.URLByDeletingLastPathComponent
-                          .URLByDeletingLastPathComponent;
-    NSURL *fonts = [checkout URLByAppendingPathComponent:@"tugdeck/public/fonts" isDirectory:YES];
-    BOOL dir = NO;
-    return [NSFileManager.defaultManager fileExistsAtPath:fonts.path isDirectory:&dir] && dir
-               ? fonts
-               : nil;
 }
 
 static BOOL is_generic(NSString *name) {

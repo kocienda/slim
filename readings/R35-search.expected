@@ -1,4 +1,4 @@
-# R35-search: AppKit's side, frozen from a lab take (tugslim/tools/transcript.ts freeze).
+# R35-search: AppKit's side, frozen from a lab take (tools/transcript.ts freeze).
 # systems: sequoia tahoe golden-gate
 change insert 0 later
 type-select search='' key='d' -> YES

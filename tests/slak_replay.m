@@ -1,11 +1,11 @@
 /*
  * slak_replay.m — a reading's steps made against slak in this process.
  *
- * `tugslim-tests --replay <section> <readings.drive> <log>` reads the steps
- * of one section of `tugslim/drive/readings.drive`, makes them against the
+ * `slim-tests --replay <section> <readings.drive> <log>` reads the steps
+ * of one section of `drive/readings.drive`, makes them against the
  * gallery's scrolling page with no window shown, no input posted and no
  * time waited, and leaves the trace a driven reading's slak side leaves.
- * `tugslim/tools/transcript.ts compare` then sets it beside AppKit's side,
+ * `tools/transcript.ts compare` then sets it beside AppKit's side,
  * frozen from a lab take, so a change to slak is checked in seconds on the
  * host before a lab take judges it (`just slim-replay`).
  *
@@ -37,7 +37,7 @@
  * 24 points in view, the twenty-third not). */
 static const CGFloat kTableRow = 24;
 static const CGFloat kTableClip = 520;
-/* What each step costs the driver (tugslim/drive/main.m): a menu item
+/* What each step costs the driver (drive/main.m): a menu item
  * chosen and its nap, a key's down, up and nap, a glide to a place, and a
  * release's nap. A held press's loop ticks every kPressTick. */
 static const NSTimeInterval kMenuAfter = 0.6;

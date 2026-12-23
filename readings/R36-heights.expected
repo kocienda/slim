@@ -1,4 +1,4 @@
-# R36-heights: AppKit's side, frozen from a lab take (tugslim/tools/transcript.ts freeze).
+# R36-heights: AppKit's side, frozen from a lab take (tools/transcript.ts freeze).
 # systems: sequoia tahoe golden-gate
 change reload 3 begin effect=none selection=none
 change reload 3 end rows=60

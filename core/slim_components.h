@@ -2,7 +2,8 @@
  * slim_components.h — the component library's primitives, as functions from
  * state to a display list.
  *
- * Each primitive is a port of one tugways component: its geometry follows the
+ * Each primitive is a port of one component of the deck, the web interface of
+ * Tug, where slim began: its geometry follows the
  * component's stylesheet rule for rule, and every colour and metric it uses is
  * read from the token table by the name the stylesheet names it by, so a theme
  * edit reaches slim the way it reaches the deck. A primitive takes the id it
@@ -17,8 +18,9 @@
  * are drawn into a layer of their own and composited once at the opacity, so
  * a switch's thumb over its track fades as the deck's does.
  *
- * The ports and the components they follow, in
- * tugdeck/src/components/tugways/:
+ * The ports and the components they follow, whose source is in Tug and not
+ * here. A comment that names one of these files says where a measure came
+ * from:
  *
  *   slim_push_button_draw        tug-push-button.tsx, internal/tug-button.css
  *   slim_popup_button_draw       tug-popup-button.tsx, internal/tug-button.css
@@ -578,7 +580,7 @@ slim_rect slim_tooltip_draw(slim_display_list *dl, slim_ui *ui, slim_id id, slim
 extern "C" {
 #endif
 
-/* The deck's ground, as the host draws it beneath the shell: `canvas` fills
+/* The deck's ground, as Tug's app draws it beneath the deck: `canvas` fills
  * the whole size, then a grid line every 24 layout px from the top-left
  * corner, one layout px thick, both scaled by `zoom`, in `grid`. Columns are
  * drawn before rows. Sizes are in points, as the view's bounds are. */

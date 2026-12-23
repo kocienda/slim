@@ -1,15 +1,15 @@
-# readings.drive — the gesture of each reading, for tugslim-drive to make.
+# readings.drive — the gesture of each reading, for slim-drive to make.
 #
-# One section a reading, named as tugslim/READING.md names it under "AppKit
+# One section a reading, named as READING.md names it under "AppKit
 # beside slak". A reading taken a second time with macOS's Keyboard
 # navigation on has a second section, `-kbd`. The steps are listed at the
-# top of tugslim/drive/main.m.
+# top of drive/main.m.
 #
 # R24 (a display of another scale) and R25 (Reduce motion) are not here:
 # each needs a system setting changed for the whole machine, and is taken by
 # hand (`just slim-reading R24 --by-hand`) or left not taken.
 #
-# What these cannot show is said in tugslim/READING.md: the driver makes a
+# What these cannot show is said in READING.md: the driver makes a
 # glide's momentum events, a held key's repeats and a click's count itself,
 # so a reading here is of what AppKit does with them, never of what a
 # trackpad, a keyboard or the window server would have sent.
@@ -870,9 +870,9 @@ wait 0.5
 
 # Lists that change (R35 to R37): the reference's table changed through
 # NSTableView's own verbs, chosen from its Rows menu, which
-# SLIM_READING_CHANGES adds (tugslim/reference/Changes.m), and on the slak
+# SLIM_READING_CHANGES adds (reference/Changes.m), and on the slak
 # side through the gallery scroll page's own Rows and Effect menus
-# (tugslim/gallery/scroll_changes.m), the same items logged in the same
+# (gallery/scroll_changes.m), the same items logged in the same
 # order. Each change is followed by a wait while each side samples its rows.
 
 [R35-verbs]
@@ -1100,7 +1100,7 @@ menu Remove the selected row
 wait 0.7
 
 # A text field (R38 to R41): the gallery's fields page beside the fields that
-# SLIM_READING_FIELDS adds (tugslim/reference/Fields.m). `first` reads "alpha
+# SLIM_READING_FIELDS adds (reference/Fields.m). `first` reads "alpha
 # beta gamma" and is 200 wide, so 57 points left of its middle is inside its
 # first words. Each arrival is made with the keyboard on the table, which a
 # click on row 1 puts there. The two sides are set in different type, and the

@@ -1,7 +1,7 @@
 /*
  * test_icons.c — the generated icon table and its lookup.
  *
- * What the shapes are is the generator's test (tugslim/tools/__tests__/
+ * What the shapes are is the generator's test (tools/__tests__/
  * icons.test.ts); this holds the C side to what the lookup relies on.
  */
 #include <string.h>
@@ -24,7 +24,7 @@ static void names_are_read_either_way(void) {
     SLIM_CHECK(slim_icon_named("Grid2x2") == slim_icon_named("grid-2-x-2"));
     SLIM_CHECK_MSG(slim_icon_named("alarm-check") == slim_icon_named("alarm-clock-check"),
                    "an old name finds the icon that replaced it");
-    SLIM_CHECK_MSG(slim_icon_named("operator") != NULL, "Tug's own glyph is there");
+    SLIM_CHECK_MSG(slim_icon_named("operator") != NULL, "slim's own icon is there");
 }
 
 static void unknown_names_are_not_known(void) {

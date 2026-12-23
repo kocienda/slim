@@ -11,14 +11,8 @@
 #include "slim_test.h"
 
 static NSWindow *stand(SlakFieldsPage *page) {
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-      [NSApplication sharedApplication];
-      NSURL *fonts = SlimDeckFontDirectory();
-      if (fonts) {
-          SlimRegisterFontsInDirectory(fonts);
-      }
-    });
+    [NSApplication sharedApplication];
+    SlimRegisterFonts();
     NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(-4000, -4000, page.contentSize.width,
                                                                         page.contentSize.height)
                                                    styleMask:NSWindowStyleMaskTitled

@@ -2,30 +2,30 @@
 # reading.sh — take one reading of AppKit beside slak.
 #
 # Usage:
-#   reading.sh <Rn>            take the reading, the gesture made by tugslim-drive
+#   reading.sh <Rn>            take the reading, the gesture made by slim-drive
 #   reading.sh <Rn>-<section>  take one section of it alone, as readings.drive names it
 #   reading.sh <Rn> --by-hand  take it with the gesture made by a person
 #   reading.sh --list          print the readings
 #
 # A reading is a gesture made once in AppKit's own controls and once in
 # slak's, with each side writing down what it saw in the same line
-# vocabulary. This opens tugslim-reference with the gesture in its title and
-# leaves tugslim/build/readings/<Rn>-native.log when its window closes, then
+# vocabulary. This opens slim-reference with the gesture in its title and
+# leaves build/readings/<Rn>-native.log when its window closes, then
 # opens the slak gallery page the reading names with SLAK_EVENT_TRACE set and
 # leaves <Rn>-slak.log. A reading taken in both scroll modes opens the
 # reference a second time with --legacy-scroll and leaves
 # <Rn>-native-legacy.log. A slak-only reading opens no reference window.
 #
-# Driven, which is the default, tugslim-drive opens each window, posts the
-# gesture's input as a device would have sent it (tugslim/drive/readings.drive
-# says what, tugslim/drive/main.m how and what that can and cannot show) and
+# Driven, which is the default, slim-drive opens each window, posts the
+# gesture's input as a device would have sent it (drive/readings.drive
+# says what, drive/main.m how and what that can and cannot show) and
 # closes the window. It takes the pointer and the keyboard for a few seconds
 # a window and puts the pointer back. A reading taken again with Keyboard
 # navigation on leaves <Rn>-kbd-native.log and <Rn>-kbd-slak.log. R24 and R25
 # need a setting of the whole machine changed and have no driven form.
 #
 # By hand, the windows wait for a person: make the gesture, then close the
-# window. What a reading showed is written into tugslim/READING.md under
+# window. What a reading showed is written into READING.md under
 # "AppKit beside slak".
 #
 # The table: name | native | slak page | gesture.
@@ -132,7 +132,7 @@ if [ -z "$row" ]; then
 fi
 IFS='|' read -r name native page gesture <<<"$row"
 
-for tool in tugslim-reference tugslim-gallery tugslim-drive; do
+for tool in slim-reference slim-gallery slim-drive; do
     if [ ! -x "$BUILD/$tool" ]; then
         echo "reading.sh: $BUILD/$tool is not built (just slim-build)" >&2
         exit 1
@@ -152,7 +152,7 @@ if [ "$#" -eq 1 ]; then
             ;;
     esac
     echo "$name: $gesture"
-    drive="$BUILD/tugslim-drive"
+    drive="$BUILD/slim-drive"
     script="$SLIM/drive/readings.drive"
     plan="$("$drive" --plan "$1" --script "$script")" || exit 2
 
@@ -202,26 +202,26 @@ if [ "$#" -eq 1 ]; then
             kbd_changed=1
         fi
         # The window is opened here, by a shell, and never by the driver: see
-        # the top of tugslim/drive/main.m.
+        # the top of drive/main.m.
         case "$side" in
             native)
                 start=()
                 [ "$none" = 1 ] && start=(--segments-none)
                 [ "$looks" = 1 ] && start+=(--looks)
                 [ "$disabled" = 1 ] && start+=(--disabled)
-                env ${envs_set[@]+"${envs_set[@]}"} "$BUILD/tugslim-reference" --log "$stem.log" \
+                env ${envs_set[@]+"${envs_set[@]}"} "$BUILD/slim-reference" --log "$stem.log" \
                     --title "$section: $text" --parts "$stem.parts" \
                     ${start[@]+"${start[@]}"} </dev/null &
                 ;;
             legacy)
-                "$BUILD/tugslim-reference" --legacy-scroll --log "$stem.log" --title "$section: $text" \
+                "$BUILD/slim-reference" --legacy-scroll --log "$stem.log" --title "$section: $text" \
                     --parts "$stem.parts" </dev/null &
                 ;;
             *)
                 extra=()
                 [ "$other" = 1 ] && extra=(--other-window)
                 [ "$none" = 1 ] && extra+=(--segments-none)
-                env ${envs_set[@]+"${envs_set[@]}"} SLAK_EVENT_TRACE="$stem.log" "$BUILD/tugslim-gallery" \
+                env ${envs_set[@]+"${envs_set[@]}"} SLAK_EVENT_TRACE="$stem.log" "$BUILD/slim-gallery" \
                     --backend slak --page "$page" \
                     --title "$section: $text" --parts "$stem.parts" ${extra[@]+"${extra[@]}"} </dev/null &
                 ;;
@@ -268,12 +268,12 @@ take() {
 
 if [ "$native" != "none" ]; then
     take "$OUT/$name-native.log" "AppKit" \
-        "$BUILD/tugslim-reference" --log "$OUT/$name-native.log" --title "$title"
+        "$BUILD/slim-reference" --log "$OUT/$name-native.log" --title "$title"
 fi
 if [ "$native" = "both" ]; then
     take "$OUT/$name-native-legacy.log" "AppKit with --legacy-scroll" \
-        "$BUILD/tugslim-reference" --legacy-scroll --log "$OUT/$name-native-legacy.log" --title "$title (legacy scroll)"
+        "$BUILD/slim-reference" --legacy-scroll --log "$OUT/$name-native-legacy.log" --title "$title (legacy scroll)"
 fi
 take "$OUT/$name-slak.log" "slak, the $page page" \
     env SLAK_EVENT_TRACE="$OUT/$name-slak.log" \
-    "$BUILD/tugslim-gallery" --backend slak --page "$page" --title "$title"
+    "$BUILD/slim-gallery" --backend slak --page "$page" --title "$title"

@@ -309,7 +309,7 @@ typedef void (^TipsDraw)(slim_display_list *list, slim_ui *ui, slim_id itemId, s
       [bar addItemWithTitle:title action:nil keyEquivalent:@""].submenu = menu;
       return menu;
     };
-    [add(@"tugslim-gallery") addItemWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"];
+    [add(@"slim-gallery") addItemWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"];
     NSMenu *file = add(@"File");
     [file addItemWithTitle:@"New Window" action:@selector(newWindow:) keyEquivalent:@"n"].target = self;
     [file addItemWithTitle:@"Close" action:@selector(performClose:) keyEquivalent:@"w"];

@@ -6,7 +6,7 @@
  * The window is off screen and never key, so a key or a right click meant for
  * the editor is given to it here, and the menu's loop is given its events by
  * `slak_test_menu`. What a held letter and a field's menu do natively is in
- * `tugslim/READING.md` (R41-hold, R41-menu).
+ * `READING.md` (R41-hold, R41-menu).
  */
 #import <AppKit/AppKit.h>
 
@@ -53,13 +53,7 @@
 - (instancetype)init {
     if ((self = [super init])) {
         [NSApplication sharedApplication];
-        static dispatch_once_t once;
-        dispatch_once(&once, ^{
-          NSURL *fonts = SlimDeckFontDirectory();
-          if (fonts) {
-              SlimRegisterFontsInDirectory(fonts);
-          }
-        });
+        SlimRegisterFonts();
         measurer = SlimCoreTextMeasurer();
         slim_ui_init(&ui, slim_theme_named("ironclad"), &measurer);
         _view = [[SlakView alloc] initWithFrame:NSMakeRect(0, 0, 300, 200)];

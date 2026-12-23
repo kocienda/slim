@@ -4,7 +4,7 @@
  * text features on a switch.
  *
  * The form and the list stand where the native reference window has its own
- * (`tugslim/reference/Fields.m`), under the same names, so a reading makes
+ * (`reference/Fields.m`), under the same names, so a reading makes
  * one gesture in both. Under `SLIM_READING_FIELDS` the page leaves out the
  * features, which would add stops the reference has not got, adds the
  * reference's Fields menu, and writes what its fields do in the reference's

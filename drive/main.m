@@ -1,14 +1,14 @@
 /*
- * main.m — tugslim-drive: takes a reading of AppKit beside slak with no hand
+ * main.m — slim-drive: takes a reading of AppKit beside slak with no hand
  * at the machine.
  *
- *   tugslim-drive --plan <Rn> --script <file>
- *   tugslim-drive --run <section> --side native|legacy|slak --pid <pid>
+ *   slim-drive --plan <Rn> --script <file>
+ *   slim-drive --run <section> --side native|legacy|slak --pid <pid>
  *                 --parts <file> --steps <file> --log <file> --script <file>
- *   tugslim-drive --may-post           exits 0 when it is allowed to post input
+ *   slim-drive --may-post           exits 0 when it is allowed to post input
  *
  * A reading is a gesture made once in the native reference window and once
- * in a slak page, each side writing what it saw (`tugslim/READING.md`,
+ * in a slak page, each side writing what it saw (`READING.md`,
  * "AppKit beside slak"). This program makes the gesture, and
  * `scripts/reading.sh` is what runs it: `--plan` prints the windows a
  * reading opens, one a line (section, side, slak page, whether a second
@@ -260,7 +260,7 @@ static void fail(NSString *format, ...) {
     va_start(arguments, format);
     NSString *message = [[NSString alloc] initWithFormat:format arguments:arguments];
     va_end(arguments);
-    fprintf(stderr, "tugslim-drive: %s\n", message.UTF8String);
+    fprintf(stderr, "slim-drive: %s\n", message.UTF8String);
     cleanup();
     mouse(kCGEventMouseMoved, gHome, kCGMouseButtonLeft, 0, 0);
     exit(1);
@@ -1188,7 +1188,7 @@ static NSArray<NSString *> *split(NSString *line) {
 static NSArray<Section *> *read_script(NSString *path) {
     NSString *text = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:NULL];
     if (!text) {
-        fprintf(stderr, "tugslim-drive: cannot read the script at %s\n", path.UTF8String);
+        fprintf(stderr, "slim-drive: cannot read the script at %s\n", path.UTF8String);
         exit(2);
     }
     NSMutableArray<Section *> *sections = [NSMutableArray array];
@@ -1363,8 +1363,8 @@ static void run_side(Section *section, NSString *side, pid_t pid, NSString *part
 }
 
 static int usage(void) {
-    fputs("usage: tugslim-drive --plan <Rn> --script <file> | --may-post\n"
-          "       tugslim-drive --run <section> --side native|legacy|slak --pid <pid>\n"
+    fputs("usage: slim-drive --plan <Rn> --script <file> | --may-post\n"
+          "       slim-drive --run <section> --side native|legacy|slak --pid <pid>\n"
           "                     --parts <file> --steps <file> [--log <file>] --script <file>\n",
           stderr);
     return 2;
@@ -1402,7 +1402,7 @@ int main(int argc, const char **argv) {
                 }
             }
             if (!any) {
-                fprintf(stderr, "tugslim-drive: the script has no reading called %s\n",
+                fprintf(stderr, "slim-drive: the script has no reading called %s\n",
                         options[@"--plan"].UTF8String);
                 return 2;
             }
@@ -1420,7 +1420,7 @@ int main(int argc, const char **argv) {
             return usage();
         }
         if (!CGPreflightPostEventAccess()) {
-            fputs("tugslim-drive: this program may not post input. Allow the app it was started from under\n"
+            fputs("slim-drive: this program may not post input. Allow the app it was started from under\n"
                   "  System Settings > Privacy & Security > Accessibility, and run it again.\n",
                   stderr);
             return 1;

@@ -1,0 +1,4 @@
+/build/
+node_modules/
+.tug/
+.DS_Store

@@ -705,8 +705,7 @@ static void every_page_every_theme(void) {
 }
 
 /* Every primitive page records each state it draws once, under its page's
- * name, inside the page, with a spec naming the component: the pixel oracle
- * renders the web side from that record and nothing else. */
+ * name, inside the page, with a spec naming the component. */
 static void every_page_records_its_states(void) {
     slim_display_list dl;
     slim_dl_init(&dl);
@@ -1366,7 +1365,7 @@ const slim_test_case slim_component_tests[] = {
     {"tooltip: the arrow on each side, inside the box it casts", tooltip_arrow_and_cast},
     {"tooltip: a block of facts, row by row", tooltip_facts},
     {"every page in every theme: no missing token, no shared id", every_page_every_theme},
-    {"every primitive page records its states for the oracle", every_page_records_its_states},
+    {"every primitive page records its states", every_page_records_its_states},
     {"drawing the same state twice gives the same list", drawing_is_deterministic},
     {NULL, NULL},
 };

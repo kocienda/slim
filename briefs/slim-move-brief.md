@@ -41,6 +41,8 @@ The basis for how things work, look and feel stays the component and theme examp
 
 **[F08] IBM Plex Sans and Mono, Latin, are 16 files and 963 KB.** They are under the Open Font License. The components ask for the family by name, so an app without the font falls back to the system's. **(verified for size and use; the fallback is read from the code)**
 
+**[F15] The pages also need Tug Keys, and an installed Plex hides a missing one.** Tug Keys is Tug's own font: six faces, 8 KB, under the Open Font License, copyright Ken Kocienda. It draws the key symbols and arrows that Plex lacks or draws thin, and it stands first in the font stacks of the tokens. With the 16 Plex faces alone, the chip, menu and tooltip pages differ from Tug's, 240 pictures of 1,120. With Tug Keys added, all 1,120 are identical, so no other face of Tug's is used. Core Text prefers an IBM Plex Sans installed on the Mac to one the program registered, so on a Mac that has it a gallery with broken fonts can draw the same pages as a good one. **(verified)**
+
 **[F09] The 2,000-dot choke is one branch.** `SlimRenderer.m` has Core Graphics rasterize every rounded or gradient box on the CPU, keyed by its size, radii and colours. Dots that change shape miss that cache every frame, and the atlas never frees a cell. Measured offscreen on an M4 Max, 2,000 dots:
 
 | Path | Encode on CPU | GPU |
@@ -76,6 +78,10 @@ At 100,000 dots the shader path took 1.6 ms to encode and 0.74 ms on the GPU. Op
 
 **[B05] Slim ships IBM Plex Sans and Mono.** The user's decision: "Let's ship this font in slim." They are embedded in the library as bytes, as the shaders are, because a static library has no resource folder to look in. They sit in objects of their own, so an app that never draws with them does not carry them. The Latin faces of [F08] ship; other scripts fall back to the system's fonts, as they do now where a web font is missing.
 
+*Revised by [F15]: the six Tug Keys faces ship too, 22 in all, with their licence. This decision was to carry the fonts slim draws with, and [B02] lets no pixel change; the count of 16 had missed them.*
+
+*They are registered with `CTFontManagerRegisterGraphicsFont`, which macOS 15 deprecates. The two calls it is deprecated for cannot do this: a descriptor made from data is refused at registration, and a URL needs a file. If a later macOS drops the call, the way left is to write the bytes to a temporary file and register that.*
+
 **[B06] The shaders are compiled by Apple's Metal compiler, and the source stays as the fallback.** With the toolchain present, the build makes a Metal library with warnings as errors and embeds it. Without it, the build embeds the source as today, so somebody building slim from source needs no 839 MB download. The tests cover both from the one shader file.
 
 **[B07] Slim's lab scripts are copied here with the shared pieces they need, and the two gates keep their names.** Tug keeps its own copies for its app-tests. Both projects take `lab-vm-1` and `lab-vm-2`, or together they would start a third guest [F05]. `tugtool` may be used by the lab scripts, which run only on a developer's machine, and never by the build.
@@ -84,7 +90,7 @@ At 100,000 dots the shader path took 1.6 ms to encode and 0.74 ms on the GPU. Op
 
 **[B09] Lean and CBMC are development tools: pinned, installed as they are, and never copied in.** An app that uses slim needs neither, and nothing of either is in what slim ships. Slim's own proofs are slim's source. A changed CBMC would be a fork of its own.
 
-**[B10] `THIRD_PARTY_NOTICES.md` has two parts.** *Included in slim* carries Lucide and IBM Plex, with their licence texts, which an app that ships those parts passes on. *Tools used to develop slim* names Lean and CBMC, the second with its requested acknowledgement. A file that adapts someone's code carries its own notice.
+**[B10] `THIRD_PARTY_NOTICES.md` has two parts.** *Included in slim* carries Lucide, IBM Plex and Tug Keys, with their licence texts, which an app that ships those parts passes on. *Tools used to develop slim* names Lean and CBMC, the second with its requested acknowledgement. A file that adapts someone's code carries its own notice.
 
 **[B11] The repository is one a person can walk into.** It gains a README, a `.gitignore`, a `CLAUDE.md` with the rules that hold for slim (warnings are errors, the lab is the verdict and never the edit loop, no test input on the host), a `Justfile`, a `.tugtool/config.toml` with its runners and surfaces, and the 14 slim and slak briefs from Tug as history.
 

@@ -7,11 +7,11 @@
 #   replay.sh <section>...    the named sections (R35-verbs, R37-effects)
 #
 # A pre-check, never a verdict: it opens no window, posts no input and takes
-# no pointer (tugslim/tests/slak_replay.m), so it runs here in seconds, and
+# no pointer (tests/slak_replay.m), so it runs here in seconds, and
 # it says nothing of macOS 15 or 26. The lab's take is the verdict
 # (`just slim-reading`, then `just slim-compare`). AppKit's side of each
-# section is tugslim/readings/<section>.expected, frozen from a lab take by
-# `bun tugslim/tools/transcript.ts freeze`.
+# section is readings/<section>.expected, frozen from a lab take by
+# `bun tools/transcript.ts freeze`.
 set -u
 
 SLIM="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -33,7 +33,7 @@ skipped=0
 for section in "${sections[@]}"; do
     log="$OUT/$section-slak.log"
     rm -f "$log"
-    "$BUILD/tugslim-tests" --replay "$section" "$SLIM/drive/readings.drive" "$log" 2>"$OUT/$section.err"
+    "$BUILD/slim-tests" --replay "$section" "$SLIM/drive/readings.drive" "$log" 2>"$OUT/$section.err"
     code=$?
     if [ $code -eq 3 ]; then
         echo "lab-only $section  ($(sed -e 's/^replay: //' "$OUT/$section.err"))"

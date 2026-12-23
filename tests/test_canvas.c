@@ -1,7 +1,7 @@
 /*
  * test_canvas.c — the deck's ground, read back from its list.
  *
- * Each case states the rectangles the host's Core Graphics ground fills for
+ * Each case states the rectangles the old Core Graphics ground fills for
  * a size and a zoom (a column every 24 × zoom points from the left, a row
  * every 24 × zoom from the top, each zoom points thick, cut at the edge) and
  * checks the list says the same, with the fill first and every line's id its
@@ -30,7 +30,7 @@ static slim_canvas canvas_of(float width, float height, float zoom) {
 }
 
 /* How many lines Core Graphics fills along `extent`: one at every multiple
- * of the pitch below it, stepped by addition as the host steps it. */
+ * of the pitch below it, stepped by addition as the old ground steps it. */
 static uint32_t lines_along(float extent, double pitch) {
     uint32_t n = 0;
     for (double at = 0; at < extent; at += pitch) n++;
@@ -38,7 +38,7 @@ static uint32_t lines_along(float extent, double pitch) {
 }
 
 /* Checks the list `dl` holds for `c` under `id`: the fill, then each column,
- * then each row, at the host's positions and thickness. */
+ * then each row, at the old ground's positions and thickness. */
 static bool matches_core_graphics(const slim_display_list *dl, slim_id id, const slim_canvas *c) {
     double pitch = 24.0 * c->zoom;
     uint32_t columns = lines_along(c->width, pitch), rows = lines_along(c->height, pitch);

@@ -1,9 +1,6 @@
 /*
- * test_tokens.c — the generated token table and its lookups.
- *
- * What the values are is the token compiler's test (tugslim/tools/__tests__/
- * tokens.test.ts, against the deck's own expander); this holds the C side to
- * the shape the lookups rely on.
+ * test_tokens.c — the token table and its lookups: the shape the lookups rely
+ * on, and a few values of each kind.
  */
 #include <math.h>
 #include <string.h>
